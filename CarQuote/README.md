@@ -11,6 +11,8 @@ payments.
 - A PCP finance calculator with adjustable deposit, APR, term (24/36/60
   months), and annual mileage, with an auto-estimated final (balloon)
   payment that can be overridden manually
+- "Check real prices" deep links from each car's detail screen out to
+  Carwow (new deals) and Autotrader (used listings) for that make/model
 
 ## Data
 
@@ -18,6 +20,13 @@ All car and pricing data lives in `CarQuote/Data/SampleData.swift` and is
 illustrative sample data, not live market pricing. To use real prices, swap
 `SampleData` for calls into a car-pricing or finance API and keep the rest
 of the app (models, views, PCP math) unchanged.
+
+Carwow and Autotrader don't offer a public pricing API, so real prices
+aren't pulled into the app directly — `Car.carwowURL` and `Car.autotraderURL`
+in `Models/Car.swift` instead build best-effort deep links to those sites'
+own search/deal pages for the selected make and model, opened in Safari via
+`Link`. If a specific slug or query param ever changes on their end, the
+link still lands on the right site rather than breaking.
 
 ## PCP calculation
 
