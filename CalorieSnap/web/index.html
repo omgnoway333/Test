@@ -75,8 +75,8 @@ h2 span{font-variant-numeric:tabular-nums}
 .xlink span{color:var(--leaf)}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
-.act{min-height:56px;border-radius:16px;border:0;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--panel);font-size:14px}
+.dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
+.act{min-height:56px;border-radius:16px;border:0;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--panel);font-size:13px;line-height:1.15;padding:0 4px;text-align:center}
 .act.main{background:var(--tom);color:#fff}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(0 0 0/.45)}
@@ -149,6 +149,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
 <nav class="dock"><div>
   <button class="act main" id="aPhoto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photo meal</button>
   <button class="act" id="aLabel"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Scan label</button>
+  <button class="act" id="aRunDock"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M6 12l3-4h5l3 4M11 15l-1-5"/></svg>Log run</button>
   <button class="act" id="aAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
 </div></nav>
 <input type="file" id="file" accept="image/*" hidden>
@@ -484,6 +485,7 @@ $('#rnForm').addEventListener('submit', ev => {
 });
 $('#runs').addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (!b) return; const r = (runs[dkey(day)] || []).find(x => x.id === b.dataset.run); if (r) openRun(r); });
 $('#aRun').addEventListener('click', () => openRun(null));
+$('#aRunDock').addEventListener('click', () => openRun(null));
 
 /* ---------- fat-loss goal planner ---------- */
 const ACT = [['1.2', 'Mostly sitting (desk job)'], ['1.375', 'On my feet some of the day'], ['1.55', 'Active job, on my feet most of the day']];
