@@ -35,6 +35,12 @@ estimates run through Claude on your claude.ai account, so no API key is
 needed. Your diary is saved privately to your account, or to the device when
 you're signed out.
 
+The web version also has a **Training** tab with the six-week Back to Running
+plan, which used to be a separate page. It shows sessions with pace targets,
+warm-ups, an estimated fitness level from heart rate, and one run log shared with
+the food diary, so each run raises that day's calorie target. Runs and plan
+settings are saved privately to your account with the diary.
+
 Pages hosted on claude.ai can't reach outside services or the camera stream,
 so the web version can't look up barcodes in Open Food Facts. Its **Scan
 label** button takes a photo of the nutrition label or the front of the pack
