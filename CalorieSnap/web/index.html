@@ -64,6 +64,11 @@ h2 span{font-variant-numeric:tabular-nums}
 .burn{font-size:13px;color:var(--tom);font-weight:600;margin-top:2px}
 .burn:empty{display:none}
 .row .ic.run{background:color-mix(in srgb,var(--tom) 15%,transparent);color:var(--tom)}
+.imp{display:grid;gap:8px}
+.imr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.imr input{width:22px;height:22px;accent-color:var(--leaf)}
+.imr small{display:block;color:var(--mute);font-size:13px}
+.imr.skip{opacity:.55}
 .res{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
 .res div{display:flex;justify-content:space-between;gap:10px}
 .res b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -153,10 +158,12 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   <button class="act" id="aAdd"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
 </div></nav>
 <input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="shots" accept="image/*" multiple hidden>
 
 <dialog id="rv"><div class="sh" id="rvBody"></div></dialog>
 <dialog id="ed"><form class="sh" id="edForm"></form></dialog>
 <dialog id="rn"><form class="sh" id="rnForm"></form></dialog>
+<dialog id="im"><div class="sh" id="imBody"></div></dialog>
 <dialog id="pl"><form class="sh" id="plForm"></form></dialog>
 
 <script>
@@ -458,6 +465,7 @@ function openRun(r) {
   const kg = r?.kgUsed || profile?.kg || '';
   $('#rnForm').innerHTML = `
     <h3>${r ? 'Edit run' : 'Log run'} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    ${r ? '' : '<button type="button" class="btn ghost" data-shots>Import from Strava screenshots</button><small class="note" style="margin:0;text-align:center">or enter one by hand</small>'}
     <div class="g2"><label class="f">Distance (km)<input name="km" type="number" inputmode="decimal" step="any" min="0" required value="${esc(r?.km ?? '')}" placeholder="e.g. 5"></label>
       <label class="f">Time (min, optional)<input name="mins" type="number" inputmode="decimal" step="any" min="0" value="${esc(r?.mins ?? '')}" placeholder="e.g. 32"></label></div>
     <label class="f">Your weight (kg)<input name="kg" type="number" inputmode="decimal" step="any" min="30" required value="${esc(kg)}" placeholder="e.g. 84"></label>
@@ -470,6 +478,7 @@ function drawRun() { const d = Object.fromEntries(new FormData($('#rnForm'))); c
 $('#rnForm').addEventListener('input', drawRun);
 $('#rnForm').addEventListener('click', e => {
   if (e.target.closest('[data-close]')) $('#rn').close();
+  if (e.target.closest('[data-shots]')) { $('#rn').close(); $('#shots').value = ''; $('#shots').click(); }
   if (e.target.closest('[data-del]') && editingRun) {
     const key = dkey(day); runs[key] = (runs[key] || []).filter(x => x.id !== editingRun.id);
     render(); store?.saveDay(key); $('#rn').close();
@@ -486,6 +495,86 @@ $('#rnForm').addEventListener('submit', ev => {
 $('#runs').addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (!b) return; const r = (runs[dkey(day)] || []).find(x => x.id === b.dataset.run); if (r) openRun(r); });
 $('#aRun').addEventListener('click', () => openRun(null));
 $('#aRunDock').addEventListener('click', () => openRun(null));
+
+/* ---------- Strava screenshot import ---------- */
+let imp = null;
+const isoOk = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '');
+const dayOf = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const SHOT_PROMPT = () => {
+  const now = new Date();
+  return `This is a screenshot from the Strava app (or a similar fitness app) showing one workout. Today is ${now.toLocaleDateString('en-GB', {weekday: 'long'})} ${dkey(now)}; use it to turn "Today", "Yesterday" or a weekday name into a date.
+Read the values shown; do not guess numbers that are not visible.
+Reply with JSON only, exactly this shape:
+{"is_activity": true, "sport": "run|walk|ride|other", "date": "YYYY-MM-DD or empty", "time": "HH:MM 24h or empty", "title": "string", "distance_km": 0, "moving_time_min": 0, "avg_hr": 0}
+Convert miles to km and h:mm:ss to minutes (decimals allowed). Use 0 for anything not shown. Treadmill and virtual runs count as "run". If it isn't a workout screen, set is_activity false.`;
+};
+$('#shots').addEventListener('change', async e => {
+  const files = [...(e.target.files || [])].slice(0, 20);
+  if (!files.length) return;
+  imp = {items: files.map(f => ({name: f.name, state: 'wait'})), kg: profile?.kg || '', busy: true};
+  drawImp(); $('#im').showModal();
+  const sample = window.claude?.use ? await claude.use('sample').catch(() => null) : null;
+  for (let i = 0; i < files.length && imp; i++) {
+    const it = imp.items[i];
+    if (!sample) { it.state = 'err'; it.msg = 'Needs this page open in claude.ai.'; continue; }
+    it.state = 'reading'; drawImp();
+    try {
+      const {blob, url} = await shrink(files[i]); URL.revokeObjectURL(url);
+      const v = await sample.json(SHOT_PROMPT(), {images: [blob], modelTier: 'default'});
+      const km = num(v?.distance_km), mins = num(v?.moving_time_min);
+      const date = isoOk(v?.date) ? v.date : dkey(day);
+      Object.assign(it, {date, time: /^\d{1,2}:\d{2}$/.test(v?.time || '') ? v.time : '', km: Math.round(km * 100) / 100, mins: Math.round(mins * 10) / 10 || null, hr: num(v?.avg_hr) || null, title: String(v?.title || '')});
+      const near = r => Math.abs(num(r.km) - km) < 0.06;
+      const dup = (runs[date] || []).some(near) || imp.items.slice(0, i).some(o => o.state === 'ok' && o.date === date && near(o));
+      const future = date > dkey(new Date());
+      if (!v?.is_activity) { it.state = 'skip'; it.msg = 'Not a workout screenshot'; }
+      else if (v.sport !== 'run') { it.state = 'skip'; it.msg = `Skipped: ${v.sport || 'not a run'}`; }
+      else if (!(km > 0)) { it.state = 'skip'; it.msg = 'No distance shown'; }
+      else if (future) { it.state = 'skip'; it.msg = 'Date is in the future, check it'; }
+      else if (dup) { it.state = 'skip'; it.msg = 'Already logged'; }
+      else { it.state = 'ok'; it.on = true; }
+    } catch (err) {
+      it.state = 'err';
+      it.msg = err?.code === 'rate_limited' ? 'Too many at once, try this one again later' : err?.code === 'not_granted' ? 'Allow Claude access to read screenshots' : 'Couldn’t read this one';
+      if (err?.code === 'rate_limited' || err?.code === 'not_granted') { imp.items.slice(i + 1).forEach(x => { x.state = 'err'; x.msg = it.msg; }); break; }
+    }
+    drawImp();
+  }
+  if (imp) { imp.busy = false; drawImp(); }
+});
+function drawImp() {
+  if (!imp) return;
+  const ok = imp.items.filter(i => i.state === 'ok' && i.on);
+  const kg = num(imp.kg);
+  $('#imBody').innerHTML = `
+    <h3>Strava import <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    <div class="imp">${imp.items.map((it, n) => {
+      const head = it.km ? `${dayOf(it.date).toLocaleDateString(undefined, {weekday: 'short', day: 'numeric', month: 'short'})} · ${km1(it.km)} km${it.mins ? ` · ${fmt(it.mins)} min` : ''}` : esc(it.name);
+      const sub = it.state === 'wait' ? 'Waiting…' : it.state === 'reading' ? 'Reading…' : it.state === 'ok' ? `${esc(it.title || 'Run')}${it.hr ? ` · ${fmt(it.hr)} bpm` : ''}` : esc(it.msg || '');
+      return `<label class="imr${it.state === 'ok' ? '' : ' skip'}">${it.state === 'ok' ? `<input type="checkbox" data-n="${n}" ${it.on ? 'checked' : ''}>` : '<span></span>'}<span>${head}<small>${sub}</small></span><span class="kc">${it.state === 'ok' && kg ? fmt(runKcal(kg, it.km)) + ' kcal' : ''}</span></label>`;
+    }).join('')}</div>
+    ${imp.busy ? '<div class="busy">Claude is reading your screenshots…</div>' : ''}
+    <label class="f">Your weight (kg)<input id="imKg" type="number" inputmode="decimal" step="any" value="${esc(imp.kg)}" placeholder="e.g. 84"></label>
+    <button class="btn" data-add ${!imp.busy && ok.length && kg > 0 ? '' : 'disabled'}>Add ${ok.length} run${ok.length === 1 ? '' : 's'}</button>`;
+}
+$('#imBody').addEventListener('input', e => {
+  if (e.target.id === 'imKg') { imp.kg = e.target.value; const b = $('#imBody [data-add]'); if (b) b.disabled = imp.busy || !(num(imp.kg) > 0) || !imp.items.some(i => i.state === 'ok' && i.on); return; }
+  if (e.target.dataset.n) { imp.items[+e.target.dataset.n].on = e.target.checked; drawImp(); }
+});
+$('#imBody').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) return $('#im').close();
+  if (!e.target.closest('[data-add]')) return;
+  const kg = num(imp.kg), touched = new Set();
+  for (const it of imp.items.filter(i => i.state === 'ok' && i.on)) {
+    const [h, m] = (it.time || '12:00').split(':').map(Number);
+    const t = dayOf(it.date).setHours(h, m);
+    runs[it.date] = [...(runs[it.date] || []), {id: uid(), t, src: 'strava', km: it.km, mins: it.mins, hr: it.hr, kgUsed: kg, kcal: runKcal(kg, it.km)}];
+    touched.add(it.date);
+  }
+  touched.forEach(k => store?.saveDay(k));
+  render(); $('#im').close();
+});
+$('#im').addEventListener('close', () => { imp = null; });
 
 /* ---------- fat-loss goal planner ---------- */
 const ACT = [['1.2', 'Mostly sitting (desk job)'], ['1.375', 'On my feet some of the day'], ['1.55', 'Active job, on my feet most of the day']];
