@@ -126,6 +126,12 @@ h2 span{font-variant-numeric:tabular-nums}
 .wch svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:12px}
 .wch circle{fill:var(--sky)}.wch .tl{stroke:var(--leaf);stroke-width:2.5;stroke-linecap:round}
 .wax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
+.sh h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
+#qa .sh{max-height:92dvh;overflow:auto}
+.qr{display:flex;align-items:center}.qr .row{flex:1}.qr.on .ic{background:var(--leaf);color:#fff}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--butter);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:0 14px;font-weight:600;font-size:14px;cursor:pointer}.chip.on{background:var(--leafSoft);border-color:var(--leaf);color:var(--leaf)}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
@@ -214,6 +220,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
 <input type="file" id="shots" accept="image/*" multiple hidden>
 
 <dialog id="rv"><div class="sh" id="rvBody"></div></dialog>
+<dialog id="qa"><div class="sh" id="qaBody"></div></dialog>
 <dialog id="ed"><form class="sh" id="edForm"></form></dialog>
 <dialog id="rn"><form class="sh" id="rnForm"></form></dialog>
 <dialog id="im"><div class="sh" id="imBody"></div></dialog>
@@ -239,7 +246,8 @@ let days = {};
 let goal = 2000;
 let profile = null;
 let runs = {};
-let weights = {};   // day key -> morning weight in kg
+let weights = {};
+let favs = [];      // saved foods: {name, portion, kcal, p, c, f}   // day key -> morning weight in kg
 let store = null;
 const note = t => { $('#note').textContent = t; };
 
@@ -258,14 +266,15 @@ async function initStore() {
     const timer = setTimeout(() => note('Your saved diary can’t be reached yet. Still trying…'), 10000);
     col.onSnapshot(snap => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); note(''); }
-      const next = {}, nextRuns = {}, nextW = {}; let g = goal, prof = profile, tr = {};
+      const next = {}, nextRuns = {}, nextW = {}; let g = goal, prof = profile, tr = {}, fv = [];
       for (const d of snap.docs) {
         const v = d.data() || {};
         if (d.id === 'settings') { if (+v.goal > 0) g = +v.goal; prof = v.profile && typeof v.profile === 'object' ? v.profile : null; }
         else if (d.id === 'training') tr = v;
+        else if (d.id === 'foods') fv = Array.isArray(v.favs) ? v.favs : [];
         else if (d.id.startsWith('day-')) { next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : []; nextRuns[d.id.slice(4)] = Array.isArray(v.runs) ? v.runs : []; if (num(v.weight) > 0) nextW[d.id.slice(4)] = num(v.weight); }
       }
-      days = next; runs = nextRuns; weights = nextW; goal = g; profile = prof; training = tr; render();
+      days = next; runs = nextRuns; weights = nextW; favs = fv; goal = g; profile = prof; training = tr; render();
     }, e => { clearTimeout(timer); note('Couldn’t load your saved diary (' + e.code + '). New entries may not be kept.'); });
     const queue = {};
     const write = (docId, body) => {
@@ -274,11 +283,11 @@ async function initStore() {
         .catch(e => note(e.code === 'quota_exceeded' ? 'Storage is full. Older days need clearing.' : 'Couldn’t save (' + (e.code || 'error') + '). Try again.'));
       return queue[docId];
     };
-    store = { saveDay: k => write('day-' + k, {entries: days[k] || [], runs: runs[k] || [], ...(weights[k] ? {weight: weights[k]} : {})}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}), saveTraining: () => write('training', training) };
+    store = { saveDay: k => write('day-' + k, {entries: days[k] || [], runs: runs[k] || [], ...(weights[k] ? {weight: weights[k]} : {})}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}), saveTraining: () => write('training', training), saveFoods: () => write('foods', {favs}) };
   } else {
-    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; runs = s.runs || {}; training = s.training || {}; weights = s.weights || {}; } catch (e) {}
-    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, runs, goal, profile, training, weights})); } catch (e) {} };
-    store = { saveDay: persist, saveGoal: persist, saveTraining: persist };
+    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; runs = s.runs || {}; training = s.training || {}; weights = s.weights || {}; favs = s.favs || []; } catch (e) {}
+    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, runs, goal, profile, training, weights, favs})); } catch (e) {} };
+    store = { saveDay: persist, saveGoal: persist, saveTraining: persist, saveFoods: persist };
     note('Not signed in to claude.ai, so entries are kept on this device only.');
     render();
   }
@@ -487,6 +496,7 @@ function openEditor(entry) {
     <div class="g2"><label class="f">Portion<input name="portion" value="${esc(e.portion)}" placeholder="e.g. 1 medium"></label>${field('kcal', 'Calories', 'kcal')}</div>
     <div class="g3">${field('p', 'Protein', 'g')}${field('c', 'Carbs', 'g')}${field('f', 'Fat', 'g')}</div>
     <label class="f">Meal<select name="meal">${MEALS.map(([m, l]) => `<option value="${m}" ${m === e.meal ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label class="ck"><input type="checkbox" name="fav"${e.name && isFav(e) ? ' checked' : ''}> Save as a favourite for one-tap adding</label>
     <button class="btn" type="submit">${entry ? 'Save changes' : 'Add to diary'}</button>
     ${entry ? '<button class="btn del" type="button" data-del>Delete entry</button>' : ''}`;
   $('#ed').showModal();
@@ -495,6 +505,8 @@ $('#edForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const d = Object.fromEntries(new FormData(ev.target));
   const vals = {name: d.name.trim() || 'Food', portion: d.portion.trim(), kcal: Math.round(num(d.kcal)), p: num(d.p), c: num(d.c), f: num(d.f), meal: d.meal};
+  const wasFav = editing && isFav(editing);
+  if (d.fav) setFav(vals, true, editing?.name); else if (wasFav) setFav(editing, false);
   if (editing) {
     const key = dkey(day);
     days[key] = (days[key] || []).map(x => x.id === editing.id ? {...x, ...vals} : x);
@@ -508,6 +520,71 @@ $('#edForm').addEventListener('click', e => {
     const key = dkey(day);
     days[key] = (days[key] || []).filter(x => x.id !== editing.id);
     render(); store?.saveDay(key); $('#ed').close();
+  }
+});
+
+/* ---------- quick add: favourites, recent foods, yesterday's meals ---------- */
+const fkey = e => String(e?.name || '').trim().toLowerCase();
+const isFav = e => favs.some(f => fkey(f) === fkey(e));
+const foodOf = e => ({name: String(e.name || 'Food').trim(), portion: e.portion || '', kcal: Math.round(num(e.kcal)), p: num(e.p), c: num(e.c), f: num(e.f)});
+function setFav(e, on, oldName) {
+  const k = fkey(e), ko = oldName != null ? String(oldName).trim().toLowerCase() : k;
+  favs = favs.filter(f => fkey(f) !== k && fkey(f) !== ko);
+  if (on) favs = [foodOf(e), ...favs].slice(0, 60);
+  store?.saveFoods();
+}
+function recentFoods(n = 20) {
+  const seen = new Set(), out = [];
+  for (const k of Object.keys(days).sort().reverse()) {
+    for (const e of (days[k] || []).slice().sort((a, b) => (b.t || 0) - (a.t || 0))) {
+      const id = fkey(e); if (!id || seen.has(id)) continue;
+      seen.add(id); out.push(foodOf(e)); if (out.length >= n) return out;
+    }
+  }
+  return out;
+}
+let qa = null;   // {meal, q, items: [], added: {}}
+function openQuick() {
+  qa = {meal: suggestMeal(), q: '', items: [], added: {}};
+  drawQuick(); $('#qa').showModal();
+}
+function drawQuick() {
+  const q = qa.q.trim().toLowerCase(), hit = f => !q || fkey(f).includes(q) || String(f.portion).toLowerCase().includes(q);
+  const fv = favs.filter(hit), rc = recentFoods(30).filter(f => !isFav(f) && hit(f)).slice(0, 15);
+  qa.items = [...fv, ...rc];
+  const row = (f, i) => `<li class="qr${qa.added['f' + fkey(f)] ? ' on' : ''}"><button type="button" class="row" data-q="${i}"><span class="ic">${qa.added['f' + fkey(f)] ? '✓' : '+'}</span><span class="nm">${esc(f.name)}<small>${esc([f.portion, f.p ? fmt(f.p) + ' g protein' : ''].filter(Boolean).join(' · '))}</small></span><span class="kc">${fmt(f.kcal)} kcal</span></button>
+    <button type="button" class="star" data-star="${i}" aria-pressed="${isFav(f)}" aria-label="${isFav(f) ? 'Remove from' : 'Add to'} favourites">${isFav(f) ? '★' : '☆'}</button></li>`;
+  const prev = addDays(day, -1), pk = dkey(prev), meals = MEALS.map(([m, l]) => [m, l, (days[pk] || []).filter(e => (e.meal || 'snack') === m)]).filter(x => x[2].length);
+  const n = Object.values(qa.added).reduce((a, b) => a + b, 0);  // foods and copied-meal items added this time
+  $('#qaBody').innerHTML = `
+    <h3>Add food <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    <div class="g2"><label class="f">Meal<select id="qaMeal">${MEALS.map(([m, l]) => `<option value="${m}"${m === qa.meal ? ' selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f">Search<input id="qaQ" type="search" value="${esc(qa.q)}" placeholder="e.g. oats" autocomplete="off"></label></div>
+    ${!q && meals.length ? `<div><h4>Copy from ${dkey(prev) === dkey(addDays(new Date(), -1)) ? 'yesterday' : esc(prev.toLocaleDateString(undefined, {weekday: 'long'}))}</h4><div class="chips">${meals.map(([m, l, items]) =>
+      `<button type="button" class="chip${qa.added['m' + m] ? ' on' : ''}" data-copy="${m}">${qa.added['m' + m] ? '✓ ' : ''}${l} · ${fmt(totals(items).k)} kcal</button>`).join('')}</div></div>` : ''}
+    ${fv.length ? `<div><h4>Favourites</h4><ul class="rows">${fv.map((f, i) => row(f, i)).join('')}</ul></div>` : ''}
+    ${rc.length ? `<div><h4>Recent</h4><ul class="rows">${rc.map((f, i) => row(f, i + fv.length)).join('')}</ul></div>` : ''}
+    ${!fv.length && !rc.length ? `<p class="note" style="margin:0">${q ? 'Nothing saved matches that.' : 'Foods you log show up here for one-tap adding. Tap ☆ to keep one as a favourite.'}</p>` : ''}
+    <div class="g2"><button type="button" class="btn ghost" data-hand>Enter by hand</button><button type="button" class="btn" data-close>${n ? `Done · ${n} added` : 'Done'}</button></div>`;
+}
+$('#qaBody').addEventListener('input', e => {
+  if (e.target.id === 'qaQ') { qa.q = e.target.value; const pos = e.target.selectionStart; drawQuick(); const i = $('#qaQ'); i.focus(); i.setSelectionRange(pos, pos); }
+});
+$('#qaBody').addEventListener('change', e => { if (e.target.id === 'qaMeal') qa.meal = e.target.value; });
+$('#qaBody').addEventListener('click', e => {
+  const t = e.target.closest('[data-q],[data-star],[data-copy],[data-hand],[data-close]'); if (!t) return;
+  if ('close' in t.dataset) { $('#qa').close(); return; }
+  if ('hand' in t.dataset) { $('#qa').close(); openEditor(null); const m = $('#edForm [name=meal]'); if (m) m.value = qa.meal; return; }
+  if (t.dataset.star) { const f = qa.items[+t.dataset.star]; setFav(f, !isFav(f)); drawQuick(); return; }
+  if (t.dataset.q) {
+    const f = qa.items[+t.dataset.q];
+    addEntries([{id: uid(), t: stamp(), src: 'manual', ...foodOf(f), meal: qa.meal}]);
+    qa.added['f' + fkey(f)] = (qa.added['f' + fkey(f)] || 0) + 1; drawQuick(); return;
+  }
+  if (t.dataset.copy && !qa.added['m' + t.dataset.copy]) {
+    const m = t.dataset.copy, items = (days[dkey(addDays(day, -1))] || []).filter(x => (x.meal || 'snack') === m);
+    addEntries(items.map(x => ({id: uid(), t: stamp(), src: x.src || 'manual', ...foodOf(x), meal: m})));
+    qa.added['m' + m] = items.length; drawQuick();
   }
 });
 
@@ -744,7 +821,7 @@ $('#goalIn').addEventListener('change', e => {
 });
 $('#aPhoto').addEventListener('click', () => openPicker('photo'));
 $('#aLabel').addEventListener('click', () => openPicker('label'));
-$('#aAdd').addEventListener('click', () => openEditor(null));
+$('#aAdd').addEventListener('click', () => openQuick());
 
 
 /* ---------- weigh-ins & a goal that learns from them ----------
