@@ -26,6 +26,21 @@ food by hand.
 - **Settings.** Set your daily calorie goal and your Anthropic API key. The
   key is stored in the iOS Keychain.
 
+## Web version (no install)
+
+`web/index.html` is a single-page version of the app that runs inside claude.ai,
+so you can add it to your iPhone home screen without Xcode. Open its claude.ai
+link in Safari, tap **Share → Add to Home Screen**, and sign in. Photo
+estimates run through Claude on your claude.ai account, so no API key is
+needed. Your diary is saved privately to your account, or to the device when
+you're signed out.
+
+Pages hosted on claude.ai can't reach outside services or the camera stream,
+so the web version can't look up barcodes in Open Food Facts. Its **Scan
+label** button takes a photo of the nutrition label or the front of the pack
+instead, and Claude reads the values from it. The native app above keeps live
+barcode scanning.
+
 ## Setup
 
 1. Open `CalorieSnap.xcodeproj` in Xcode 15 or later.
