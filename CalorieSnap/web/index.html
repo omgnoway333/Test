@@ -61,6 +61,9 @@ h2 span{font-variant-numeric:tabular-nums}
 .wk .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 .wk.sel{font-weight:600}
 .goal{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}
+.burn{font-size:13px;color:var(--tom);font-weight:600;margin-top:2px}
+.burn:empty{display:none}
+.row .ic.run{background:color-mix(in srgb,var(--tom) 15%,transparent);color:var(--tom)}
 .res{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
 .res div{display:flex;justify-content:space-between;gap:10px}
 .res b{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -123,11 +126,14 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
       <div class="big" id="eaten">0</div>
       <div class="sub" id="ofGoal">of 2,000 kcal</div>
       <div class="left" id="left">2,000 left</div>
+      <div class="burn" id="burn"></div>
     </div>
   </div>
 
   <div class="macros" id="macros"></div>
   <div id="meals"></div>
+  <h2>Runs <button type="button" class="lk" id="aRun">+ Log run</button></h2>
+  <div id="runs"></div>
 
   <h2>Last 7 days <span id="avg"></span></h2>
   <div class="week" id="week"></div>
@@ -149,6 +155,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
 
 <dialog id="rv"><div class="sh" id="rvBody"></div></dialog>
 <dialog id="ed"><form class="sh" id="edForm"></form></dialog>
+<dialog id="rn"><form class="sh" id="rnForm"></form></dialog>
 <dialog id="pl"><form class="sh" id="plForm"></form></dialog>
 
 <script>
@@ -169,6 +176,7 @@ let day = midnight(new Date());
 let days = {};
 let goal = 2000;
 let profile = null;
+let runs = {};
 let store = null;
 const note = t => { $('#note').textContent = t; };
 
@@ -187,13 +195,13 @@ async function initStore() {
     const timer = setTimeout(() => note('Your saved diary can’t be reached yet. Still trying…'), 10000);
     col.onSnapshot(snap => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); note(''); }
-      const next = {}; let g = goal, prof = profile;
+      const next = {}, nextRuns = {}; let g = goal, prof = profile;
       for (const d of snap.docs) {
         const v = d.data() || {};
         if (d.id === 'settings') { if (+v.goal > 0) g = +v.goal; prof = v.profile && typeof v.profile === 'object' ? v.profile : null; }
-        else if (d.id.startsWith('day-')) next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : [];
+        else if (d.id.startsWith('day-')) { next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : []; nextRuns[d.id.slice(4)] = Array.isArray(v.runs) ? v.runs : []; }
       }
-      days = next; goal = g; profile = prof; render();
+      days = next; runs = nextRuns; goal = g; profile = prof; render();
     }, e => { clearTimeout(timer); note('Couldn’t load your saved diary (' + e.code + '). New entries may not be kept.'); });
     const queue = {};
     const write = (docId, body) => {
@@ -202,10 +210,10 @@ async function initStore() {
         .catch(e => note(e.code === 'quota_exceeded' ? 'Storage is full. Older days need clearing.' : 'Couldn’t save (' + (e.code || 'error') + '). Try again.'));
       return queue[docId];
     };
-    store = { saveDay: k => write('day-' + k, {entries: days[k] || []}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}) };
+    store = { saveDay: k => write('day-' + k, {entries: days[k] || [], runs: runs[k] || []}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}) };
   } else {
-    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; } catch (e) {}
-    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, goal, profile})); } catch (e) {} };
+    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; runs = s.runs || {}; } catch (e) {}
+    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, runs, goal, profile})); } catch (e) {} };
     store = { saveDay: persist, saveGoal: persist };
     note('Not signed in to claude.ai, so entries are kept on this device only.');
     render();
@@ -239,6 +247,13 @@ function render() {
   $('#macros').innerHTML = mac.map(([n, g, tg, c]) =>
     `<div class="mac"><span>${n}</span><strong>${fmt(g)} g</strong><i style="--w:${Math.min(100, g/tg*100)}%;--c:${c}"></i></div>`).join('');
 
+  const dayRuns = runs[key] || [];
+  const burned = dayRuns.reduce((a, r) => a + num(r.kcal), 0);
+  $('#burn').textContent = burned ? `${fmt(burned)} burned running` : '';
+  $('#runs').innerHTML = dayRuns.length
+    ? `<ul class="rows">${dayRuns.map(r => `<li><button class="row" data-run="${esc(r.id)}"><span class="ic run">${RUN_ICON}</span><span class="nm">Run · ${esc(km1(r.km))} km${r.mins ? `<small>${esc(fmt(r.mins))} min · ${esc(paceOf(r))}/km</small>` : ''}</span><span class="kc">${fmt(r.kcal)} kcal burned</span></button></li>`).join('')}</ul>`
+      + (profile?.runKm ? `<p class="note">Your daily goal already includes about ${fmt(0.9 * (profile.kg || 0) * profile.runKm / 7)} kcal a day for running, averaged over the week, so this isn't added on top.</p>` : '')
+    : `<p class="note" style="margin-top:4px">No run logged ${isToday ? 'today' : 'this day'}.</p>`;
   $('#meals').innerHTML = list.length ? MEALS.map(([m, label]) => {
     const items = list.filter(e => (e.meal || 'snack') === m);
     if (!items.length) return '';
@@ -419,6 +434,46 @@ $('#edForm').addEventListener('click', e => {
     render(); store?.saveDay(key); $('#ed').close();
   }
 });
+
+/* ---------- runs ---------- */
+const RUN_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="2"/><path d="M8 21l3-6 3 2v4M6 12l3-4h5l3 4M11 15l-1-5"/></svg>';
+const km1 = n => (Math.round(num(n) * 100) / 100).toString();
+const paceOf = r => { const s = Math.round(num(r.mins) * 60 / num(r.km)); return isFinite(s) && s > 0 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '–'; };
+// Running costs roughly 1 kcal per kg of body weight per km, whatever the pace.
+const runKcal = (kg, km) => Math.round(num(kg) * num(km));
+let editingRun = null;
+function openRun(r) {
+  editingRun = r || null;
+  const kg = r?.kgUsed || profile?.kg || '';
+  $('#rnForm').innerHTML = `
+    <h3>${r ? 'Edit run' : 'Log run'} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    <div class="g2"><label class="f">Distance (km)<input name="km" type="number" inputmode="decimal" step="any" min="0" required value="${esc(r?.km ?? '')}" placeholder="e.g. 5"></label>
+      <label class="f">Time (min, optional)<input name="mins" type="number" inputmode="decimal" step="any" min="0" value="${esc(r?.mins ?? '')}" placeholder="e.g. 32"></label></div>
+    <label class="f">Your weight (kg)<input name="kg" type="number" inputmode="decimal" step="any" min="30" required value="${esc(kg)}" placeholder="e.g. 84"></label>
+    <div class="res"><div class="tg"><span>Calories burned</span><b id="rnK">–</b></div><small class="note" style="margin:0">About 1 kcal per kg per km. Treadmill and outdoor runs count the same.</small></div>
+    <button class="btn" type="submit">${r ? 'Save run' : 'Add run'}</button>
+    ${r ? '<button class="btn del" type="button" data-del>Delete run</button>' : ''}`;
+  drawRun(); $('#rn').showModal();
+}
+function drawRun() { const d = Object.fromEntries(new FormData($('#rnForm'))); const k = runKcal(d.kg, d.km); $('#rnK').textContent = k ? fmt(k) + ' kcal' : '–'; }
+$('#rnForm').addEventListener('input', drawRun);
+$('#rnForm').addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) $('#rn').close();
+  if (e.target.closest('[data-del]') && editingRun) {
+    const key = dkey(day); runs[key] = (runs[key] || []).filter(x => x.id !== editingRun.id);
+    render(); store?.saveDay(key); $('#rn').close();
+  }
+});
+$('#rnForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const d = Object.fromEntries(new FormData(ev.target)), key = dkey(day);
+  if (!(num(d.km) > 0 && num(d.kg) > 0)) return;
+  const vals = {km: num(d.km), mins: num(d.mins) || null, kgUsed: num(d.kg), kcal: runKcal(d.kg, d.km)};
+  runs[key] = editingRun ? (runs[key] || []).map(x => x.id === editingRun.id ? {...x, ...vals} : x) : [...(runs[key] || []), {id: uid(), t: stamp(), ...vals}];
+  render(); store?.saveDay(key); $('#rn').close();
+});
+$('#runs').addEventListener('click', e => { const b = e.target.closest('[data-run]'); if (!b) return; const r = (runs[dkey(day)] || []).find(x => x.id === b.dataset.run); if (r) openRun(r); });
+$('#aRun').addEventListener('click', () => openRun(null));
 
 /* ---------- fat-loss goal planner ---------- */
 const ACT = [['1.2', 'Mostly sitting (desk job)'], ['1.375', 'On my feet some of the day'], ['1.55', 'Active job, on my feet most of the day']];
