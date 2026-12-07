@@ -65,6 +65,7 @@ h2 span{font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 .xlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:18px;padding:0 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .xlink span{color:var(--leaf)}
+.lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
 .act{min-height:56px;border-radius:16px;border:0;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--panel);font-size:14px}
@@ -127,7 +128,8 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   <div class="week" id="week"></div>
 
   <div class="goal"><label for="goalIn">Daily goal</label><input id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50" value="2000"> kcal</div>
-  <a class="xlink" href="https://claude.ai/artifact/WHXmDdRBsRpLg3vaZhV9kY">Training plan: Back to Running <span aria-hidden="true">→</span></a>
+  <a class="xlink" id="xlink" href="https://claude.ai/artifact/WHXmDdRBsRpLg3vaZhV9kY">Training plan: Back to Running <span aria-hidden="true">→</span></a>
+  <p class="note" id="linkhint" hidden>Didn’t open? <button type="button" class="lk" id="copyLink">Copy link</button> and paste it into Safari.</p>
   <p class="note" id="note"></p>
   <p class="note">Photo estimates come from Claude and are approximate. Check portions before logging.</p>
 </div>
@@ -427,6 +429,16 @@ $('#goalIn').addEventListener('change', e => {
 $('#aPhoto').addEventListener('click', () => openPicker('photo'));
 $('#aLabel').addEventListener('click', () => openPicker('label'));
 $('#aAdd').addEventListener('click', () => openEditor(null));
+
+/* Open Back to Running: swap the whole window when allowed (home-screen apps), else the normal link. */
+$('#xlink').addEventListener('click', e => {
+  try { window.top.location.href = e.currentTarget.href; e.preventDefault(); return; } catch (err) {}
+  setTimeout(() => { if (document.visibilityState === 'visible') $('#linkhint').hidden = false; }, 1500);
+});
+$('#copyLink').addEventListener('click', e => {
+  const b = e.currentTarget, u = $('#xlink').href;
+  (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = u; });
+});
 
 render();
 initStore();
