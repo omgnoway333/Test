@@ -60,7 +60,12 @@ h2 span{font-variant-numeric:tabular-nums}
 .wk .bar em{position:absolute;top:0;bottom:0;left:var(--g);width:2px;background:var(--ink);opacity:.35}
 .wk .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 .wk.sel{font-weight:600}
-.goal{display:flex;align-items:center;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}
+.goal{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:22px;color:var(--mute);font-size:14px}
+.res{background:var(--panel);border-radius:14px;padding:12px 14px;display:grid;gap:4px;font-size:15px}
+.res div{display:flex;justify-content:space-between;gap:10px}
+.res b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .tg{font-size:20px;color:var(--leaf);border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+.seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .goal input{width:6em;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 .xlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:18px;padding:0 14px;border-radius:99px;border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
@@ -127,7 +132,8 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   <h2>Last 7 days <span id="avg"></span></h2>
   <div class="week" id="week"></div>
 
-  <div class="goal"><label for="goalIn">Daily goal</label><input id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50" value="2000"> kcal</div>
+  <div class="goal"><label for="goalIn">Daily goal</label><input id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50" value="2000"> kcal <button type="button" class="lk" id="aPlan">Work out a fat-loss goal</button></div>
+  <p class="note" id="planNote"></p>
   <a class="xlink" id="xlink" href="https://claude.ai/artifact/WHXmDdRBsRpLg3vaZhV9kY">Training plan: Back to Running <span aria-hidden="true">→</span></a>
   <p class="note" id="linkhint" hidden>Didn’t open? <button type="button" class="lk" id="copyLink">Copy link</button> and paste it into Safari.</p>
   <p class="note" id="note"></p>
@@ -143,6 +149,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
 
 <dialog id="rv"><div class="sh" id="rvBody"></div></dialog>
 <dialog id="ed"><form class="sh" id="edForm"></form></dialog>
+<dialog id="pl"><form class="sh" id="plForm"></form></dialog>
 
 <script>
 {
@@ -161,6 +168,7 @@ const suggestMeal = () => { const h = new Date().getHours(); return h>=4&&h<11?'
 let day = midnight(new Date());
 let days = {};
 let goal = 2000;
+let profile = null;
 let store = null;
 const note = t => { $('#note').textContent = t; };
 
@@ -179,13 +187,13 @@ async function initStore() {
     const timer = setTimeout(() => note('Your saved diary can’t be reached yet. Still trying…'), 10000);
     col.onSnapshot(snap => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); note(''); }
-      const next = {}; let g = goal;
+      const next = {}; let g = goal, prof = profile;
       for (const d of snap.docs) {
         const v = d.data() || {};
-        if (d.id === 'settings') { if (+v.goal > 0) g = +v.goal; }
+        if (d.id === 'settings') { if (+v.goal > 0) g = +v.goal; prof = v.profile && typeof v.profile === 'object' ? v.profile : null; }
         else if (d.id.startsWith('day-')) next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : [];
       }
-      days = next; goal = g; render();
+      days = next; goal = g; profile = prof; render();
     }, e => { clearTimeout(timer); note('Couldn’t load your saved diary (' + e.code + '). New entries may not be kept.'); });
     const queue = {};
     const write = (docId, body) => {
@@ -194,10 +202,10 @@ async function initStore() {
         .catch(e => note(e.code === 'quota_exceeded' ? 'Storage is full. Older days need clearing.' : 'Couldn’t save (' + (e.code || 'error') + '). Try again.'));
       return queue[docId];
     };
-    store = { saveDay: k => write('day-' + k, {entries: days[k] || []}), saveGoal: () => write('settings', {goal}) };
+    store = { saveDay: k => write('day-' + k, {entries: days[k] || []}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}) };
   } else {
-    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; } catch (e) {}
-    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, goal})); } catch (e) {} };
+    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; } catch (e) {}
+    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, goal, profile})); } catch (e) {} };
     store = { saveDay: persist, saveGoal: persist };
     note('Not signed in to claude.ai, so entries are kept on this device only.');
     render();
@@ -222,9 +230,12 @@ function render() {
   const C = 2 * Math.PI * 50;
   $('#arc').setAttribute('stroke-dasharray', `${Math.min(t.k / goal, 1) * C} ${C}`);
   if ($('#goalIn') !== document.activeElement) $('#goalIn').value = goal;
+  $('#planNote').textContent = profile?.target
+    ? `Fat-loss plan: maintenance about ${fmt(profile.maint)} kcal (BMR ${fmt(profile.bmr)} + daily life + ${fmt(profile.runKm)} km running a week), minus ${fmt(profile.maint - profile.target)} a day. Protein target ${fmt(profile.protein)} g.${goal !== profile.target ? ' You have since changed the goal by hand.' : ''}`
+    : '';
 
   // Rough targets for the macro bars: 25% protein, 50% carbs, 25% fat of the goal.
-  const mac = [['Protein', t.p, goal*.25/4, 'var(--sky)'], ['Carbs', t.c, goal*.5/4, 'var(--butter)'], ['Fat', t.f, goal*.25/9, 'var(--tom)']];
+  const mac = [['Protein', t.p, profile?.protein || goal*.25/4, 'var(--sky)'], ['Carbs', t.c, goal*.5/4, 'var(--butter)'], ['Fat', t.f, goal*.25/9, 'var(--tom)']];
   $('#macros').innerHTML = mac.map(([n, g, tg, c]) =>
     `<div class="mac"><span>${n}</span><strong>${fmt(g)} g</strong><i style="--w:${Math.min(100, g/tg*100)}%;--c:${c}"></i></div>`).join('');
 
@@ -408,6 +419,78 @@ $('#edForm').addEventListener('click', e => {
     render(); store?.saveDay(key); $('#ed').close();
   }
 });
+
+/* ---------- fat-loss goal planner ---------- */
+const ACT = [['1.2', 'Mostly sitting (desk job)'], ['1.375', 'On my feet some of the day'], ['1.55', 'Active job, on my feet most of the day']];
+const RATE = [['0.25', 'Gentle', '¼ kg a week'], ['0.5', 'Steady', '½ kg a week'], ['0.75', 'Faster', '¾ kg a week']];
+function planCalc(d) {
+  const kg = d.wUnit === 'st' ? num(d.w) * 6.35029 : num(d.w);
+  const cm = d.hUnit === 'ft' ? (num(d.ft) * 12 + num(d.inch)) * 2.54 : num(d.h);
+  const age = num(d.age);
+  if (!(kg > 30 && cm > 120 && age >= 16)) return null;
+  // Mifflin-St Jeor BMR; daily life multiplier excludes running, which is added separately.
+  const bmr = 10 * kg + 6.25 * cm - 5 * age + (d.sex === 'f' ? -161 : 5);
+  const life = bmr * num(d.act || 1.2);
+  // Running costs roughly 1 kcal per kg per km; ~0.9 of that is on top of what you'd burn anyway.
+  const run = 0.9 * kg * num(d.runKm) / 7;
+  const maint = life + run;
+  const deficit = num(d.rate) * 7700 / 7;
+  const raw = maint - deficit;
+  const target = Math.round(Math.max(raw, bmr) / 10) * 10;
+  return {kg, bmr: Math.round(bmr), life: Math.round(life), run: Math.round(run), maint: Math.round(maint), deficit: Math.round(deficit), target, floored: raw < bmr, protein: Math.round(kg * 1.8)};
+}
+function openPlanner(draft) {
+  const p = draft || profile || {sex: 'm', age: '', w: '', wUnit: 'kg', h: '', hUnit: 'cm', ft: '', inch: '', act: '1.2', runKm: 15, rate: '0.5'};
+  const opt = (list, v) => list.map(([val, l]) => `<option value="${val}" ${String(v) === val ? 'selected' : ''}>${l}</option>`).join('');
+  $('#plForm').innerHTML = `
+    <h3>Fat-loss goal <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    <small class="note" style="margin:0">Your BMR comes from your body stats, and your runs add on top. Saved privately to your account.</small>
+    <div class="g3"><label class="f">Sex<select name="sex">${opt([['m','Male'],['f','Female']], p.sex)}</select></label>
+      <label class="f">Age<input name="age" type="number" inputmode="numeric" min="16" max="100" value="${esc(p.age)}" placeholder="years"></label>
+      <label class="f">Weight in<select name="wUnit">${opt([['kg','kg'],['st','stone']], p.wUnit)}</select></label></div>
+    <label class="f">Weight<input name="w" type="number" inputmode="decimal" step="any" value="${esc(p.w)}" placeholder="${p.wUnit === 'st' ? 'e.g. 13.5 (13 st 7 lb)' : 'e.g. 85'}"></label>
+    <div class="g3"><label class="f">Height in<select name="hUnit">${opt([['cm','cm'],['ft','ft + in']], p.hUnit)}</select></label>
+      ${p.hUnit === 'ft'
+        ? `<label class="f">Feet<input name="ft" type="number" inputmode="numeric" value="${esc(p.ft)}" placeholder="5"></label><label class="f">Inches<input name="inch" type="number" inputmode="decimal" step="any" value="${esc(p.inch)}" placeholder="10"></label>`
+        : `<label class="f" style="grid-column:span 2">Height<input name="h" type="number" inputmode="decimal" step="any" value="${esc(p.h)}" placeholder="cm, e.g. 178"></label>`}</div>
+    <label class="f">Day-to-day activity, not counting runs<select name="act">${opt(ACT, p.act)}</select></label>
+    <label class="f">Running per week (km)<input name="runKm" type="number" inputmode="decimal" step="any" min="0" value="${esc(p.runKm)}"></label>
+    <small class="note" style="margin:0">Your Back to Running log shows about 10 to 14 km a week lately, building towards 15 to 18 km.</small>
+    <label class="f">How fast<select name="rate">${RATE.map(([v, n, d]) => `<option value="${v}" ${String(p.rate) === v ? 'selected' : ''}>${n}: ${d}</option>`).join('')}</select></label>
+    <div class="res" id="plRes"></div>
+    <button class="btn" type="submit" id="plUse" disabled>Use this goal</button>`;
+  drawPlan();
+  if (!$('#pl').open) $('#pl').showModal();
+}
+function planData() { return Object.fromEntries(new FormData($('#plForm'))); }
+function drawPlan() {
+  const r = planCalc(planData());
+  $('#plUse').disabled = !r;
+  $('#plRes').innerHTML = r ? `
+    <div><span>BMR (at rest)</span><b>${fmt(r.bmr)} kcal</b></div>
+    <div><span>+ daily life</span><b>${fmt(r.life - r.bmr)} kcal</b></div>
+    <div><span>+ running, averaged per day</span><b>${fmt(r.run)} kcal</b></div>
+    <div><span>= maintenance</span><b>${fmt(r.maint)} kcal</b></div>
+    <div><span>− deficit</span><b>${fmt(r.maint - r.target)} kcal</b></div>
+    <div class="tg"><span>Daily goal</span><b>${fmt(r.target)} kcal</b></div>
+    <div><span>Protein to keep muscle</span><b>${fmt(r.protein)} g</b></div>
+    ${r.floored ? `<small class="note" style="margin:0">Kept at your BMR rather than going lower, since you're training: about ${((r.maint - r.target) * 7 / 7700).toFixed(2)} kg a week instead.</small>` : ''}
+    <small class="note" style="margin:0">An estimate. Weigh yourself a few mornings a week and compare 2 to 3 week averages: if it isn't moving, drop the goal by 100 to 150 kcal; if you feel flat on runs, raise it.</small>`
+    : '<span class="note" style="margin:0">Fill in age, weight and height to see your numbers.</span>';
+}
+$('#plForm').addEventListener('input', e => {
+  // Switching units redraws the form, keeping what was typed (nothing is saved until "Use this goal").
+  if (e.target.name === 'hUnit' || e.target.name === 'wUnit') { openPlanner({...(profile || {}), ...planData()}); return; }
+  drawPlan();
+});
+$('#plForm').addEventListener('click', e => { if (e.target.closest('[data-close]')) $('#pl').close(); });
+$('#plForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const d = planData(), r = planCalc(d); if (!r) return;
+  profile = {...d, bmr: r.bmr, maint: r.maint, target: r.target, protein: r.protein, kg: Math.round(r.kg * 10) / 10};
+  goal = r.target; render(); store?.saveGoal(); $('#pl').close();
+});
+$('#aPlan').addEventListener('click', () => openPlanner());
 
 /* ---------- navigation & settings ---------- */
 $('#meals').addEventListener('click', e => {
