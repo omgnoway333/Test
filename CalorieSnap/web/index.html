@@ -120,6 +120,12 @@ h2 span{font-variant-numeric:tabular-nums}
 .feel label{position:relative}.feel input{position:absolute;opacity:0}
 .feel span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-weight:600;cursor:pointer}
 .feel input:checked+span{border-color:var(--leaf);background:var(--leafSoft)}.feel input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:2px}
+.wcard{display:grid;gap:10px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.wrow input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;color:var(--ink);width:100%}
+.wch svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:12px}
+.wch circle{fill:var(--sky)}.wch .tl{stroke:var(--leaf);stroke-width:2.5;stroke-linecap:round}
+.wax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
@@ -184,6 +190,9 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   <h2>Runs <button type="button" class="lk" id="aRun">+ Log run</button></h2>
   <div id="runs"></div>
 
+  <h2>Weight <span id="wHead"></span></h2>
+  <div class="wcard" id="wCard"></div>
+
   <h2>Last 7 days <span id="avg"></span></h2>
   <div class="week" id="week"></div>
 
@@ -230,6 +239,7 @@ let days = {};
 let goal = 2000;
 let profile = null;
 let runs = {};
+let weights = {};   // day key -> morning weight in kg
 let store = null;
 const note = t => { $('#note').textContent = t; };
 
@@ -248,14 +258,14 @@ async function initStore() {
     const timer = setTimeout(() => note('Your saved diary can’t be reached yet. Still trying…'), 10000);
     col.onSnapshot(snap => {
       if (!snap.metadata.fromCache) { clearTimeout(timer); note(''); }
-      const next = {}, nextRuns = {}; let g = goal, prof = profile, tr = {};
+      const next = {}, nextRuns = {}, nextW = {}; let g = goal, prof = profile, tr = {};
       for (const d of snap.docs) {
         const v = d.data() || {};
         if (d.id === 'settings') { if (+v.goal > 0) g = +v.goal; prof = v.profile && typeof v.profile === 'object' ? v.profile : null; }
         else if (d.id === 'training') tr = v;
-        else if (d.id.startsWith('day-')) { next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : []; nextRuns[d.id.slice(4)] = Array.isArray(v.runs) ? v.runs : []; }
+        else if (d.id.startsWith('day-')) { next[d.id.slice(4)] = Array.isArray(v.entries) ? v.entries : []; nextRuns[d.id.slice(4)] = Array.isArray(v.runs) ? v.runs : []; if (num(v.weight) > 0) nextW[d.id.slice(4)] = num(v.weight); }
       }
-      days = next; runs = nextRuns; goal = g; profile = prof; training = tr; render();
+      days = next; runs = nextRuns; weights = nextW; goal = g; profile = prof; training = tr; render();
     }, e => { clearTimeout(timer); note('Couldn’t load your saved diary (' + e.code + '). New entries may not be kept.'); });
     const queue = {};
     const write = (docId, body) => {
@@ -264,10 +274,10 @@ async function initStore() {
         .catch(e => note(e.code === 'quota_exceeded' ? 'Storage is full. Older days need clearing.' : 'Couldn’t save (' + (e.code || 'error') + '). Try again.'));
       return queue[docId];
     };
-    store = { saveDay: k => write('day-' + k, {entries: days[k] || [], runs: runs[k] || []}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}), saveTraining: () => write('training', training) };
+    store = { saveDay: k => write('day-' + k, {entries: days[k] || [], runs: runs[k] || [], ...(weights[k] ? {weight: weights[k]} : {})}), saveGoal: () => write('settings', profile ? {goal, profile} : {goal}), saveTraining: () => write('training', training) };
   } else {
-    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; runs = s.runs || {}; training = s.training || {}; } catch (e) {}
-    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, runs, goal, profile, training})); } catch (e) {} };
+    try { const s = JSON.parse(localStorage.getItem('caloriesnap') || '{}'); days = s.days || {}; goal = s.goal || 2000; profile = s.profile || null; runs = s.runs || {}; training = s.training || {}; weights = s.weights || {}; } catch (e) {}
+    const persist = () => { try { localStorage.setItem('caloriesnap', JSON.stringify({days, runs, goal, profile, training, weights})); } catch (e) {} };
     store = { saveDay: persist, saveGoal: persist, saveTraining: persist };
     note('Not signed in to claude.ai, so entries are kept on this device only.');
     render();
@@ -332,6 +342,7 @@ function render() {
     `<button class="wk${dkey(d) === key ? ' sel' : ''}" data-day="${dkey(d)}"><span>${d.toLocaleDateString(undefined, {weekday:'short'})}</span><span class="bar"><i class="${vals[i] > allows[i] ? 'ov' : ''}" style="--w:${vals[i]/scale*100}%"></i><em style="--g:${allows[i]/scale*100}%"></em></span><span class="n">${vals[i] ? fmt(vals[i]) : '–'}</span></button>`).join('');
   const logged = vals.filter(v => v > 0);
   $('#avg').textContent = logged.length ? `avg ${fmt(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal` : '';
+  renderWeight();
   renderTrain();
 }
 
@@ -513,7 +524,7 @@ function openRun(r, opt = {}) {
   editingRun = r || null;
   editingKey = r ? (opt.key || dkey(day)) : null;
   const date = opt.key || dkey(day), sid = r ? r.sessionId || '' : opt.sessionId || '';
-  const kg = r?.kgUsed || profile?.kg || '';
+  const kg = r?.kgUsed || curKg() || '';
   const ck = (n, on, label) => `<label class="ck"><input type="checkbox" name="${n}"${on ? ' checked' : ''}> ${label}</label>`;
   $('#rnForm').innerHTML = `
     <h3>${r ? 'Edit run' : 'Log run'} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
@@ -735,6 +746,75 @@ $('#aPhoto').addEventListener('click', () => openPicker('photo'));
 $('#aLabel').addEventListener('click', () => openPicker('label'));
 $('#aAdd').addEventListener('click', () => openEditor(null));
 
+
+/* ---------- weigh-ins & a goal that learns from them ----------
+   The scale trend (a straight-line fit over the last 4 weeks, which ignores day-to-day water swings)
+   plus what you logged gives your real burn: intake + (kg lost a day x 7,700 kcal). */
+const WIN = 28;
+const curKg = () => { const t = wTrend(); return t ? Math.round(t.now * 10) / 10 : num(profile?.kg) || null; };
+const dIdx = k => Math.round((Date.parse(k + 'T12:00:00') - Date.parse(dkey(new Date()) + 'T12:00:00')) / 864e5);
+const wPoints = n => Object.entries(weights).filter(([k, v]) => num(v) > 0 && dIdx(k) > -n && dIdx(k) <= 0)
+  .map(([k, v]) => [dIdx(k), num(v)]).sort((a, b) => a[0] - b[0]);
+function wTrend(n = WIN) {
+  const pts = wPoints(n); if (pts.length < 2) return pts.length ? {now: pts[0][1], perWeek: 0, n: 1, span: 0} : null;
+  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  const sxx = pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0), b = sxx ? pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / sxx : 0;
+  return {now: my - b * mx, perWeek: b * 7, n: pts.length, span: pts[pts.length - 1][0] - pts[0][0], b, a: my - b * mx};
+}
+function adapt() {
+  const t = wTrend(), intake = Array.from({length: WIN}, (_, i) => totals(days[dkey(addDays(new Date(), -i))] || []).k).filter(k => k >= 800);
+  const need = [];
+  if (!t || t.n < 6) need.push(`${6 - (t?.n || 0)} more weigh-in${6 - (t?.n || 0) === 1 ? '' : 's'}`);
+  else if (t.span < 13) need.push(`${13 - t.span} more day${13 - t.span === 1 ? '' : 's'} between your first and latest weigh-in`);
+  if (intake.length < 10) need.push(`${10 - intake.length} more fully logged day${10 - intake.length === 1 ? '' : 's'}`);
+  if (need.length) return {need};
+  const avgIn = intake.reduce((a, b) => a + b, 0) / intake.length;
+  const burn = avgIn - t.perWeek / 7 * 7700;
+  const rate = num(profile?.rate) || 0.5, floor = num(profile?.bmr);
+  const raw = burn - rate * 7700 / 7, suggest = Math.round(Math.max(raw, floor, 1200) / 10) * 10;
+  return {t, avgIn, burn, rate, suggest, floored: raw < Math.max(floor, 1200), expect: (burn - suggest) * 7 / 7700, days: intake.length};
+}
+const floorTxt = a => num(profile?.bmr) >= 1200 ? `your BMR (${fmt(profile.bmr)} kcal)` : '1,200 kcal';
+function renderWeight() {
+  const key = dkey(day), isToday = key === dkey(new Date()), t = wTrend();
+  $('#wHead').textContent = t && t.n > 1 ? `${t.now.toFixed(1)} kg trend · ${t.perWeek > 0 ? '+' : t.perWeek < 0 ? '−' : ''}${Math.abs(t.perWeek).toFixed(2)} kg/wk` : '';
+  // 6-week chart: dots are weigh-ins, the line is the 4-week trend.
+  const pts = wPoints(42); let chart = '';
+  if (pts.length > 1) {
+    const ys = pts.map(p => p[1]), lo = Math.min(...ys) - .4, hi = Math.max(...ys) + .4, X = d => (d + 41) / 41 * 292 + 4, Y = v => 6 + (hi - v) / (hi - lo) * 68;
+    const line = t && t.n > 1 ? (() => { const x0 = Math.max(-WIN + 1, pts.find(p => p[0] > -WIN)?.[0] ?? 0); return `<line x1="${X(x0)}" y1="${Y(t.a + t.b * x0)}" x2="${X(0)}" y2="${Y(t.a)}" class="tl"/>`; })() : '';
+    chart = `<div class="wch"><svg viewBox="0 0 300 80" role="img" aria-label="Weigh-ins over the last six weeks">${line}${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3"/>`).join('')}</svg>
+      <div class="wax"><span>${addDays(new Date(), -41).toLocaleDateString(undefined, {day: 'numeric', month: 'short'})}</span><span>${(lo + .4).toFixed(1)} to ${(hi - .4).toFixed(1)} kg</span><span>Today</span></div></div>`;
+  }
+  const a = adapt();
+  let learn;
+  if (a.need) learn = `<p class="note" style="margin:0">Weigh in each morning and log your food fully. After about two weeks, CalorieSnap works out what you really burn from your weight trend and suggests a goal. Still needed: ${esc(a.need.join(' and '))}.</p>`;
+  else {
+    const diff = a.suggest - goal;
+    learn = `<div class="res"><div><span>Average logged intake (${a.days} days)</span><b>${fmt(a.avgIn)} kcal</b></div>
+      <div><span>Weight trend</span><b>${a.t.perWeek > 0 ? '+' : '−'}${Math.abs(a.t.perWeek).toFixed(2)} kg a week</b></div>
+      <div><span>So you actually burn about</span><b>${fmt(a.burn)} kcal</b></div>
+      ${profile?.maint ? `<div><span>The formula guessed</span><b>${fmt(profile.maint)} kcal</b></div>` : ''}
+      <div class="tg"><span>Goal for ${a.rate} kg a week</span><b>${fmt(a.suggest)} kcal</b></div>
+      ${a.floored ? `<small class="note" style="margin:0">Kept at ${floorTxt(a)} rather than going lower, since you're training: about ${Math.max(0, a.expect).toFixed(2)} kg a week instead of ${a.rate}.</small>` : ''}
+      ${Math.abs(diff) >= 50 ? `<button type="button" class="btn" id="wUse">Use ${fmt(a.suggest)} kcal (${diff > 0 ? '+' : '−'}${fmt(Math.abs(diff))})</button>` : `<small class="note" style="margin:0">Your current ${fmt(goal)} kcal goal already matches this.</small>`}
+      <small class="note" style="margin:0">Based on the last 4 weeks. Days under 800 kcal are skipped as not fully logged. If you skip logging snacks, this reads low.</small></div>`;
+  }
+  $('#wCard').innerHTML = `<form class="wrow" id="wForm"><label class="f">${isToday ? "This morning's weight" : 'Weight on ' + esc($('#dayName').textContent)}<input name="w" type="number" inputmode="decimal" step="0.1" min="30" max="300" value="${esc(weights[key] ?? '')}" placeholder="${esc(curKg() ?? 'kg')}"></label>
+    <button class="btn" type="submit">${weights[key] ? 'Update' : 'Save'}</button></form>${chart}${learn}`;
+}
+$('#wCard').addEventListener('submit', e => {
+  e.preventDefault();
+  const key = dkey(day), v = Math.round(num(new FormData(e.target).get('w')) * 10) / 10;
+  if (v >= 30 && v <= 300) weights[key] = v; else if (!e.target.w.value) delete weights[key]; else return;
+  render(); store?.saveDay(key);
+});
+$('#wCard').addEventListener('click', e => {
+  if (!e.target.closest('#wUse')) return;
+  const a = adapt(); if (a.need) return;
+  goal = a.suggest; if (profile) profile = {...profile, target: a.suggest, kg: curKg() || profile.kg};
+  render(); store?.saveGoal();
+});
 
 /* ---------- training plan (moved in from Back to Running) ---------- */
 let training = {};            // {startDate, maxHr, base5k} saved privately with the diary
