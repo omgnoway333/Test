@@ -157,9 +157,12 @@ h2 span{font-variant-numeric:tabular-nums}
 .fx .mat{fill:var(--line);opacity:.55}.fx .bd,.fx .arh,.fx .sah{fill:var(--ink)}.fx .lg{stroke-width:9}
 .fx .ar,.fx .sa{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.fx .sa{stroke-width:6}.fx .sb{fill:var(--tom)}
 .fx .ltr{font:700 28px Outfit,system-ui,sans-serif;fill:var(--tom)}.fx .vw{font:500 8px Outfit,system-ui,sans-serif;fill:var(--mute)}.fx .lft{font:600 12px Outfit,system-ui,sans-serif;fill:var(--mute)}
+.fx .mv line,.fx .mv polyline{stroke:var(--sky);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.fx .ey{fill:var(--panel)}
+.fxc{display:block;font-size:12.5px;line-height:1.25;color:var(--sky);font-weight:600;text-align:center;margin-top:5px;min-height:2.5em;width:132px}
+.fxcap{font-size:19px;font-weight:600;color:var(--sky);text-align:center;margin:0;min-height:1.4em}
 .fxkey{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:0}.fxkey i{width:18px;height:5px;border-radius:3px;background:var(--tom)}
 #fxv .fx{width:100%;cursor:default}#fxv .g2{margin-top:2px}
-@media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx{width:104px}}
+@media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx,.fxc{width:104px}}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
@@ -1270,15 +1273,71 @@ const FIG = (() => {
     return [j, [j[0] + l2 * Math.cos(ang), j[1] + l2 * Math.sin(ang)]];
   };
   const lerp = (a, b, u) => Array.isArray(a) ? a.map((v, i) => v + ((b?.[i] ?? v) - v) * u) : a;
+  function phase(id, ms) {
+    const d = D[id], n = d.keys.length, durs = d.durs || Array(n).fill(d.dur), total = durs.reduce((a, b) => a + b, 0);
+    let t = ((ms % total) + total) % total, i = 0; while (t >= durs[i]) { t -= durs[i]; i++; }
+    return {i, n, r: t / durs[i], u: (1 - Math.cos(Math.PI * t / durs[i])) / 2, A: d.keys[i], B: d.keys[(i + 1) % n]};
+  }
   function pose(id, ms) {
     const d = D[id]; if (!d || d.top) return null;
-    const n = d.keys.length, durs = d.durs || Array(n).fill(d.dur), total = durs.reduce((a, b) => a + b, 0);
-    let t = ((ms % total) + total) % total, i = 0; while (t >= durs[i]) { t -= durs[i]; i++; }
-    const u = (1 - Math.cos(Math.PI * t / durs[i])) / 2;
-    const A = d.keys[i], B = d.keys[(i + 1) % n], out = {};
+    const {A, B, u} = phase(id, ms), out = {};
     for (const k of Object.keys(A)) out[k] = lerp(A[k], B[k], u);
     return out;
   }
+  /* What to say during each move. A list is read by step number; otherwise by which way the body moves
+     (down, up, left, right), and "hold" when nothing moves. */
+  const CUE = {
+    A0: {down: 'Sit back and down', up: 'Stand up tall'}, A1: {down: 'Step back, lower the knee', up: 'Push through the front heel'},
+    A2: {up: 'Drive your hips up', down: 'Lower slowly', hold: 'Squeeze at the top'}, A3: {up: 'Rise onto your toes', down: 'Lower the heels down'},
+    A4: {up: 'Lift the hips in line', down: 'Hips sink a little', hold: 'Hold, body straight'},
+    A5: ['Lower opposite arm and leg', 'Bring them back', 'Switch sides', 'Bring them back'],
+    B0: {down: 'Lower your chest', up: 'Push the floor away'}, B1: {down: 'Bend elbows, head to floor', up: 'Push back up'},
+    B3: {up: 'Lift arms, chest and legs', down: 'Lower with control', hold: 'Hold'},
+    B4: ['Tap the opposite shoulder', 'Hand back down', 'Tap with the other hand', 'Hand back down'],
+    B5: {hold: 'Hold: brace and squeeze', up: 'Hold: brace and squeeze', down: 'Hold: brace and squeeze'},
+    C1: ['Drive one knee in', 'Back to plank', 'Now the other knee', 'Back to plank'],
+    C2: ['Step wide, sit into the hip', 'Push back to the middle', 'Other side', 'Push back to the middle'],
+    C4: {left: 'Leap to the left', right: 'Leap to the right'}, C5: ['Knee up to hip height', 'Swap legs fast'],
+    'C0-3': ['Squat down', 'Jump', 'Land softly'], 'A3-3': ['Lower slowly, 3 seconds', 'Rise onto your toes']};
+  CUE.C0 = CUE.A0; CUE.C3 = CUE.B0;
+  const JT = ['hip', 'neck', 'h1', 'h2', 'f1', 'f2'];
+  function mover(A, B) {   // the joint that travels furthest in this step
+    let best = null, far = 0;
+    for (const j of JT) if (A[j] && B[j]) { const d = Math.hypot(B[j][0] - A[j][0], B[j][1] - A[j][1]); if (d > far) { far = d; best = j; } }
+    return {j: best, far};
+  }
+  function cue(id, ms) {
+    const d = D[id]; if (!d) return '';
+    if (d.top) { const {lift, letter, step} = ytwPose(id, ms); return ['Arms into a ' + letter, 'Lift', 'Hold', 'Lower'][step]; }
+    const c = CUE[id] || CUE[id.slice(0, 2)]; if (!c) return '';
+    const {i, n, A, B} = phase(id, ms);
+    if (Array.isArray(c)) return c.length === n ? c[i] : '';
+    const hm = Math.hypot(B.hip[0] - A.hip[0], B.hip[1] - A.hip[1]), {j, far} = hm >= 3 ? {j: 'hip', far: hm} : mover(A, B);   // the hips say most about the movement
+    if (far < 2) return c.hold || '';
+    const dx = B[j][0] - A[j][0], dy = B[j][1] - A[j][1], dv = d.front ? Math.abs(dx) > Math.abs(dy) : Math.abs(dx) > 2 * Math.abs(dy);
+    return (dv ? (dx > 0 ? c.right : c.left) : dy > 0 ? c.down : c.up) || '';
+  }
+  /* A curved arrow beside the joint that moves most, pointing where it's going; it fades in and out with each move. */
+  function arrow(id, ms, p) {
+    const {A, B, r} = phase(id, ms), mm = mover(A, B), hm = Math.hypot(B.hip[0] - A.hip[0], B.hip[1] - A.hip[1]);
+    const j = hm >= .7 * mm.far ? 'hip' : mm.j, far = j === 'hip' ? hm : mm.far; if (far < 4 || !j) return '';
+    const v = [B[j][0] - A[j][0], B[j][1] - A[j][1]], l = Math.hypot(...v), m = [v[0] / l, v[1] / l], q = p[j];
+    // put the arrow beside the joint, on whichever side is furthest from the rest of the body
+    const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 11, p.neck[1] + dir[1] / dl * 11];
+    const body = [...JT.map(k => p[k]).filter(Boolean), head, [(p.hip[0] + p.neck[0]) / 2, (p.hip[1] + p.neck[1]) / 2]].filter(x => x !== q);
+    const pm = [-m[1], m[0]], L2 = Math.min(Math.max(l * .7, 10), 18);
+    let best = null;
+    for (const off of [13, 17]) for (const sg of [1, -1]) {
+      const mid = [q[0] + pm[0] * sg * off, q[1] + pm[1] * sg * off], gap = Math.min(...body.map(b => Math.hypot(b[0] - mid[0], b[1] - mid[1])), mid[1] > G - 4 ? 0 : 99);
+      if (!best || gap > best.gap + 2) best = {gap, mid};
+    }
+    const vb = box(id).split(' ').map(Number);   // keep it inside the frame
+    best.mid = [Math.min(Math.max(best.mid[0], vb[0] + 10), vb[0] + vb[2] - 10), Math.min(Math.max(best.mid[1], vb[1] + 10), G - 6)];
+    const s0 = [best.mid[0] - m[0] * L2 / 2, best.mid[1] - m[1] * L2 / 2], s1 = [s0[0] + m[0] * L2, s0[1] + m[1] * L2];
+    const o = Math.sin(Math.PI * Math.min(Math.max(r, 0), 1)), h = [s1[0] - m[0] * 5 + pm[0] * 3.5, s1[1] - m[1] * 5 + pm[1] * 3.5], h2 = [s1[0] - m[0] * 5 - pm[0] * 3.5, s1[1] - m[1] * 5 - pm[1] * 3.5], f = x => x.toFixed(1);
+    return `<g class="mv" opacity="${f(.9 * o)}"><line x1="${f(s0[0])}" y1="${f(s0[1])}" x2="${f(s1[0])}" y2="${f(s1[1])}"/><polyline points="${f(h[0])},${f(h[1])} ${f(s1[0])},${f(s1[1])} ${f(h2[0])},${f(h2[1])}"/></g>`;
+  }
+  const FS = {A4: -1, B0: -1, B1: -1, B4: -1, B5: -1, C1: -1, C3: -1};
   const HL = {A0: 'th gl', A1: 'th gl', A2: 'gl th', A3: 'sn', A4: 'tr', A5: 'tr', B0: 'ua fa', B1: 'ua fa', B2: 'ua', B3: 'tr gl', B4: 'tr ua', B5: 'tr',
     C0: 'th gl', C1: 'th tr', C2: 'th gl', C3: 'ua fa', C4: 'th gl', C5: 'th'};
   const L = (a, b, c) => `<line class="${c}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
@@ -1291,6 +1350,9 @@ const FIG = (() => {
     const kd = p.kd || [1, 0], ed = p.ed || [-1, 0], fr = D[id].front, hl = HL[id.slice(0, 2)] || '';
     const sh = [p.neck[0] + (p.neck[0] - p.hip[0]) * .06, p.neck[1] + (p.neck[1] - p.hip[1]) * .06];
     const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 11, p.neck[1] + dir[1] / dl * 11];
+    const fs = FS[id.slice(0, 2)] || 1, fc = [-dir[1] / dl * fs, dir[0] / dl * fs], up = [dir[0] / dl, dir[1] / dl], ff = n => n.toFixed(1);
+    const face = fr ? `<circle class="ey" cx="${ff(head[0] - 3)}" cy="${ff(head[1] - 1)}" r="1.5"/><circle class="ey" cx="${ff(head[0] + 3)}" cy="${ff(head[1] - 1)}" r="1.5"/>`
+      : `<circle class="hd" cx="${ff(head[0] + fc[0] * 7)}" cy="${ff(head[1] + fc[1] * 7)}" r="2.6"/><circle class="ey" cx="${ff(head[0] + fc[0] * 3.8 + up[0] * 1.8)}" cy="${ff(head[1] + fc[1] * 3.8 + up[1] * 1.8)}" r="1.5"/>`;
     const leg = (f, pref, t, kx, n) => { const [k, a] = kx ? [kx, f] : ik(p.hip, f, TH, SH, pref, st, 'k' + n); return [k, a, t || [a[0] + (fr ? 0 : 7), a[1]]]; };
     const arm = (h, e, n) => e ? [e, h] : ik(sh, h, UA, FA, ed, st, 'e' + n);
     const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1, 1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2, 2);
@@ -1298,7 +1360,7 @@ const FIG = (() => {
     const c = m => hl.includes(m) ? 'hl' : '';
     const side = (k, a, t, e, w) => L(p.hip, k, c('th')) + L(k, a, c('sn')) + L(a, t, 'ft') + L(sh, e, c('ua')) + L(e, w, c('fa'));
     return `<g class="${cls}"><g class="${fr ? '' : 'far'}">${side(k2, a2, t2, e2, w2)}</g>
-      ${L(p.hip, sh, 'tor ' + c('tr'))}${hl.includes('gl') ? `<circle class="glu" cx="${p.hip[0].toFixed(1)}" cy="${p.hip[1].toFixed(1)}" r="5"/>` : ''}<circle class="hd" cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="7.5"/>
+      ${L(p.hip, sh, 'tor ' + c('tr'))}${hl.includes('gl') ? `<circle class="glu" cx="${p.hip[0].toFixed(1)}" cy="${p.hip[1].toFixed(1)}" r="5"/>` : ''}<circle class="hd" cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="7.5"/>${face}
       ${side(k1, a1, t1, e1, w1)}</g>`;
   }
   /* Y-T-W from above: body face down, head up the frame. Each letter: arms slide into shape on the floor, lift, hold, lower.
@@ -1312,7 +1374,8 @@ const FIG = (() => {
     const cur = YTW[YS[li]], prv = YTW[YS[(li + 2) % 3]], mv = ez(t / ph[0]);
     const arm = cur.map((c, i) => [prv[i][0] + (c[0] - prv[i][0]) * mv, prv[i][1] + (c[1] - prv[i][1]) * mv]);
     const t2 = t - ph[0], lift = t2 < 0 ? 0 : t2 < ph[1] ? ez(t2 / ph[1]) : t2 < ph[1] + ph[2] ? 1 : ez(1 - (t2 - ph[1] - ph[2]) / ph[3]);
-    return {arm, lift, letter: YS[li]};
+    const step = t < ph[0] ? 0 : t2 < ph[1] ? 1 : t2 < ph[1] + ph[2] ? 2 : 3;
+    return {arm, lift, letter: YS[li], step};
   }
   function drawYtw(id, ms) {
     const {arm, lift, letter} = ytwPose(id, ms), sy = 52, f = n => n.toFixed(1);
@@ -1334,7 +1397,7 @@ const FIG = (() => {
     const p = pose(id, ms); if (!p) return '';
     const sx = p.hip[0];
     return `<line class="gd" x1="-40" y1="${G + 1.5}" x2="200" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
-      <ellipse class="sd" cx="${sx.toFixed(1)}" cy="${G + 1}" rx="26" ry="2.6"/>${body(id, p, st, '')}`;
+      <ellipse class="sd" cx="${sx.toFixed(1)}" cy="${G + 1}" rx="26" ry="2.6"/>${body(id, p, st, '')}${arrow(id, ms, p)}`;
   }
   /* Zoom each demo onto the space it moves through, so floor exercises fill the frame instead of a strip along the bottom. */
   const PB = {chair: [44, 54, 70], step: [40, 96, 92], wall: [113, 20, 118], counter: [24, 72, 60], sofa: [8, 66, 52]}, VB = {};
@@ -1358,7 +1421,7 @@ const FIG = (() => {
   }
   const still = id => { const d = D[id]; return d?.top ? 600 + 450 + d.top / 2 : d ? (d.durs ? d.durs[0] : d.dur) : 0; };
   const pick = (id, lv) => D[id + '-' + lv] ? id + '-' + lv : id;
-  return {has: id => !!D[id], draw, still, pick, box};
+  return {has: id => !!D[id], draw, still, pick, box, cue};
 })();
 const FX = new Set(), fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fxT0 = performance.now();
 const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? FX.add(e.target) : FX.delete(e.target))) : null;
@@ -1370,11 +1433,17 @@ function fxTick(now) {
     if (!el.isConnected) { FX.delete(el); continue; }
     el._t = (el._t ?? FIG.still(el.dataset.fx)) + dt * (el._spd || 1);
     el.innerHTML = FIG.draw(el.dataset.fx, el._t, el._st ||= {});
+    fxCap(el, el._t);
   }
+}
+// The step caption under each demo, e.g. "Sit back and down", kept in time with the figure.
+function fxCap(el, t) {
+  const c = el._cap || (el._cap = el.parentElement.querySelector('.fxc,.fxcap')); if (!c) return;
+  const txt = FIG.cue(el.dataset.fx, t); if (c.textContent !== txt) c.textContent = txt;
 }
 function mountFigs(root) {
   root.querySelectorAll('svg[data-fx]').forEach(el => {
-    el._st = {}; el.innerHTML = FIG.draw(el.dataset.fx, FIG.still(el.dataset.fx), el._st);   // the working position, for reduced motion and first paint
+    el._st = {}; el.innerHTML = FIG.draw(el.dataset.fx, FIG.still(el.dataset.fx), el._st); fxCap(el, FIG.still(el.dataset.fx));   // the working position, for reduced motion and first paint
     if (!fxReduce) fxIO ? fxIO.observe(el) : FX.add(el);
   });
   if (!fxReduce && !fxRaf) fxRaf = requestAnimationFrame(fxTick);
@@ -1431,7 +1500,7 @@ function renderStrength() {
   const thisWeek = all.filter(x => x.date >= dkey(monday)).length;
   const card = w => {
     const open = woOpen === w.id, rounds = w.rounds[lv - 1];
-    const list = w.ex.map((e, i) => `<li class="exi"><button type="button" class="fxb" data-fxv="${w.id}${i}" aria-label="${esc(e.n)}: enlarge the demonstration"><svg class="fx" data-fx="${FIG.pick(w.id + i, lv)}" viewBox="${FIG.box(FIG.pick(w.id + i, lv))}" aria-hidden="true"></svg></button><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
+    const list = w.ex.map((e, i) => `<li class="exi"><button type="button" class="fxb" data-fxv="${w.id}${i}" aria-label="${esc(e.n)}: enlarge the demonstration"><svg class="fx" data-fx="${FIG.pick(w.id + i, lv)}" viewBox="${FIG.box(FIG.pick(w.id + i, lv))}" aria-hidden="true"></svg><span class="fxc" aria-hidden="true"></span></button><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
       ${open ? `<div class="tk">${Array.from({length: rounds}, (_, r) => `<button type="button" class="tkb" data-tick="${i}-${r}" aria-pressed="${!!woTicks[i + '-' + r]}" aria-label="${esc(e.n)}, round ${r + 1}">${woTicks[i + '-' + r] ? '✓' : r + 1}</button>`).join('')}</div>` : ''}</div></li>`).join('');
     const ticked = Object.values(woTicks).filter(Boolean).length, total = rounds * w.ex.length;
     return `<article class="wo${w.id === nx ? ' nx' : ''}${open ? ' open' : ''}"><div class="rh"><b>${w.id} · ${esc(w.name)}</b><span>${woMins(w, lv)} min</span></div>
@@ -1466,7 +1535,8 @@ function openDemo(key) {
   const lv = strLevel(), [vr, amt] = e.l[lv - 1];
   $('#fxvBody').innerHTML = `<h3>${esc(e.n)} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
     <svg class="fx" data-fx="${FIG.pick(key, lv)}" viewBox="${FIG.box(FIG.pick(key, lv))}" role="img" aria-label="${esc(e.n)}, ${esc(vr)}: animated demonstration"></svg>
-    <p class="fxkey"><i></i> Orange shows the muscles doing the work</p>
+    <p class="fxcap" aria-hidden="true"></p>
+    <p class="fxkey"><i></i> Orange: muscles doing the work · blue arrow: which way you're moving</p>
     <p style="margin:0"><b>${esc(vr)}</b> · ${esc(amt)}<br>${esc(e.how)}</p>
     <div class="g2"><button type="button" class="btn ghost" data-slow aria-pressed="${fxSlow}">${fxSlow ? 'Normal speed' : 'Slow motion'}</button><button type="button" class="btn" data-close>Done</button></div>`;
   const svg = $('#fxvBody svg'); svg._spd = fxSlow ? .4 : 1;
