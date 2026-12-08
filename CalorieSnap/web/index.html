@@ -144,6 +144,11 @@ h2 span{font-variant-numeric:tabular-nums}
 .seg3 button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;cursor:pointer}.seg3 button[aria-pressed=true]{border-color:var(--leaf);background:var(--leafSoft);color:var(--leaf)}
 .tips{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 .row .ic.wk2{background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--sky)}
+.exl li.exi{grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-items:start}.exb{display:grid;gap:2px}
+.fx{width:104px;height:auto;aspect-ratio:160/110;background:var(--panel);border-radius:10px;display:block}
+.fx line{stroke:var(--ink);stroke-width:4.5;stroke-linecap:round}.fx .far line{opacity:.35}.fx circle{fill:var(--ink)}
+.fx .gd{stroke:var(--line);stroke-width:3}.fx .pp{fill:var(--line)}
+@media(max-width:360px){.exl li.exi{grid-template-columns:84px minmax(0,1fr)}.fx{width:84px}}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
@@ -1130,6 +1135,107 @@ $('#vTrain').addEventListener('submit', e => {
 });
 
 
+/* ---------- exercise demos: animated stick figures (side view unless noted) ----------
+   Each pose gives hip, neck, feet (f1 near, f2 far) and hands (h1 near, h2 far); knees and elbows are
+   solved with two-bone IK so limbs keep their length. Ground is y=104 in a 160x110 box. */
+const FIG = (() => {
+  const G = 104, TH = 22, SH = 22, UA = 16, FA = 15;
+  const P = (o, b) => ({...b, ...o});
+  const stand = {hip: [80, 60], neck: [80, 30], f1: [84, G], f2: [80, G], h1: [83, 76], h2: [79, 76]};
+  const plank = {hip: [97, 89], neck: [66, 80], f1: [134, G], f2: [131, G], h1: [66, G], h2: [63, G], ed: [1, 0], kd: [0, -1]};
+  const back = {hip: [84, 100], neck: [54, 100], f1: [104, G], f2: [101, G], h1: [83, 103], h2: [80, 103], kd: [0, -1], ed: [0, 1]};
+  const prone = {hip: [70, 100], neck: [100, 100], f1: [26, G - 1], f2: [28, G - 1], h1: [74, 102], h2: [72, 102], kd: [0, -1], ed: [0, -1]};
+  const D = {
+    A0: {dur: 1300, props: 'chair', keys: [P({h1: [86, 74], h2: [82, 74]}, stand), {hip: [66, 82], neck: [80, 56], f1: [84, G], f2: [80, G], h1: [108, 56], h2: [104, 58]}]},
+    A1: {dur: 1100, keys: [P({h1: [86, 62], h2: [84, 62]}, stand),
+      {hip: [78, 74], neck: [79, 44], f1: [96, G], f2: [52, G - 1], h1: [84, 76], h2: [82, 76]},
+      P({h1: [86, 62], h2: [84, 62]}, stand),
+      {hip: [78, 74], neck: [79, 44], f2: [96, G], f1: [52, G - 1], h1: [84, 76], h2: [82, 76]}]},
+    A2: {dur: 1200, keys: [back, P({hip: [84, 78], neck: [58, 92]}, back)]},
+    A3: {dur: 1000, props: 'step', keys: [{hip: [82, 56], neck: [82, 26], f1: [84, 99], f2: [81, 99], t1: [92, 96], t2: [89, 96], h1: [86, 72], h2: [82, 72]},
+      {hip: [83, 47], neck: [83, 17], f1: [85, 90], f2: [82, 90], t1: [92, 96], t2: [89, 96], h1: [87, 63], h2: [83, 63]}]},
+    A4: {dur: 1300, keys: [{hip: [84, 88], neck: [55, 82], f1: [124, G], f2: [122, G - 3], h1: [64, G], h2: [86, 86], ed: [-1, 1], kd: [0, -1]},
+      {hip: [84, 96], neck: [55, 84], f1: [124, G], f2: [122, G - 3], h1: [64, G], h2: [86, 94], ed: [-1, 1], kd: [0, -1]}]},
+    A5: {dur: 1100, keys: [P({f1: [106, 78], f2: [103, 78], h1: [56, 66], h2: [53, 66], ed: [-1, 0]}, back),
+      P({f1: [106, 78], f2: [128, 99], h1: [24, 96], h2: [53, 66], ed: [0, -1]}, back),
+      P({f1: [106, 78], f2: [103, 78], h1: [56, 66], h2: [53, 66], ed: [-1, 0]}, back),
+      P({f1: [128, 99], f2: [103, 78], h1: [56, 66], h2: [22, 96], ed: [0, -1]}, back)]},
+    B0: {dur: 1100, keys: [plank, P({hip: [97, 98], neck: [67, 95]}, plank)]},
+    B1: {dur: 1200, keys: [{hip: [86, 62], neck: [68, 86], f1: [112, G], f2: [109, G], h1: [58, G], h2: [55, G], ed: [1, 0], kd: [-1, 0]},
+      {hip: [82, 66], neck: [64, 94], f1: [112, G], f2: [109, G], h1: [58, G], h2: [55, G], ed: [1, 0], kd: [-1, 0]}]},
+    B2: {dur: 900, keys: [prone, P({neck: [100, 94], h1: [134, 82], h2: [132, 84]}, prone), prone,
+      P({neck: [100, 94], h1: [102, 80], h2: [99, 82], ed: [-1, 0]}, prone), prone, P({neck: [100, 94], h1: [110, 86], h2: [108, 88], ed: [-1, -1]}, prone)]},
+    B3: {dur: 1300, keys: [P({h1: [132, 102], h2: [130, 102], ed: [0, 1]}, prone), P({neck: [100, 93], f1: [28, 93], f2: [30, 94], h1: [131, 88], h2: [129, 89], ed: [0, 1]}, prone)]},
+    B4: {dur: 800, keys: [plank, P({h2: [70, 84]}, plank), plank, P({h1: [72, 82]}, plank)]},
+    B5: {dur: 1600, keys: [{hip: [98, 92], neck: [68, 89], f1: [130, G], f2: [127, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]},
+      {hip: [98, 91], neck: [68, 88], f1: [130, G], f2: [127, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]}]},
+    C1: {dur: 420, keys: [P({f1: [100, 98]}, plank), plank, P({f2: [98, 98]}, plank), plank]},
+    C2: {dur: 1000, front: true, keys: [{hip: [80, 60], neck: [80, 30], f1: [90, G], f2: [70, G], h1: [84, 44], h2: [76, 44], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
+      {hip: [100, 74], neck: [93, 45], f1: [114, G], f2: [52, G], h1: [100, 58], h2: [94, 58], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
+      {hip: [80, 60], neck: [80, 30], f1: [90, G], f2: [70, G], h1: [84, 44], h2: [76, 44], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
+      {hip: [60, 74], neck: [67, 45], f1: [108, G], f2: [46, G], h1: [66, 58], h2: [60, 58], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]}]},
+    C4: {dur: 500, front: true, keys: [{hip: [104, 68], neck: [100, 39], f1: [108, G], f2: [88, 98], h1: [82, 56], h2: [96, 70], kd1: [1, 0], kd2: [0, -1], ed: [0, 1]},
+      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [90, 60], h2: [70, 60], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
+      {hip: [56, 68], neck: [60, 39], f2: [52, G], f1: [72, 98], h2: [78, 56], h1: [64, 70], kd1: [0, -1], kd2: [-1, 0], ed: [0, 1]},
+      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [90, 60], h2: [70, 60], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]}]},
+    C5: {dur: 380, keys: [{hip: [80, 60], neck: [81, 30], f1: [98, 76], f2: [80, G], h1: [68, 66], h2: [94, 46]},
+      {hip: [80, 60], neck: [81, 30], f2: [98, 76], f1: [80, G], h2: [68, 66], h1: [94, 46]}]}
+  };
+  D.C0 = {...D.A0, props: '', dur: 800};
+  D.C3 = {...D.B0, dur: 800};
+  const ik = (a, t, l1, l2, pref) => {
+    const dx = t[0] - a[0], dy = t[1] - a[1], d0 = Math.hypot(dx, dy) || 1, d = Math.min(Math.max(d0, Math.abs(l1 - l2) + .01), l1 + l2 - .01);
+    const base = Math.atan2(dy, dx), al = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d));
+    const c1 = [a[0] + l1 * Math.cos(base + al), a[1] + l1 * Math.sin(base + al)], c2 = [a[0] + l1 * Math.cos(base - al), a[1] + l1 * Math.sin(base - al)];
+    const m = [(a[0] + t[0]) / 2, (a[1] + t[1]) / 2], dot = c => (c[0] - m[0]) * pref[0] + (c[1] - m[1]) * pref[1];
+    const j = dot(c1) >= dot(c2) ? c1 : c2, ang = Math.atan2(t[1] - j[1], t[0] - j[0]);
+    return [j, [j[0] + l2 * Math.cos(ang), j[1] + l2 * Math.sin(ang)]];
+  };
+  const lerp = (a, b, u) => Array.isArray(a) ? a.map((v, i) => v + ((b?.[i] ?? v) - v) * u) : a;
+  function pose(id, ms) {
+    const d = D[id]; if (!d) return null;
+    const n = d.keys.length, tt = (ms / d.dur) % n, i = Math.floor(tt), u = (1 - Math.cos(Math.PI * (tt - i))) / 2;
+    const A = d.keys[i], B = d.keys[(i + 1) % n], out = {};
+    for (const k of Object.keys(A)) out[k] = lerp(A[k], B[k], u);
+    return out;
+  }
+  const L = (a, b, c) => `<line class="${c}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
+  const PROPS = {chair: '<rect class="pp" x="44" y="80" width="26" height="4" rx="1"/><rect class="pp" x="45" y="80" width="3" height="24"/><rect class="pp" x="66" y="80" width="3" height="24"/><rect class="pp" x="44" y="54" width="3" height="28"/>',
+    step: `<rect class="pp" x="40" y="96" width="52" height="8" rx="1"/>`};
+  function draw(id, ms) {
+    const p = pose(id, ms); if (!p) return '';
+    const kd = p.kd || [1, 0], ed = p.ed || [-1, 0];
+    const sh = [p.neck[0] + (p.neck[0] - p.hip[0]) * .06, p.neck[1] + (p.neck[1] - p.hip[1]) * .06];
+    const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 10, p.neck[1] + dir[1] / dl * 10];
+    const leg = (f, pref, t) => { const [k, a] = ik(p.hip, f, TH, SH, pref); const toe = t || [a[0] + (D[id].front ? 0 : 7), a[1] + (D[id].front ? 0 : 0)]; return [k, a, toe]; };
+    const arm = (h, e) => e ? [e, h] : ik(sh, h, UA, FA, ed);
+    const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2);
+    const [e1, w1] = arm(p.h1, p.e1), [e2, w2] = arm(p.h2, p.e2);
+    return `<line class="gd" x1="4" y1="${G + 1.5}" x2="156" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
+      <g class="${D[id].front ? '' : 'far'}">${L(p.hip, k2)}${L(k2, a2)}${L(a2, t2)}${L(sh, e2)}${L(e2, w2)}</g>
+      ${L(p.hip, sh)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="6.5"/>
+      ${L(p.hip, k1)}${L(k1, a1)}${L(a1, t1)}${L(sh, e1)}${L(e1, w1)}`;
+  }
+  const still = id => { const d = D[id]; return d ? d.dur * (d.keys.length > 2 ? 1 : 1) : 0; };
+  return {has: id => !!D[id], draw, still};
+})();
+
+const FX = new Set(), fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fxT0 = performance.now();
+const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? FX.add(e.target) : FX.delete(e.target))) : null;
+let fxRaf = 0, fxLast = 0;
+function fxTick(now) {
+  fxRaf = requestAnimationFrame(fxTick);
+  if (now - fxLast < 33) return; fxLast = now;   // ~30 fps is plenty for a demo
+  for (const el of FX) { if (!el.isConnected) { FX.delete(el); continue; } el.innerHTML = FIG.draw(el.dataset.fx, now - fxT0); }
+}
+function mountFigs(root) {
+  root.querySelectorAll('svg[data-fx]').forEach(el => {
+    el.innerHTML = FIG.draw(el.dataset.fx, FIG.still(el.dataset.fx));   // the working position, for reduced motion and first paint
+    if (!fxReduce) fxIO ? fxIO.observe(el) : FX.add(el);
+  });
+  if (!fxReduce && !fxRaf) fxRaf = requestAnimationFrame(fxTick);
+}
+
 /* ---------- strength at home (no equipment) ---------- */
 let workouts = {};   // day key -> [{id, t, wid, level, mins, feel, notes, kcal}]
 let woOpen = null, woTicks = {};
@@ -1181,8 +1287,8 @@ function renderStrength() {
   const thisWeek = all.filter(x => x.date >= dkey(monday)).length;
   const card = w => {
     const open = woOpen === w.id, rounds = w.rounds[lv - 1];
-    const list = w.ex.map((e, i) => `<li><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
-      ${open ? `<div class="tk">${Array.from({length: rounds}, (_, r) => `<button type="button" class="tkb" data-tick="${i}-${r}" aria-pressed="${!!woTicks[i + '-' + r]}" aria-label="${esc(e.n)}, round ${r + 1}">${woTicks[i + '-' + r] ? '✓' : r + 1}</button>`).join('')}</div>` : ''}</li>`).join('');
+    const list = w.ex.map((e, i) => `<li class="exi"><svg class="fx" data-fx="${w.id}${i}" viewBox="0 0 160 110" role="img" aria-label="${esc(e.n)}: animated demonstration"></svg><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
+      ${open ? `<div class="tk">${Array.from({length: rounds}, (_, r) => `<button type="button" class="tkb" data-tick="${i}-${r}" aria-pressed="${!!woTicks[i + '-' + r]}" aria-label="${esc(e.n)}, round ${r + 1}">${woTicks[i + '-' + r] ? '✓' : r + 1}</button>`).join('')}</div>` : ''}</div></li>`).join('');
     const ticked = Object.values(woTicks).filter(Boolean).length, total = rounds * w.ex.length;
     return `<article class="wo${w.id === nx ? ' nx' : ''}${open ? ' open' : ''}"><div class="rh"><b>${w.id} · ${esc(w.name)}</b><span>${woMins(w, lv)} min</span></div>
       <p class="note" style="margin:0">${w.id === nx ? '<b class="up">Up next.</b> ' : ''}${esc(w.why)}</p>
@@ -1207,6 +1313,7 @@ function renderStrength() {
       <li>If your legs are still sore on a run day, run easy and move the leg workout.</li>
       <li>Toning is mostly fat loss plus muscle: keep protein near your target and these workouts preserve muscle while you're in a deficit.</li></ul></div>
     <h2>Workout log <button type="button" class="lk" data-wlog="">+ Log a workout</button></h2>${log}`;
+  mountFigs($('#vStr'));
 }
 let woEditing = null, woKey = null;
 function openWo(x, opt = {}) {
