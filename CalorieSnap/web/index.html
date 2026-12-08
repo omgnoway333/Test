@@ -144,11 +144,17 @@ h2 span{font-variant-numeric:tabular-nums}
 .seg3 button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font-weight:600;cursor:pointer}.seg3 button[aria-pressed=true]{border-color:var(--leaf);background:var(--leafSoft);color:var(--leaf)}
 .tips{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px}
 .row .ic.wk2{background:color-mix(in srgb,var(--sky) 16%,transparent);color:var(--sky)}
-.exl li.exi{grid-template-columns:104px minmax(0,1fr);gap:4px 12px;align-items:start}.exb{display:grid;gap:2px}
-.fx{width:104px;height:auto;aspect-ratio:160/110;background:var(--panel);border-radius:10px;display:block}
-.fx line{stroke:var(--ink);stroke-width:4.5;stroke-linecap:round}.fx .far line{opacity:.35}.fx circle{fill:var(--ink)}
-.fx .gd{stroke:var(--line);stroke-width:3}.fx .pp{fill:var(--line)}
-@media(max-width:360px){.exl li.exi{grid-template-columns:84px minmax(0,1fr)}.fx{width:84px}}
+.exl li.exi{grid-template-columns:132px minmax(0,1fr);gap:4px 12px;align-items:start}.exb{display:grid;gap:2px}
+.fxb{position:relative;border:0;padding:0;background:none;cursor:zoom-in;border-radius:12px;display:block}
+.fxb::after{content:"";position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%235b6b62' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 4h4v4M8 16H4v-4M16 4l-5 5M4 16l5-5'/%3E%3C/svg%3E") center/14px no-repeat;opacity:.9}
+.fx{width:132px;height:auto;aspect-ratio:160/110;background:var(--panel);border-radius:12px;display:block}
+.fx line{stroke:var(--ink);stroke-width:6;stroke-linecap:round}.fx .tor{stroke-width:8.5}.fx .ft{stroke-width:5}
+.fx .far line{stroke:var(--mute);opacity:.6}.fx .hd{fill:var(--ink)}
+.fx .hl{stroke:var(--tom)}.fx .far .hl{stroke:var(--tom);opacity:.45}.fx .glu{fill:var(--tom)}
+.fx .sd{fill:var(--ink);opacity:.08}.fx .gd{stroke:var(--line);stroke-width:3}.fx .pp{fill:var(--line)}
+.fxkey{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:0}.fxkey i{width:18px;height:5px;border-radius:3px;background:var(--tom)}
+#fxv .fx{width:100%;cursor:default}#fxv .g2{margin-top:2px}
+@media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx{width:104px}}
 .lk{background:none;border:0;padding:0;color:var(--leaf);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit}
 .dock{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 .dock div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:6px}
@@ -243,6 +249,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
 <dialog id="ed"><form class="sh" id="edForm"></form></dialog>
 <dialog id="rn"><form class="sh" id="rnForm"></form></dialog>
 <dialog id="im"><div class="sh" id="imBody"></div></dialog>
+<dialog id="fxv"><div class="sh" id="fxvBody"></div></dialog>
 <dialog id="pl"><form class="sh" id="plForm"></form></dialog>
 
 <script>
@@ -1142,7 +1149,7 @@ const FIG = (() => {
   const G = 104, TH = 22, SH = 22, UA = 16, FA = 15;
   const P = (o, b) => ({...b, ...o});
   const stand = {hip: [80, 60], neck: [80, 30], f1: [84, G], f2: [80, G], h1: [83, 76], h2: [79, 76]};
-  const plank = {hip: [97, 89], neck: [66, 80], f1: [134, G], f2: [131, G], h1: [66, G], h2: [63, G], ed: [1, 0], kd: [0, -1]};
+  const plank = {hip: [97, 89], neck: [66, 78], f1: [138, G], f2: [135, G], h1: [66, G], h2: [63, G], ed: [1, 0], kd: [0, -1]};
   const back = {hip: [84, 100], neck: [54, 100], f1: [104, G], f2: [101, G], h1: [83, 103], h2: [80, 103], kd: [0, -1], ed: [0, 1]};
   const prone = {hip: [70, 100], neck: [100, 100], f1: [26, G - 1], f2: [28, G - 1], h1: [74, 102], h2: [72, 102], kd: [0, -1], ed: [0, -1]};
   const D = {
@@ -1160,15 +1167,15 @@ const FIG = (() => {
       P({f1: [106, 78], f2: [128, 99], h1: [24, 96], h2: [53, 66], ed: [0, -1]}, back),
       P({f1: [106, 78], f2: [103, 78], h1: [56, 66], h2: [53, 66], ed: [-1, 0]}, back),
       P({f1: [128, 99], f2: [103, 78], h1: [56, 66], h2: [22, 96], ed: [0, -1]}, back)]},
-    B0: {dur: 1100, keys: [plank, P({hip: [97, 98], neck: [67, 95]}, plank)]},
+    B0: {dur: 1100, keys: [plank, P({hip: [95, 97], neck: [64, 94]}, plank)]},
     B1: {dur: 1200, keys: [{hip: [86, 62], neck: [68, 86], f1: [112, G], f2: [109, G], h1: [58, G], h2: [55, G], ed: [1, 0], kd: [-1, 0]},
       {hip: [82, 66], neck: [64, 94], f1: [112, G], f2: [109, G], h1: [58, G], h2: [55, G], ed: [1, 0], kd: [-1, 0]}]},
     B2: {dur: 900, keys: [prone, P({neck: [100, 94], h1: [134, 82], h2: [132, 84]}, prone), prone,
       P({neck: [100, 94], h1: [102, 80], h2: [99, 82], ed: [-1, 0]}, prone), prone, P({neck: [100, 94], h1: [110, 86], h2: [108, 88], ed: [-1, -1]}, prone)]},
     B3: {dur: 1300, keys: [P({h1: [132, 102], h2: [130, 102], ed: [0, 1]}, prone), P({neck: [100, 93], f1: [28, 93], f2: [30, 94], h1: [131, 88], h2: [129, 89], ed: [0, 1]}, prone)]},
     B4: {dur: 800, keys: [plank, P({h2: [70, 84]}, plank), plank, P({h1: [72, 82]}, plank)]},
-    B5: {dur: 1600, keys: [{hip: [98, 92], neck: [68, 89], f1: [130, G], f2: [127, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]},
-      {hip: [98, 91], neck: [68, 88], f1: [130, G], f2: [127, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]}]},
+    B5: {dur: 1600, keys: [{hip: [98, 92], neck: [68, 89], f1: [139, G], f2: [136, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]},
+      {hip: [98, 91], neck: [68, 88], f1: [139, G], f2: [136, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]}]},
     C1: {dur: 420, keys: [P({f1: [100, 98]}, plank), plank, P({f2: [98, 98]}, plank), plank]},
     C2: {dur: 1000, front: true, keys: [{hip: [80, 60], neck: [80, 30], f1: [90, G], f2: [70, G], h1: [84, 44], h2: [76, 44], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
       {hip: [100, 74], neck: [93, 45], f1: [114, G], f2: [52, G], h1: [100, 58], h2: [94, 58], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
@@ -1223,12 +1230,15 @@ const FIG = (() => {
   });
   ['B0', 'B4'].forEach(b => { D[b + '-3'] = D[b]; });
   D['C3-1'] = {...D['B0-1'], dur: 800}; D['C3-2'] = {...D['B0-2'], dur: 800};
-  const ik = (a, t, l1, l2, pref) => {
+  const ik = (a, t, l1, l2, pref, st, key) => {
     const dx = t[0] - a[0], dy = t[1] - a[1], d0 = Math.hypot(dx, dy) || 1, d = Math.min(Math.max(d0, Math.abs(l1 - l2) + .01), l1 + l2 - .01);
     const base = Math.atan2(dy, dx), al = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d));
     const c1 = [a[0] + l1 * Math.cos(base + al), a[1] + l1 * Math.sin(base + al)], c2 = [a[0] + l1 * Math.cos(base - al), a[1] + l1 * Math.sin(base - al)];
     const m = [(a[0] + t[0]) / 2, (a[1] + t[1]) / 2], dot = c => (c[0] - m[0]) * pref[0] + (c[1] - m[1]) * pref[1];
-    const j = dot(c1) >= dot(c2) ? c1 : c2, ang = Math.atan2(t[1] - j[1], t[0] - j[0]);
+    const prev = st && st[key], near = c => Math.hypot(c[0] - prev[0], c[1] - prev[1]);
+    const j = prev && Math.hypot(c1[0] - c2[0], c1[1] - c2[1]) > 5 ? (near(c1) <= near(c2) ? c1 : c2) : dot(c1) >= dot(c2) ? c1 : c2;   // switch sides only as the limb passes straight
+    if (st) st[key] = j;
+    const ang = Math.atan2(t[1] - j[1], t[0] - j[0]);
     return [j, [j[0] + l2 * Math.cos(ang), j[1] + l2 * Math.sin(ang)]];
   };
   const lerp = (a, b, u) => Array.isArray(a) ? a.map((v, i) => v + ((b?.[i] ?? v) - v) * u) : a;
@@ -1241,41 +1251,74 @@ const FIG = (() => {
     for (const k of Object.keys(A)) out[k] = lerp(A[k], B[k], u);
     return out;
   }
+  const HL = {A0: 'th gl', A1: 'th gl', A2: 'gl th', A3: 'sn', A4: 'tr', A5: 'tr', B0: 'ua fa', B1: 'ua fa', B2: 'ua', B3: 'tr gl', B4: 'tr ua', B5: 'tr',
+    C0: 'th gl', C1: 'th tr', C2: 'th gl', C3: 'ua fa', C4: 'th gl', C5: 'th'};
   const L = (a, b, c) => `<line class="${c}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
   const PROPS = {chair: '<rect class="pp" x="44" y="80" width="26" height="4" rx="1"/><rect class="pp" x="45" y="80" width="3" height="24"/><rect class="pp" x="66" y="80" width="3" height="24"/><rect class="pp" x="44" y="54" width="3" height="28"/>',
     step: `<rect class="pp" x="40" y="96" width="52" height="8" rx="1"/>`,
     wall: '<rect class="pp" x="113" y="20" width="5" height="84"/>',
     counter: '<rect class="pp" x="24" y="72" width="36" height="32" rx="1"/>',
     sofa: '<rect class="pp" x="12" y="84" width="40" height="20" rx="3"/><rect class="pp" x="8" y="66" width="10" height="38" rx="3"/>'};
-  function draw(id, ms) {
-    const p = pose(id, ms); if (!p) return '';
-    const kd = p.kd || [1, 0], ed = p.ed || [-1, 0];
+  function body(id, p, st, cls) {
+    const kd = p.kd || [1, 0], ed = p.ed || [-1, 0], fr = D[id].front, hl = HL[id.slice(0, 2)] || '';
     const sh = [p.neck[0] + (p.neck[0] - p.hip[0]) * .06, p.neck[1] + (p.neck[1] - p.hip[1]) * .06];
-    const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 10, p.neck[1] + dir[1] / dl * 10];
-    const leg = (f, pref, t, kx) => { const [k, a] = kx ? [kx, f] : ik(p.hip, f, TH, SH, pref); const toe = t || [a[0] + (D[id].front ? 0 : 7), a[1] + (D[id].front ? 0 : 0)]; return [k, a, toe]; };
-    const arm = (h, e) => e ? [e, h] : ik(sh, h, UA, FA, ed);
-    const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2);
-    const [e1, w1] = arm(p.h1, p.e1), [e2, w2] = arm(p.h2, p.e2);
-    return `<line class="gd" x1="4" y1="${G + 1.5}" x2="156" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
-      <g class="${D[id].front ? '' : 'far'}">${L(p.hip, k2)}${L(k2, a2)}${L(a2, t2)}${L(sh, e2)}${L(e2, w2)}</g>
-      ${L(p.hip, sh)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="6.5"/>
-      ${L(p.hip, k1)}${L(k1, a1)}${L(a1, t1)}${L(sh, e1)}${L(e1, w1)}`;
+    const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 11, p.neck[1] + dir[1] / dl * 11];
+    const leg = (f, pref, t, kx, n) => { const [k, a] = kx ? [kx, f] : ik(p.hip, f, TH, SH, pref, st, 'k' + n); return [k, a, t || [a[0] + (fr ? 0 : 7), a[1]]]; };
+    const arm = (h, e, n) => e ? [e, h] : ik(sh, h, UA, FA, ed, st, 'e' + n);
+    const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1, 1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2, 2);
+    const [e1, w1] = arm(p.h1, p.e1, 1), [e2, w2] = arm(p.h2, p.e2, 2);
+    const c = m => hl.includes(m) ? 'hl' : '';
+    const side = (k, a, t, e, w) => L(p.hip, k, c('th')) + L(k, a, c('sn')) + L(a, t, 'ft') + L(sh, e, c('ua')) + L(e, w, c('fa'));
+    return `<g class="${cls}"><g class="${fr ? '' : 'far'}">${side(k2, a2, t2, e2, w2)}</g>
+      ${L(p.hip, sh, 'tor ' + c('tr'))}${hl.includes('gl') ? `<circle class="glu" cx="${p.hip[0].toFixed(1)}" cy="${p.hip[1].toFixed(1)}" r="5"/>` : ''}<circle class="hd" cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="7.5"/>
+      ${side(k1, a1, t1, e1, w1)}</g>`;
+  }
+  /* st keeps each joint's last position so knees and elbows don't flip between frames. */
+  function draw(id, ms, st) {
+    const p = pose(id, ms); if (!p) return '';
+    const sx = p.hip[0];
+    return `<line class="gd" x1="-40" y1="${G + 1.5}" x2="200" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
+      <ellipse class="sd" cx="${sx.toFixed(1)}" cy="${G + 1}" rx="26" ry="2.6"/>${body(id, p, st, '')}`;
+  }
+  /* Zoom each demo onto the space it moves through, so floor exercises fill the frame instead of a strip along the bottom. */
+  const PB = {chair: [44, 54, 70], step: [40, 96, 92], wall: [113, 20, 118], counter: [24, 72, 60], sofa: [8, 66, 52]}, VB = {};
+  function box(id) {
+    if (VB[id]) return VB[id];
+    const d = D[id]; if (!d) return '0 0 160 110';
+    const total = (d.durs || Array(d.keys.length).fill(d.dur)).reduce((a, b) => a + b, 0);
+    let x0 = 1e3, x1 = -1e3, y0 = 1e3;
+    const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); };
+    for (let t = 0; t < total; t += 40) {
+      const p = pose(id, t); for (const k in p) if (/^(hip|neck|f\d|h\d|k\d|e\d|t\d)$/.test(k)) add(p[k][0], p[k][1]);
+      const dx = p.neck[0] - p.hip[0], dy = p.neck[1] - p.hip[1], l = Math.hypot(dx, dy) || 1; add(p.neck[0] + dx / l * 19, p.neck[1] + dy / l * 19);
+    }
+    const pr = PB[d.props]; if (pr) { add(pr[0], pr[1]); add(pr[2], pr[1]); }
+    x0 -= 12; x1 += 14; y0 -= 10;
+    const y1 = G + 5; let w = x1 - x0, h = y1 - y0;
+    if (w / h < 160 / 110) w = h * 160 / 110; else h = w * 110 / 160;
+    if (w < 104) { w = 104; h = w * 110 / 160; }
+    const cx = (x0 + x1) / 2, bx = Math.min(Math.max(cx - w / 2, 0), 160 - Math.min(w, 160));
+    return VB[id] = `${bx.toFixed(1)} ${(y1 - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
   }
   const still = id => { const d = D[id]; return d ? (d.durs ? d.durs[0] : d.dur) : 0; };
   const pick = (id, lv) => D[id + '-' + lv] ? id + '-' + lv : id;
-  return {has: id => !!D[id], draw, still, pick};
+  return {has: id => !!D[id], draw, still, pick, box};
 })();
 const FX = new Set(), fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fxT0 = performance.now();
 const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? FX.add(e.target) : FX.delete(e.target))) : null;
 let fxRaf = 0, fxLast = 0;
 function fxTick(now) {
   fxRaf = requestAnimationFrame(fxTick);
-  if (now - fxLast < 33) return; fxLast = now;   // ~30 fps is plenty for a demo
-  for (const el of FX) { if (!el.isConnected) { FX.delete(el); continue; } el.innerHTML = FIG.draw(el.dataset.fx, now - fxT0); }
+  const dt = Math.min(now - (fxLast || now), 50); fxLast = now;
+  for (const el of FX) {
+    if (!el.isConnected) { FX.delete(el); continue; }
+    el._t = (el._t ?? FIG.still(el.dataset.fx)) + dt * (el._spd || 1);
+    el.innerHTML = FIG.draw(el.dataset.fx, el._t, el._st ||= {});
+  }
 }
 function mountFigs(root) {
   root.querySelectorAll('svg[data-fx]').forEach(el => {
-    el.innerHTML = FIG.draw(el.dataset.fx, FIG.still(el.dataset.fx));   // the working position, for reduced motion and first paint
+    el._st = {}; el.innerHTML = FIG.draw(el.dataset.fx, FIG.still(el.dataset.fx), el._st);   // the working position, for reduced motion and first paint
     if (!fxReduce) fxIO ? fxIO.observe(el) : FX.add(el);
   });
   if (!fxReduce && !fxRaf) fxRaf = requestAnimationFrame(fxTick);
@@ -1332,7 +1375,7 @@ function renderStrength() {
   const thisWeek = all.filter(x => x.date >= dkey(monday)).length;
   const card = w => {
     const open = woOpen === w.id, rounds = w.rounds[lv - 1];
-    const list = w.ex.map((e, i) => `<li class="exi"><svg class="fx" data-fx="${FIG.pick(w.id + i, lv)}" viewBox="0 0 160 110" role="img" aria-label="${esc(e.n)}: animated demonstration"></svg><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
+    const list = w.ex.map((e, i) => `<li class="exi"><button type="button" class="fxb" data-fxv="${w.id}${i}" aria-label="${esc(e.n)}: enlarge the demonstration"><svg class="fx" data-fx="${FIG.pick(w.id + i, lv)}" viewBox="${FIG.box(FIG.pick(w.id + i, lv))}" aria-hidden="true"></svg></button><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
       ${open ? `<div class="tk">${Array.from({length: rounds}, (_, r) => `<button type="button" class="tkb" data-tick="${i}-${r}" aria-pressed="${!!woTicks[i + '-' + r]}" aria-label="${esc(e.n)}, round ${r + 1}">${woTicks[i + '-' + r] ? '✓' : r + 1}</button>`).join('')}</div>` : ''}</div></li>`).join('');
     const ticked = Object.values(woTicks).filter(Boolean).length, total = rounds * w.ex.length;
     return `<article class="wo${w.id === nx ? ' nx' : ''}${open ? ' open' : ''}"><div class="rh"><b>${w.id} · ${esc(w.name)}</b><span>${woMins(w, lv)} min</span></div>
@@ -1360,6 +1403,26 @@ function renderStrength() {
     <h2>Workout log <button type="button" class="lk" data-wlog="">+ Log a workout</button></h2>${log}`;
   mountFigs($('#vStr'));
 }
+/* Enlarged demo: full-width figure with a slow-motion option. */
+let fxSlow = false;
+function openDemo(key) {
+  const w = woById(key[0]), e = w?.ex[+key.slice(1)]; if (!e) return;
+  const lv = strLevel(), [vr, amt] = e.l[lv - 1];
+  $('#fxvBody').innerHTML = `<h3>${esc(e.n)} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
+    <svg class="fx" data-fx="${FIG.pick(key, lv)}" viewBox="${FIG.box(FIG.pick(key, lv))}" role="img" aria-label="${esc(e.n)}, ${esc(vr)}: animated demonstration"></svg>
+    <p class="fxkey"><i></i> Orange shows the muscles doing the work</p>
+    <p style="margin:0"><b>${esc(vr)}</b> · ${esc(amt)}<br>${esc(e.how)}</p>
+    <div class="g2"><button type="button" class="btn ghost" data-slow aria-pressed="${fxSlow}">${fxSlow ? 'Normal speed' : 'Slow motion'}</button><button type="button" class="btn" data-close>Done</button></div>`;
+  const svg = $('#fxvBody svg'); svg._spd = fxSlow ? .4 : 1;
+  mountFigs($('#fxvBody')); if (!fxReduce) FX.add(svg);
+  $('#fxv').showModal();
+}
+$('#fxv').addEventListener('click', e => {
+  if (e.target === $('#fxv') || e.target.closest('[data-close]')) return $('#fxv').close();
+  const b = e.target.closest('[data-slow]'); if (!b) return;
+  fxSlow = !fxSlow; $('#fxvBody svg')._spd = fxSlow ? .4 : 1;
+  b.setAttribute('aria-pressed', fxSlow); b.textContent = fxSlow ? 'Normal speed' : 'Slow motion';
+});
 let woEditing = null, woKey = null;
 function openWo(x, opt = {}) {
   woEditing = x || null; woKey = x ? opt.key : null;
@@ -1395,6 +1458,7 @@ $('#woForm').addEventListener('submit', ev => {
   render(); store?.saveDay(key); if (woEditing && woKey !== key) store?.saveDay(woKey); $('#wo').close();
 });
 $('#vStr').addEventListener('click', e => {
+  const fv = e.target.closest('[data-fxv]'); if (fv) return openDemo(fv.dataset.fxv);
   const t = e.target.closest('[data-lv],[data-wopen],[data-wclose],[data-tick],[data-wfin],[data-wlog],[data-wedit]'); if (!t) return;
   const d = t.dataset;
   if (d.lv != null) { training = {...training, strLevel: +d.lv || null}; renderStrength(); store?.saveTraining(); return; }
