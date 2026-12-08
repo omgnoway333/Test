@@ -152,6 +152,9 @@ h2 span{font-variant-numeric:tabular-nums}
 .fx .far line{stroke:var(--mute);opacity:.6}.fx .hd{fill:var(--ink)}
 .fx .hl{stroke:var(--tom)}.fx .far .hl{stroke:var(--tom);opacity:.45}.fx .glu{fill:var(--tom)}
 .fx .sd{fill:var(--ink);opacity:.08}.fx .gd{stroke:var(--line);stroke-width:3}.fx .pp{fill:var(--line)}
+.fx .mat{fill:var(--line);opacity:.55}.fx .bd,.fx .arh,.fx .sah{fill:var(--ink)}.fx .lg{stroke-width:9}
+.fx .ar,.fx .sa{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.fx .sa{stroke-width:6}.fx .sb{fill:var(--tom)}
+.fx .ltr{font:700 28px Outfit,system-ui,sans-serif;fill:var(--tom)}.fx .vw{font:500 8px Outfit,system-ui,sans-serif;fill:var(--mute)}.fx .lft{font:600 12px Outfit,system-ui,sans-serif;fill:var(--mute)}
 .fxkey{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:0}.fxkey i{width:18px;height:5px;border-radius:3px;background:var(--tom)}
 #fxv .fx{width:100%;cursor:default}#fxv .g2{margin-top:2px}
 @media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx{width:104px}}
@@ -1211,7 +1214,7 @@ const FIG = (() => {
     'B0-1': {dur: 1200, props: 'counter', keys: [ctrUp, ctrDn]},
     'B0-2': {dur: 1100, keys: [kneeUp, {...kneeUp, hip: [96, 100], neck: [66, 96]}]},
     'B1-1': {dur: 1600, keys: [D.B1.keys[0], {...D.B1.keys[0], hip: [88, 60]}]},
-    'B2-3': {dur: 700, keys: [0, 1, 1, 2, 3, 3, 4, 5, 5].map(i => D.B2.keys[i])},
+    'B2-3': {top: 1400},
     'B3-1': {durs: [900, 1800, 900], keys: [sb[0], sb[1], sb[1]]},
     'B3-2': {durs: [900, 2600, 900], keys: [sb[0], sb[1], sb[1]]},
     'B3-3': {dur: 330, keys: [sb[1], P({neck: [100, 89], f1: [29, 89], f2: [31, 90], h1: [130, 83], h2: [128, 84], ed: [0, 1]}, prone)]},
@@ -1228,6 +1231,7 @@ const FIG = (() => {
     'C5-1': {dur: 700, keys: [{hip: [80, 60], neck: [81, 30], f1: [92, 86], f2: [80, G], h1: [74, 70], h2: [88, 62]}, {hip: [80, 60], neck: [81, 30], f2: [92, 86], f1: [80, G], h2: [74, 70], h1: [88, 62]}]},
     'C5-2': {...D.C5, dur: 500}
   });
+  D.B2 = {top: 300};   // Y-T-W is drawn from above: the letter shapes only read that way
   ['B0', 'B4'].forEach(b => { D[b + '-3'] = D[b]; });
   D['C3-1'] = {...D['B0-1'], dur: 800}; D['C3-2'] = {...D['B0-2'], dur: 800};
   const ik = (a, t, l1, l2, pref, st, key) => {
@@ -1243,7 +1247,7 @@ const FIG = (() => {
   };
   const lerp = (a, b, u) => Array.isArray(a) ? a.map((v, i) => v + ((b?.[i] ?? v) - v) * u) : a;
   function pose(id, ms) {
-    const d = D[id]; if (!d) return null;
+    const d = D[id]; if (!d || d.top) return null;
     const n = d.keys.length, durs = d.durs || Array(n).fill(d.dur), total = durs.reduce((a, b) => a + b, 0);
     let t = ((ms % total) + total) % total, i = 0; while (t >= durs[i]) { t -= durs[i]; i++; }
     const u = (1 - Math.cos(Math.PI * t / durs[i])) / 2;
@@ -1273,8 +1277,36 @@ const FIG = (() => {
       ${L(p.hip, sh, 'tor ' + c('tr'))}${hl.includes('gl') ? `<circle class="glu" cx="${p.hip[0].toFixed(1)}" cy="${p.hip[1].toFixed(1)}" r="5"/>` : ''}<circle class="hd" cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="7.5"/>
       ${side(k1, a1, t1, e1, w1)}</g>`;
   }
+  /* Y-T-W from above: body face down, head up the frame. Each letter: arms slide into shape on the floor, lift, hold, lower.
+     Lifted arms get thicker (nearer the eye) and cast a shadow; the shoulder blades glow as they squeeze. */
+  const YTW = {Y: [[-17, -24], [-32, -45]], T: [[-16, 0], [-31, 0]], W: [[-15, 11], [-28, -4]]}, YS = 'YTW';
+  const ytwT = id => [600, 450, D[id].top, 450];
+  function ytwPose(id, ms) {
+    const ph = ytwT(id), cyc = ph.reduce((a, b) => a + b, 0);
+    let t = ((ms % (cyc * 3)) + cyc * 3) % (cyc * 3), li = Math.floor(t / cyc); t -= li * cyc;
+    const ez = u => (1 - Math.cos(Math.PI * Math.min(Math.max(u, 0), 1))) / 2;
+    const cur = YTW[YS[li]], prv = YTW[YS[(li + 2) % 3]], mv = ez(t / ph[0]);
+    const arm = cur.map((c, i) => [prv[i][0] + (c[0] - prv[i][0]) * mv, prv[i][1] + (c[1] - prv[i][1]) * mv]);
+    const t2 = t - ph[0], lift = t2 < 0 ? 0 : t2 < ph[1] ? ez(t2 / ph[1]) : t2 < ph[1] + ph[2] ? 1 : ez(1 - (t2 - ph[1] - ph[2]) / ph[3]);
+    return {arm, lift, letter: YS[li]};
+  }
+  function drawYtw(id, ms) {
+    const {arm, lift, letter} = ytwPose(id, ms), sy = 52, f = n => n.toFixed(1);
+    const side = (sx, m, cls, dx, dy) => { const e = [sx + m * arm[0][0] + dx, sy + arm[0][1] + dy], h = [sx + m * arm[1][0] + dx, sy + arm[1][1] + dy];
+      return `<polyline class="${cls}" points="${f(sx + dx)},${f(sy + dy)} ${f(e[0])},${f(e[1])} ${f(h[0])},${f(h[1])}"/><circle class="${cls}h" cx="${f(h[0])}" cy="${f(h[1])}" r="${f(3.2 + lift)}"/>`; };
+    const sh = 5 * lift, aw = 6 + 2.5 * lift;
+    return `<rect class="mat" x="44" y="6" width="72" height="102" rx="6"/>
+      <text class="ltr" x="10" y="30">${letter}</text><text class="lft" x="10" y="44">${lift > .5 ? 'lift' : ''}</text><text class="vw" x="6" y="95">seen from</text><text class="vw" x="6" y="104">above</text>
+      <g class="shw" opacity="${f(.25 * lift)}">${side(71, 1, 'sa', sh, sh)}${side(89, -1, 'sa', sh, sh)}</g>
+      <line class="lg" x1="75" y1="86" x2="73" y2="112"/><line class="lg" x1="85" y1="86" x2="87" y2="112"/>
+      <rect class="bd" x="68" y="${sy - 4}" width="24" height="40" rx="9"/>
+      <ellipse class="sb" cx="75" cy="${sy + 7}" rx="${f(3 + 1.5 * lift)}" ry="6" opacity="${f(.35 + .65 * lift)}"/><ellipse class="sb" cx="85" cy="${sy + 7}" rx="${f(3 + 1.5 * lift)}" ry="6" opacity="${f(.35 + .65 * lift)}"/>
+      <g style="stroke-width:${f(aw)}">${side(71, 1, 'ar', 0, -2 * lift)}${side(89, -1, 'ar', 0, -2 * lift)}</g>
+      <circle class="hd" cx="80" cy="${sy - 12}" r="8"/>`;
+  }
   /* st keeps each joint's last position so knees and elbows don't flip between frames. */
   function draw(id, ms, st) {
+    if (D[id]?.top) return drawYtw(id, ms);
     const p = pose(id, ms); if (!p) return '';
     const sx = p.hip[0];
     return `<line class="gd" x1="-40" y1="${G + 1.5}" x2="200" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
@@ -1284,7 +1316,7 @@ const FIG = (() => {
   const PB = {chair: [44, 54, 70], step: [40, 96, 92], wall: [113, 20, 118], counter: [24, 72, 60], sofa: [8, 66, 52]}, VB = {};
   function box(id) {
     if (VB[id]) return VB[id];
-    const d = D[id]; if (!d) return '0 0 160 110';
+    const d = D[id]; if (!d || d.top) return '0 0 160 110';
     const total = (d.durs || Array(d.keys.length).fill(d.dur)).reduce((a, b) => a + b, 0);
     let x0 = 1e3, x1 = -1e3, y0 = 1e3;
     const add = (x, y) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); };
@@ -1300,7 +1332,7 @@ const FIG = (() => {
     const cx = (x0 + x1) / 2, bx = Math.min(Math.max(cx - w / 2, 0), 160 - Math.min(w, 160));
     return VB[id] = `${bx.toFixed(1)} ${(y1 - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
   }
-  const still = id => { const d = D[id]; return d ? (d.durs ? d.durs[0] : d.dur) : 0; };
+  const still = id => { const d = D[id]; return d?.top ? 600 + 450 + d.top / 2 : d ? (d.durs ? d.durs[0] : d.dur) : 0; };
   const pick = (id, lv) => D[id + '-' + lv] ? id + '-' + lv : id;
   return {has: id => !!D[id], draw, still, pick, box};
 })();
