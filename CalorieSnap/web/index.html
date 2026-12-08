@@ -1183,6 +1183,46 @@ const FIG = (() => {
   };
   D.C0 = {...D.A0, props: '', dur: 800};
   D.C3 = {...D.B0, dur: 800};
+  /* Level variants: id-1, id-2, id-3. Anything without one uses the base demo. */
+  const sq = D.A0.keys, hips = (k, dx = 0, dy = 2) => ({...k, h1: [k.hip[0] + 5 + dx, k.hip[1] + dy], h2: [k.hip[0] + 3 + dx, k.hip[1] + dy]});
+  const ctrUp = {hip: [88, 68], neck: [70, 44], f1: [116, G], f2: [113, G], h1: [58, 72], h2: [55, 72], ed: [1, 0]};
+  const ctrDn = {hip: [83, 78], neck: [60, 59], f1: [116, G], f2: [113, G], h1: [58, 72], h2: [55, 72], ed: [1, 0]};
+  const kneeUp = {hip: [92, 94], neck: [66, 80], k1: [108, 103], k2: [105, 103], f1: [124, 91], f2: [121, 91], h1: [66, G], h2: [63, G], ed: [1, 0]};
+  const sb = D.B3.keys, sp = D.A4.keys[0];
+  Object.assign(D, {
+    'A0-2': {dur: 1200, keys: sq},
+    'A0-3': {durs: [1100, 1600, 1100], keys: [sq[0], sq[1], sq[1]]},
+    'A1-1': {dur: 1200, props: 'wall', keys: [{...stand, h1: [110, 56], h2: [83, 62]}, {hip: [78, 74], neck: [79, 44], f1: [96, G], f2: [52, G - 1], h1: [110, 58], h2: [83, 76]}]},
+    'A1-3': {dur: 1200, props: 'sofa', keys: [hips({hip: [78, 62], neck: [79, 32], f1: [92, G], f2: [46, 84], t2: [40, 84]}), hips({hip: [74, 80], neck: [76, 50], f1: [92, G], f2: [46, 84], t2: [40, 84]})]},
+    'A2-2': {durs: [1000, 1400, 1000], keys: [back, P({hip: [84, 78], neck: [58, 92]}, back), P({hip: [84, 78], neck: [58, 92]}, back)]},
+    'A2-3': {dur: 1200, keys: [P({f2: [118, 72], kd2: [0, -1]}, back), P({hip: [84, 78], neck: [58, 92], f2: [123, 57]}, back)]},
+    'A3-2': {dur: 1000, props: 'step', keys: D.A3.keys.map(k => ({...k, f2: [k.hip[0] - 6, k.hip[1] + 32], t2: [k.hip[0] - 2, k.hip[1] + 34]}))},
+    'A3-3': {durs: [3000, 900], props: 'step', keys: [...D.A3.keys].reverse().map(k => ({...k, f2: [k.hip[0] - 6, k.hip[1] + 32], t2: [k.hip[0] - 2, k.hip[1] + 34]}))},
+    'A4-1': {dur: 1400, keys: [{...sp, hip: [86, 92], k1: [106, 102], k2: [104, 100], f1: [112, 98], f2: [110, 96]}, {...sp, hip: [86, 88], k1: [106, 102], k2: [104, 100], f1: [112, 98], f2: [110, 96]}]},
+    'A4-3': {dur: 700, keys: [{...sp, hip: [84, 86], h2: [86, 84]}, {...sp, hip: [84, 100], h2: [86, 98]}]},
+    'A5-3': {...D.A5, dur: 1700},
+    'B0-1': {dur: 1200, props: 'counter', keys: [ctrUp, ctrDn]},
+    'B0-2': {dur: 1100, keys: [kneeUp, {...kneeUp, hip: [96, 100], neck: [66, 96]}]},
+    'B1-1': {dur: 1600, keys: [D.B1.keys[0], {...D.B1.keys[0], hip: [88, 60]}]},
+    'B2-3': {dur: 700, keys: [0, 1, 1, 2, 3, 3, 4, 5, 5].map(i => D.B2.keys[i])},
+    'B3-1': {durs: [900, 1800, 900], keys: [sb[0], sb[1], sb[1]]},
+    'B3-2': {durs: [900, 2600, 900], keys: [sb[0], sb[1], sb[1]]},
+    'B3-3': {dur: 330, keys: [sb[1], P({neck: [100, 89], f1: [29, 89], f2: [31, 90], h1: [130, 83], h2: [128, 84], ed: [0, 1]}, prone)]},
+    'B4-1': {dur: 800, keys: [kneeUp, {...kneeUp, h2: [70, 84]}, kneeUp, {...kneeUp, h1: [72, 82]}]},
+    'B5-1': {dur: 1600, keys: D.B5.keys.map(k => ({...k, hip: [96, 97], k1: [112, 103], k2: [109, 103], f1: [126, 94], f2: [123, 94]}))},
+    'C0-1': {dur: 1100, keys: sq},
+    'C0-3': {durs: [500, 350, 350], keys: [sq[0], sq[1], {hip: [80, 50], neck: [80, 20], f1: [85, 94], f2: [81, 94], h1: [88, 8], h2: [84, 10], ed: [0, 1]}]},
+    'C1-1': {dur: 650, props: 'counter', keys: [{...ctrUp, f1: [96, 92]}, ctrUp, {...ctrUp, f2: [94, 92]}, ctrUp]},
+    'C1-2': {...D.C1, dur: 600},
+    'C2-1': {dur: 1000, front: true, keys: D.C2.keys.map((k, i) => i % 2 ? {...k, hip: [k.hip[0] > 80 ? 92 : 68, 67], neck: [k.hip[0] > 80 ? 89 : 71, 37], h1: [k.hip[0] > 80 ? 94 : 72, 51], h2: [k.hip[0] > 80 ? 88 : 66, 51]} : k)},
+    'C2-3': {dur: 1100, front: true, keys: D.C2.keys.map((k, i) => i === 1 ? {...k, hip: [100, 78], neck: [96, 50], h1: [110, 98], h2: [102, 70]} : i === 3 ? {...k, hip: [60, 78], neck: [64, 50], h1: [58, 70], h2: [50, 98]} : k)},
+    'C4-1': {dur: 900, front: true, keys: [{...D.C4.keys[0], hip: [100, 70], f2: [86, G]}, {...D.C4.keys[2], hip: [60, 70], f1: [74, G]}]},
+    'C4-3': {dur: 480, front: true, keys: D.C4.keys.map((k, i) => i % 2 ? {...k, hip: [80, 46], neck: [80, 16], f1: [88, 86], f2: [72, 86]} : {...k, hip: [k.hip[0] > 80 ? 114 : 46, 68], neck: [k.hip[0] > 80 ? 110 : 50, 39], f1: [k.f1[0] > 80 ? 118 : 82, k.f1[1]], f2: [k.f2[0] > 80 ? 78 : 42, k.f2[1]]})},
+    'C5-1': {dur: 700, keys: [{hip: [80, 60], neck: [81, 30], f1: [92, 86], f2: [80, G], h1: [74, 70], h2: [88, 62]}, {hip: [80, 60], neck: [81, 30], f2: [92, 86], f1: [80, G], h2: [74, 70], h1: [88, 62]}]},
+    'C5-2': {...D.C5, dur: 500}
+  });
+  ['B0', 'B4'].forEach(b => { D[b + '-3'] = D[b]; });
+  D['C3-1'] = {...D['B0-1'], dur: 800}; D['C3-2'] = {...D['B0-2'], dur: 800};
   const ik = (a, t, l1, l2, pref) => {
     const dx = t[0] - a[0], dy = t[1] - a[1], d0 = Math.hypot(dx, dy) || 1, d = Math.min(Math.max(d0, Math.abs(l1 - l2) + .01), l1 + l2 - .01);
     const base = Math.atan2(dy, dx), al = Math.acos((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d));
@@ -1194,32 +1234,37 @@ const FIG = (() => {
   const lerp = (a, b, u) => Array.isArray(a) ? a.map((v, i) => v + ((b?.[i] ?? v) - v) * u) : a;
   function pose(id, ms) {
     const d = D[id]; if (!d) return null;
-    const n = d.keys.length, tt = (ms / d.dur) % n, i = Math.floor(tt), u = (1 - Math.cos(Math.PI * (tt - i))) / 2;
+    const n = d.keys.length, durs = d.durs || Array(n).fill(d.dur), total = durs.reduce((a, b) => a + b, 0);
+    let t = ((ms % total) + total) % total, i = 0; while (t >= durs[i]) { t -= durs[i]; i++; }
+    const u = (1 - Math.cos(Math.PI * t / durs[i])) / 2;
     const A = d.keys[i], B = d.keys[(i + 1) % n], out = {};
     for (const k of Object.keys(A)) out[k] = lerp(A[k], B[k], u);
     return out;
   }
   const L = (a, b, c) => `<line class="${c}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
   const PROPS = {chair: '<rect class="pp" x="44" y="80" width="26" height="4" rx="1"/><rect class="pp" x="45" y="80" width="3" height="24"/><rect class="pp" x="66" y="80" width="3" height="24"/><rect class="pp" x="44" y="54" width="3" height="28"/>',
-    step: `<rect class="pp" x="40" y="96" width="52" height="8" rx="1"/>`};
+    step: `<rect class="pp" x="40" y="96" width="52" height="8" rx="1"/>`,
+    wall: '<rect class="pp" x="113" y="20" width="5" height="84"/>',
+    counter: '<rect class="pp" x="24" y="72" width="36" height="32" rx="1"/>',
+    sofa: '<rect class="pp" x="12" y="84" width="40" height="20" rx="3"/><rect class="pp" x="8" y="66" width="10" height="38" rx="3"/>'};
   function draw(id, ms) {
     const p = pose(id, ms); if (!p) return '';
     const kd = p.kd || [1, 0], ed = p.ed || [-1, 0];
     const sh = [p.neck[0] + (p.neck[0] - p.hip[0]) * .06, p.neck[1] + (p.neck[1] - p.hip[1]) * .06];
     const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 10, p.neck[1] + dir[1] / dl * 10];
-    const leg = (f, pref, t) => { const [k, a] = ik(p.hip, f, TH, SH, pref); const toe = t || [a[0] + (D[id].front ? 0 : 7), a[1] + (D[id].front ? 0 : 0)]; return [k, a, toe]; };
+    const leg = (f, pref, t, kx) => { const [k, a] = kx ? [kx, f] : ik(p.hip, f, TH, SH, pref); const toe = t || [a[0] + (D[id].front ? 0 : 7), a[1] + (D[id].front ? 0 : 0)]; return [k, a, toe]; };
     const arm = (h, e) => e ? [e, h] : ik(sh, h, UA, FA, ed);
-    const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2);
+    const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2);
     const [e1, w1] = arm(p.h1, p.e1), [e2, w2] = arm(p.h2, p.e2);
     return `<line class="gd" x1="4" y1="${G + 1.5}" x2="156" y2="${G + 1.5}"/>${PROPS[D[id].props] || ''}
       <g class="${D[id].front ? '' : 'far'}">${L(p.hip, k2)}${L(k2, a2)}${L(a2, t2)}${L(sh, e2)}${L(e2, w2)}</g>
       ${L(p.hip, sh)}<circle cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="6.5"/>
       ${L(p.hip, k1)}${L(k1, a1)}${L(a1, t1)}${L(sh, e1)}${L(e1, w1)}`;
   }
-  const still = id => { const d = D[id]; return d ? d.dur * (d.keys.length > 2 ? 1 : 1) : 0; };
-  return {has: id => !!D[id], draw, still};
+  const still = id => { const d = D[id]; return d ? (d.durs ? d.durs[0] : d.dur) : 0; };
+  const pick = (id, lv) => D[id + '-' + lv] ? id + '-' + lv : id;
+  return {has: id => !!D[id], draw, still, pick};
 })();
-
 const FX = new Set(), fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fxT0 = performance.now();
 const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? FX.add(e.target) : FX.delete(e.target))) : null;
 let fxRaf = 0, fxLast = 0;
@@ -1287,7 +1332,7 @@ function renderStrength() {
   const thisWeek = all.filter(x => x.date >= dkey(monday)).length;
   const card = w => {
     const open = woOpen === w.id, rounds = w.rounds[lv - 1];
-    const list = w.ex.map((e, i) => `<li class="exi"><svg class="fx" data-fx="${w.id}${i}" viewBox="0 0 160 110" role="img" aria-label="${esc(e.n)}: animated demonstration"></svg><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
+    const list = w.ex.map((e, i) => `<li class="exi"><svg class="fx" data-fx="${FIG.pick(w.id + i, lv)}" viewBox="0 0 160 110" role="img" aria-label="${esc(e.n)}: animated demonstration"></svg><div class="exb"><div class="exh"><b>${esc(e.n)}</b><span>${esc(e.l[lv - 1][1])}</span></div><p><span class="vr">${esc(e.l[lv - 1][0])}.</span> ${esc(e.how)}</p>
       ${open ? `<div class="tk">${Array.from({length: rounds}, (_, r) => `<button type="button" class="tkb" data-tick="${i}-${r}" aria-pressed="${!!woTicks[i + '-' + r]}" aria-label="${esc(e.n)}, round ${r + 1}">${woTicks[i + '-' + r] ? '✓' : r + 1}</button>`).join('')}</div>` : ''}</div></li>`).join('');
     const ticked = Object.values(woTicks).filter(Boolean).length, total = rounds * w.ex.length;
     return `<article class="wo${w.id === nx ? ' nx' : ''}${open ? ' open' : ''}"><div class="rh"><b>${w.id} · ${esc(w.name)}</b><span>${woMins(w, lv)} min</span></div>
