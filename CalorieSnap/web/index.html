@@ -14,7 +14,7 @@
    PICTURE: the live calorie ring with its remaining count, filling as food is logged.
    COLOUR and TYPE: leaf green dominant, tomato accent for photos and overage, butter for macros; Outfit throughout.
    LAYOUT: single column ≤560px, ring first, meals, week; fixed thumb bar with three add actions. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--panel:light-dark(#f2f6f3,#17221b);--ink:light-dark(#14201a,#e9f1ec);--mute:light-dark(#5b6b62,#9db0a5);--line:light-dark(#dde6e0,#26352c);--leaf:light-dark(#1f7a4d,#46c27f);--leafSoft:light-dark(#d9efe2,#1d3a2a);--tom:light-dark(#e2522f,#ff7a55);--butter:light-dark(#e0a500,#ffd166);--sky:light-dark(#2e6f8e,#7cc4e6)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--panel:light-dark(#f2f6f3,#17221b);--ink:light-dark(#14201a,#e9f1ec);--mute:light-dark(#5b6b62,#9db0a5);--line:light-dark(#dde6e0,#26352c);--leaf:light-dark(#1f7a4d,#46c27f);--leafSoft:light-dark(#d9efe2,#1d3a2a);--tom:light-dark(#e2522f,#ff7a55);--butter:light-dark(#e0a500,#ffd166);--sky:light-dark(#2e6f8e,#7cc4e6);--skin:light-dark(#e3a985,#d99c77);--shirt:light-dark(#2a86b5,#3e9fd6);--shorts:light-dark(#24324a,#40537a);--shoe:light-dark(#fff,#eef3f0);--sole:light-dark(#3d4650,#11171c);--hair:light-dark(#3a2a1f,#2b1e16)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,-apple-system,sans-serif;overflow-x:clip}
@@ -160,6 +160,10 @@ h2 span{font-variant-numeric:tabular-nums}
 .fx .mv line,.fx .mv polyline{stroke:var(--sky);stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.fx .ey{fill:var(--panel)}
 .fxc{display:block;font-size:12.5px;line-height:1.25;color:var(--sky);font-weight:600;text-align:center;margin-top:5px;min-height:2.5em;width:132px}
 .fxcap{font-size:19px;font-weight:600;color:var(--sky);text-align:center;margin:0;min-height:1.4em}
+.fx .sk{fill:var(--skin)}.fx .sh{fill:var(--shirt)}.fx .so{fill:var(--shorts)}.fx .sn{fill:var(--shoe);stroke:var(--sole);stroke-width:.8}.fx .hr{fill:var(--hair)}
+.fx .tor{stroke-linejoin:round;stroke-width:3}.fx .sh.tor{stroke:var(--shirt)}.fx .so.tor{stroke:var(--shorts)}
+.fx .gw{fill:var(--tom);opacity:.55}.fx .gwo{fill:none;stroke:var(--tom);stroke-width:2.2;stroke-linejoin:round}.fx .far{filter:brightness(.72)}.fx .far .gw{opacity:.4}.fx .ey{fill:#1b1410}
+.fx .ar{stroke:var(--skin)!important}.fx .arh{fill:var(--skin)!important}
 .fxkey{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:0}.fxkey i{width:18px;height:5px;border-radius:3px;background:var(--tom)}
 #fxv .fx{width:100%;cursor:default}#fxv .g2{margin-top:2px}
 @media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx,.fxc{width:104px}}
@@ -1327,9 +1331,10 @@ const FIG = (() => {
     const body = [...JT.map(k => p[k]).filter(Boolean), head, [(p.hip[0] + p.neck[0]) / 2, (p.hip[1] + p.neck[1]) / 2]].filter(x => x !== q);
     const pm = [-m[1], m[0]], L2 = Math.min(Math.max(l * .7, 10), 18);
     let best = null;
-    for (const off of [13, 17]) for (const sg of [1, -1]) {
-      const mid = [q[0] + pm[0] * sg * off, q[1] + pm[1] * sg * off], gap = Math.min(...body.map(b => Math.hypot(b[0] - mid[0], b[1] - mid[1])), mid[1] > G - 4 ? 0 : 99);
-      if (!best || gap > best.gap + 2) best = {gap, mid};
+    for (const off of [14, 19, 24]) for (const sg of [1, -1]) {   // check along the whole arrow, and keep clear of the head
+      const mid = [q[0] + pm[0] * sg * off, q[1] + pm[1] * sg * off], ends = [V(mid, m, -L2 / 2), mid, V(mid, m, L2 / 2)];
+      const gap = Math.min(...ends.flatMap(e => body.map(b => Math.hypot(b[0] - e[0], b[1] - e[1]) - (b === head ? 8 : 4))), mid[1] > G - 4 ? -9 : 99);
+      if (!best || gap > best.gap + 1) best = {gap, mid};
     }
     const vb = box(id).split(' ').map(Number);   // keep it inside the frame
     best.mid = [Math.min(Math.max(best.mid[0], vb[0] + 10), vb[0] + vb[2] - 10), Math.min(Math.max(best.mid[1], vb[1] + 10), G - 6)];
@@ -1346,22 +1351,68 @@ const FIG = (() => {
     wall: '<rect class="pp" x="113" y="20" width="5" height="84"/>',
     counter: '<rect class="pp" x="24" y="72" width="36" height="32" rx="1"/>',
     sofa: '<rect class="pp" x="12" y="84" width="40" height="20" rx="3"/><rect class="pp" x="8" y="66" width="10" height="38" rx="3"/>'};
+  /* Drawing a person: tapered limbs, a torso with chest and hips, T-shirt, shorts, trainers and a head with hair and a face.
+     Far-side limbs are drawn shaded behind the body; muscles at work glow orange. */
+  const f1 = n => n.toFixed(1), V = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k], U = (a, b) => { const x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+  function cap(a, b, r1, r2, cls) {   // a limb segment: rounded at both ends, r1 wide at a, r2 at b
+    const u = U(a, b), n = [-u[1], u[0]], P = (q, r, k) => `${f1(q[0] + n[0] * r * k)} ${f1(q[1] + n[1] * r * k)}`;
+    return `<path class="${cls}" d="M${P(a, r1, 1)}L${P(b, r2, 1)}A${f1(r2)} ${f1(r2)} 0 0 0 ${P(b, r2, -1)}L${P(a, r1, -1)}A${f1(r1)} ${f1(r1)} 0 0 0 ${P(a, r1, 1)}Z"/>`;
+  }
+  const poly = (pts, cls) => `<path class="${cls}" d="M${pts.map(q => f1(q[0]) + ' ' + f1(q[1])).join('L')}Z"/>`;
   function body(id, p, st, cls) {
-    const kd = p.kd || [1, 0], ed = p.ed || [-1, 0], fr = D[id].front, hl = HL[id.slice(0, 2)] || '';
-    const sh = [p.neck[0] + (p.neck[0] - p.hip[0]) * .06, p.neck[1] + (p.neck[1] - p.hip[1]) * .06];
-    const dir = [p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]], dl = Math.hypot(...dir) || 1, head = [p.neck[0] + dir[0] / dl * 11, p.neck[1] + dir[1] / dl * 11];
-    const fs = FS[id.slice(0, 2)] || 1, fc = [-dir[1] / dl * fs, dir[0] / dl * fs], up = [dir[0] / dl, dir[1] / dl], ff = n => n.toFixed(1);
-    const face = fr ? `<circle class="ey" cx="${ff(head[0] - 3)}" cy="${ff(head[1] - 1)}" r="1.5"/><circle class="ey" cx="${ff(head[0] + 3)}" cy="${ff(head[1] - 1)}" r="1.5"/>`
-      : `<circle class="hd" cx="${ff(head[0] + fc[0] * 7)}" cy="${ff(head[1] + fc[1] * 7)}" r="2.6"/><circle class="ey" cx="${ff(head[0] + fc[0] * 3.8 + up[0] * 1.8)}" cy="${ff(head[1] + fc[1] * 3.8 + up[1] * 1.8)}" r="1.5"/>`;
-    const leg = (f, pref, t, kx, n) => { const [k, a] = kx ? [kx, f] : ik(p.hip, f, TH, SH, pref, st, 'k' + n); return [k, a, t || [a[0] + (fr ? 0 : 7), a[1]]]; };
-    const arm = (h, e, n) => e ? [e, h] : ik(sh, h, UA, FA, ed, st, 'e' + n);
+    const kd = p.kd || [1, 0], ed = p.ed || [-1, 0], fr = D[id].front, b2 = id.slice(0, 2), hl = HL[b2] || '', fs = FS[b2] || 1;
+    const up = U(p.hip, p.neck), Lt = Math.hypot(p.neck[0] - p.hip[0], p.neck[1] - p.hip[1]);
+    const sh = V(p.neck, up, Lt * .06), fc = [-up[1] * fs, up[0] * fs];            // fc: the way the front of the body faces
+    const head = V(p.neck, up, 11), side = fr ? [-up[1], up[0]] : null;
+    if (fr && !st.sg) st.sg = (p.f1[0] >= p.f2[0] ? 1 : -1);
+    const sg = fr ? st.sg : 0;
+    const hipR = n => fr ? V(p.hip, side, 4.5 * n * sg) : p.hip, shR = n => fr ? V(sh, side, 8.5 * n * sg) : sh;
+    const away = Math.abs(fc[0]) > .5 ? Math.sign(fc[0]) : Math.sign(p.hip[0] - p.neck[0]) || 1;
+    const leg = (f, pref, t, kx, n) => {
+      const onToes = fs === -1 && !kx && !t && f[1] >= G - 1;         // planks: up on the toes, heels off the floor
+      const tgt = onToes ? [f[0] + 2.5, f[1] - 6] : f;
+      const [k, a] = kx ? [kx, f] : ik(hipR(n), tgt, TH, SH, pref, st, 'k' + n);
+      const toe = t || (onToes ? [f[0] - 1.5, G - 1] : fr ? a : [a[0] + 7 * away, a[1]]);
+      return [k, a, toe];
+    };
+    const arm = (h, e, n) => e ? [e, h] : ik(shR(n), h, UA, FA, ed, st, 'e' + n);
     const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1, 1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2, 2);
     const [e1, w1] = arm(p.h1, p.e1, 1), [e2, w2] = arm(p.h2, p.e2, 2);
-    const c = m => hl.includes(m) ? 'hl' : '';
-    const side = (k, a, t, e, w) => L(p.hip, k, c('th')) + L(k, a, c('sn')) + L(a, t, 'ft') + L(sh, e, c('ua')) + L(e, w, c('fa'));
-    return `<g class="${cls}"><g class="${fr ? '' : 'far'}">${side(k2, a2, t2, e2, w2)}</g>
-      ${L(p.hip, sh, 'tor ' + c('tr'))}${hl.includes('gl') ? `<circle class="glu" cx="${p.hip[0].toFixed(1)}" cy="${p.hip[1].toFixed(1)}" r="5"/>` : ''}<circle class="hd" cx="${head[0].toFixed(1)}" cy="${head[1].toFixed(1)}" r="7.5"/>${face}
-      ${side(k1, a1, t1, e1, w1)}</g>`;
+    const glow = m => hl.includes(m);
+    const legSvg = (n, k, a, t) => {
+      const r = hipR(n), sh0 = V(r, U(r, k), TH * .48);
+      const shoe = fr ? cap([a[0] - 2.6, a[1] + 1], [a[0] + 2.6, a[1] + 1], 2.8, 2.8, 'sn') : cap(V(a, U(a, t), -1.5), t, 3, 2.4, 'sn');
+      return cap(r, k, 5.6, 4.4, 'sk') + (glow('th') ? cap(r, k, 5.6, 4.4, 'gw') : '') + cap(k, a, 4.4, 3.1, 'sk') + (glow('sn') ? cap(k, a, 4.4, 3.1, 'gw') : '') + shoe +
+        cap(r, sh0, 6, 5.4, 'so');
+    };
+    const armSvg = (n, e, w) => {
+      const r = shR(n), sl = V(r, U(r, e), UA * .45);
+      return cap(r, e, 3.9, 3.1, 'sk') + cap(e, w, 3.1, 2.5, 'sk') + `<circle class="sk" cx="${f1(w[0])}" cy="${f1(w[1])}" r="3"/>` +
+        (glow('ua') ? cap(r, e, 3.9, 3.1, 'gw') : '') + (glow('fa') ? cap(e, w, 3.1, 2.5, 'gw') : '') + cap(r, sl, 4.7, 4.2, 'sh');
+    };
+    // torso outline: hips, waist, chest, shoulders; the chest bulges on the side the body faces
+    const T = (k, d) => V(p.hip, up, Lt * k), nn = fr ? side : fc;
+    const torso = fr ? [V(T(0), nn, -9), V(T(.45), nn, -7.5), V(T(.8), nn, -10), V(T(1.08), nn, -9), V(T(1.08), nn, 9), V(T(.8), nn, 10), V(T(.45), nn, 7.5), V(T(0), nn, 9)]
+      : [V(T(0), nn, -5), V(T(.45), nn, -4.4), V(T(.85), nn, -5), V(T(1.06), nn, -3.2), V(T(1.06), nn, 3.2), V(T(.75), nn, 6), V(T(.45), nn, 4.6), V(T(0), nn, 4.8)];
+    const shorts = fr ? [V(T(-.12), nn, -9.5), V(T(.18), nn, -8.5), V(T(.18), nn, 8.5), V(T(-.12), nn, 9.5)] : [V(T(-.1), nn, -5.6), V(T(.18), nn, -5), V(T(.18), nn, 5), V(T(-.1), nn, 5.4)];
+    const hair = fr ? `<path class="hr" d="M${f1(head[0] - 7.6)} ${f1(head[1] + 1)}A7.6 7.6 0 0 1 ${f1(head[0] + 7.6)} ${f1(head[1] + 1)}Q${f1(head[0])} ${f1(head[1] - 3)} ${f1(head[0] - 7.6)} ${f1(head[1] + 1)}Z"/>`
+      : (() => {   // hair: an arc over the back and top of the head, away from the face
+        const ang = v => Math.atan2(v[1], v[0]), a0 = ang([-fc[0], -fc[1]]), a1 = ang(up);
+        let d = a1 - a0; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+        const sgn = Math.sign(d) || 1, st0 = a0 - sgn * .55, st1 = a1 + sgn * .75, pts = [];
+        for (let k = 0; k <= 10; k++) { const t = st0 + (st1 - st0) * k / 10; pts.push([head[0] + Math.cos(t) * 8, head[1] + Math.sin(t) * 8]); }
+        pts.push(V(V(head, up, 2), fc, -1.5));
+        return poly(pts, 'hr');
+      })();
+    const face = fr ? `<circle class="ey" cx="${f1(head[0] - 2.8)}" cy="${f1(head[1] + 1.2)}" r="1.1"/><circle class="ey" cx="${f1(head[0] + 2.8)}" cy="${f1(head[1] + 1.2)}" r="1.1"/>`
+      : `<circle class="sk" cx="${f1(head[0] + fc[0] * 7.2)}" cy="${f1(head[1] + fc[1] * 7.2)}" r="1.8"/><circle class="ey" cx="${f1(head[0] + fc[0] * 4.6 + up[0] * 1.5)}" cy="${f1(head[1] + fc[1] * 4.6 + up[1] * 1.5)}" r="1.1"/>`;
+    const neck = cap(V(sh, up, -1), V(p.neck, up, 5), 3.4, 3.2, 'sk');
+    const glute = glow('gl') ? poly(shorts, 'gwo') : '';   // under clothes, working muscles get an orange outline
+    const trunk = glow('tr') ? poly(torso, 'gwo') : '';
+    return `<g class="${cls}"><g class="far">${armSvg(2, e2, w2)}${legSvg(2, k2, a2, t2)}</g>
+      ${neck}${poly(torso, 'sh tor')}${poly(shorts, 'so tor')}${trunk}${glute}
+      <circle class="sk" cx="${f1(head[0])}" cy="${f1(head[1])}" r="7.6"/>${hair}${face}
+      ${legSvg(1, k1, a1, t1)}${armSvg(1, e1, w1)}</g>`;
   }
   /* Y-T-W from above: body face down, head up the frame. Each letter: arms slide into shape on the floor, lift, hold, lower.
      Lifted arms get thicker (nearer the eye) and cast a shadow; the shoulder blades glow as they squeeze. */
@@ -1385,11 +1436,11 @@ const FIG = (() => {
     return `<rect class="mat" x="44" y="6" width="72" height="102" rx="6"/>
       <text class="ltr" x="10" y="30">${letter}</text><text class="lft" x="10" y="44">${lift > .5 ? 'lift' : ''}</text><text class="vw" x="6" y="95">seen from</text><text class="vw" x="6" y="104">above</text>
       <g class="shw" opacity="${f(.25 * lift)}">${side(71, 1, 'sa', sh, sh)}${side(89, -1, 'sa', sh, sh)}</g>
-      <line class="lg" x1="75" y1="86" x2="73" y2="112"/><line class="lg" x1="85" y1="86" x2="87" y2="112"/>
-      <rect class="bd" x="68" y="${sy - 4}" width="24" height="40" rx="9"/>
+      ${cap([75, 86], [73, 114], 4.6, 3.6, 'sk')}${cap([85, 86], [87, 114], 4.6, 3.6, 'sk')}
+      <rect class="sh" x="67" y="${sy - 4}" width="26" height="36" rx="9"/><rect class="so" x="68" y="${sy + 26}" width="24" height="16" rx="5"/>
       <ellipse class="sb" cx="75" cy="${sy + 7}" rx="${f(3 + 1.5 * lift)}" ry="6" opacity="${f(.35 + .65 * lift)}"/><ellipse class="sb" cx="85" cy="${sy + 7}" rx="${f(3 + 1.5 * lift)}" ry="6" opacity="${f(.35 + .65 * lift)}"/>
       <g style="stroke-width:${f(aw)}">${side(71, 1, 'ar', 0, -2 * lift)}${side(89, -1, 'ar', 0, -2 * lift)}</g>
-      <circle class="hd" cx="80" cy="${sy - 12}" r="8"/>`;
+      <circle class="sk" cx="80" cy="${sy - 12}" r="7.6"/><path class="hr" d="M72.6 ${sy - 10}A7.6 7.6 0 1 1 87.4 ${sy - 10}Q80 ${sy - 6} 72.6 ${sy - 10}Z"/>`;
   }
   /* st keeps each joint's last position so knees and elbows don't flip between frames. */
   function draw(id, ms, st) {
