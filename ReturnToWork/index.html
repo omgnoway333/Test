@@ -181,7 +181,7 @@ function ctx(){
   for(let w=0;w<52;w++){
     const s=w<6?.9*AWE:w<39?Math.min(rate,.9*AWE):0;let pay,type;
     if(w<fw){pay=Math.max(AWE,s);type='full'}
-    else if(w<fw+hw){pay=st.plus?Math.min(AWE,AWE/2+s):Math.max(AWE/2,s);type='half'}
+    else if(w<fw+hw){pay=st.plus?Math.min(AWE,AWE/2+s):Math.max(AWE/2,s);type=w<6&&pay===s?'smp90':'half'}
     else{pay=s;type=s?(w<6?'smp90':'smp'):'unpaid'}
     wk.push({pay,type});
   }
@@ -283,7 +283,7 @@ function render(){
   D.push([Sd,'Maternity leave and pay start']);
   if(fw>0&&fw*7<mat)D.push([add(Sd,fw*7),'Full employer pay ends']);
   if(hw>0&&(fw+hw)*7<mat)D.push([add(Sd,(fw+hw)*7),'Half pay ends']);
-  if(42<mat&&fw<6)D.push([add(Sd,42),'SMP drops from 90% to the flat rate']);
+  if(42<mat&&fw<6)D.push([add(Sd,42),fw+hw>6&&!st.plus?'Pay drops from 90% to half pay':'SMP drops from 90% to the flat rate']);
   if(273<mat)D.push([add(Sd,273),'SMP ends; leave is unpaid from here']);
   const kd=S.days.filter(d=>d.s==='kit');if(kd.length)D.push([kd[0].d,`KIT days: ${kd.map(d=>fs(d.d)).join(', ')}`]);
   if(mat<364){D.push([add(Sd,mat-56),'Last day to give 8 weeks’ notice of your new maternity end date, and book your holiday',1])}
