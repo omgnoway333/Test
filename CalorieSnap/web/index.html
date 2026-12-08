@@ -164,6 +164,7 @@ h2 span{font-variant-numeric:tabular-nums}
 .fx .tor{stroke-linejoin:round;stroke-width:3}.fx .sh.tor{stroke:var(--shirt)}.fx .so.tor{stroke:var(--shorts)}
 .fx .gw{fill:var(--tom);opacity:.55}.fx .gwo{fill:none;stroke:var(--tom);stroke-width:2.2;stroke-linejoin:round}.fx .far{filter:brightness(.72)}.fx .far .gw{opacity:.4}.fx .ey{fill:#1b1410}
 .fx .ar{stroke:var(--skin)!important}.fx .arh{fill:var(--skin)!important}
+.fxfr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px;margin:0}.fxfr figure{margin:0;display:grid;gap:4px}.fxfr .fx{width:100%}.fxfr figcaption{font-size:12.5px;line-height:1.3;color:var(--mute)}.fxfr figcaption b{color:var(--ink)}
 .fxkey{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px;margin:0}.fxkey i{width:18px;height:5px;border-radius:3px;background:var(--tom)}
 #fxv .fx{width:100%;cursor:default}#fxv .g2{margin-top:2px}
 @media(max-width:360px){.exl li.exi{grid-template-columns:104px minmax(0,1fr)}.fx,.fxc{width:104px}}
@@ -1188,13 +1189,13 @@ const FIG = (() => {
   const prone = {hip: [70, 100], neck: [100, 100], f1: [26, G - 1], f2: [28, G - 1], h1: [74, 102], h2: [72, 102], kd: [0, -1], ed: [0, -1]};
   const D = {
     A0: {dur: 1300, props: 'chair', keys: [P({h1: [86, 74], h2: [82, 74]}, stand), {hip: [66, 82], neck: [80, 56], f1: [84, G], f2: [80, G], h1: [108, 56], h2: [104, 58]}]},
-    A1: {dur: 1100, keys: [P({h1: [86, 62], h2: [84, 62]}, stand),
-      {hip: [78, 74], neck: [79, 44], f1: [96, G], f2: [52, G - 1], h1: [84, 76], h2: [82, 76]},
-      P({h1: [86, 62], h2: [84, 62]}, stand),
-      {hip: [78, 74], neck: [79, 44], f2: [96, G], f1: [52, G - 1], h1: [84, 76], h2: [82, 76]}]},
+    A1: {dur: 1200, keys: [P({h1: [84, 64], h2: [82, 64], kd1: [1, 0], kd2: [1, 0]}, stand),
+      {hip: [76, 80], neck: [78, 50], f1: [98, G], f2: [42, G - 4], h1: [84, 80], h2: [82, 80], kd1: [1, 0], kd2: [.25, 1]},
+      P({h1: [84, 64], h2: [82, 64], kd1: [1, 0], kd2: [1, 0]}, stand),
+      {hip: [76, 80], neck: [78, 50], f2: [98, G], f1: [42, G - 4], h1: [84, 80], h2: [82, 80], kd2: [1, 0], kd1: [.25, 1]}]},
     A2: {dur: 1200, keys: [back, P({hip: [84, 78], neck: [58, 92]}, back)]},
-    A3: {dur: 1000, props: 'step', keys: [{hip: [82, 56], neck: [82, 26], f1: [84, 99], f2: [81, 99], t1: [92, 96], t2: [89, 96], h1: [86, 72], h2: [82, 72]},
-      {hip: [83, 47], neck: [83, 17], f1: [85, 90], f2: [82, 90], t1: [92, 96], t2: [89, 96], h1: [87, 63], h2: [83, 63]}]},
+    A3: {dur: 1100, props: 'step', keys: [{hip: [82, 52], neck: [82, 22], f1: [84, 95], f2: [81, 95], t1: [95, 90], t2: [92, 90], h1: [86, 67], h2: [82, 67]},
+      {hip: [85, 40], neck: [85, 10], f1: [88, 83], f2: [85, 83], t1: [95, 90], t2: [92, 90], h1: [89, 55], h2: [85, 55]}]},
     A4: {dur: 1300, keys: [{hip: [84, 88], neck: [55, 82], f1: [124, G], f2: [122, G - 3], h1: [64, G], h2: [86, 86], ed: [-1, 1], kd: [0, -1]},
       {hip: [84, 96], neck: [55, 84], f1: [124, G], f2: [122, G - 3], h1: [64, G], h2: [86, 94], ed: [-1, 1], kd: [0, -1]}]},
     A5: {dur: 1100, keys: [P({f1: [106, 78], f2: [103, 78], h1: [56, 66], h2: [53, 66], ed: [-1, 0]}, back),
@@ -1206,19 +1207,17 @@ const FIG = (() => {
       {hip: [82, 66], neck: [64, 94], f1: [112, G], f2: [109, G], h1: [58, G], h2: [55, G], ed: [1, 0], kd: [-1, 0]}]},
     B2: {dur: 900, keys: [prone, P({neck: [100, 94], h1: [134, 82], h2: [132, 84]}, prone), prone,
       P({neck: [100, 94], h1: [102, 80], h2: [99, 82], ed: [-1, 0]}, prone), prone, P({neck: [100, 94], h1: [110, 86], h2: [108, 88], ed: [-1, -1]}, prone)]},
-    B3: {dur: 1300, keys: [P({h1: [132, 102], h2: [130, 102], ed: [0, 1]}, prone), P({neck: [100, 93], f1: [28, 93], f2: [30, 94], h1: [131, 88], h2: [129, 89], ed: [0, 1]}, prone)]},
+    B3: {dur: 1300, keys: [P({h1: [132, 102], h2: [130, 102], ed: [0, 1]}, prone), P({neck: [100, 89], f1: [28, 88], f2: [30, 89], h1: [131, 80], h2: [129, 81], ed: [0, 1]}, prone)]},
     B4: {dur: 800, keys: [plank, P({h2: [70, 84]}, plank), plank, P({h1: [72, 82]}, plank)]},
     B5: {dur: 1600, keys: [{hip: [98, 92], neck: [68, 89], f1: [139, G], f2: [136, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]},
       {hip: [98, 91], neck: [68, 88], f1: [139, G], f2: [136, G], h1: [84, G], h2: [81, G], e1: [68, G - 1], e2: [65, G - 1], kd: [0, -1]}]},
     C1: {dur: 420, keys: [P({f1: [100, 98]}, plank), plank, P({f2: [98, 98]}, plank), plank]},
-    C2: {dur: 1000, front: true, keys: [{hip: [80, 60], neck: [80, 30], f1: [90, G], f2: [70, G], h1: [84, 44], h2: [76, 44], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
-      {hip: [100, 74], neck: [93, 45], f1: [114, G], f2: [52, G], h1: [100, 58], h2: [94, 58], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
-      {hip: [80, 60], neck: [80, 30], f1: [90, G], f2: [70, G], h1: [84, 44], h2: [76, 44], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
-      {hip: [60, 74], neck: [67, 45], f1: [108, G], f2: [46, G], h1: [66, 58], h2: [60, 58], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]}]},
-    C4: {dur: 500, front: true, keys: [{hip: [104, 68], neck: [100, 39], f1: [108, G], f2: [88, 98], h1: [82, 56], h2: [96, 70], kd1: [1, 0], kd2: [0, -1], ed: [0, 1]},
-      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [90, 60], h2: [70, 60], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]},
-      {hip: [56, 68], neck: [60, 39], f2: [52, G], f1: [72, 98], h2: [78, 56], h1: [64, 70], kd1: [0, -1], kd2: [-1, 0], ed: [0, 1]},
-      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [90, 60], h2: [70, 60], kd1: [1, 0], kd2: [-1, 0], ed: [0, 1]}]},
+    C2: {dur: 1100, front: true, keys: [[80, 60, 80, 30, 90, 70], [100, 74, 93, 45, 114, 52], [80, 60, 80, 30, 90, 70], [60, 74, 67, 45, 108, 46]].map(([hx, hy, nx, ny, a, b]) =>
+      ({hip: [hx, hy], neck: [nx, ny], f1: [a, G], f2: [b, G], h1: [hx + 13, hy - 2], h2: [hx - 13, hy - 2], kd1: [1, 0], kd2: [-1, 0], ed1: [1, -.2], ed2: [-1, -.2]}))},
+    C4: {dur: 560, front: true, keys: [{hip: [104, 68], neck: [100, 39], f1: [108, G], f2: [88, 98], h1: [116, 74], h2: [104, 64], kd1: [1, 0], kd2: [0, -1], ed1: [1, 0], ed2: [0, 1]},
+      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [92, 54], h2: [68, 54], kd1: [1, 0], kd2: [-1, 0], ed1: [1, 0], ed2: [-1, 0]},
+      {hip: [56, 68], neck: [60, 39], f2: [52, G], f1: [72, 98], h1: [56, 64], h2: [44, 74], kd1: [0, -1], kd2: [-1, 0], ed1: [0, 1], ed2: [-1, 0]},
+      {hip: [80, 56], neck: [80, 26], f1: [88, 98], f2: [72, 98], h1: [92, 54], h2: [68, 54], kd1: [1, 0], kd2: [-1, 0], ed1: [1, 0], ed2: [-1, 0]}]},
     C5: {dur: 380, keys: [{hip: [80, 60], neck: [81, 30], f1: [98, 76], f2: [80, G], h1: [68, 66], h2: [94, 46]},
       {hip: [80, 60], neck: [81, 30], f2: [98, 76], f1: [80, G], h2: [68, 66], h1: [94, 46]}]}
   };
@@ -1233,7 +1232,7 @@ const FIG = (() => {
   Object.assign(D, {
     'A0-2': {dur: 1200, keys: sq},
     'A0-3': {durs: [1100, 1600, 1100], keys: [sq[0], sq[1], sq[1]]},
-    'A1-1': {dur: 1200, props: 'wall', keys: [{...stand, h1: [110, 56], h2: [83, 62]}, {hip: [78, 74], neck: [79, 44], f1: [96, G], f2: [52, G - 1], h1: [110, 58], h2: [83, 76]}]},
+    'A1-1': {dur: 1300, props: 'wall', keys: [{...stand, h1: [110, 56], h2: [83, 62], kd1: [1, 0], kd2: [1, 0]}, {hip: [76, 80], neck: [78, 50], f1: [98, G], f2: [42, G - 4], h1: [110, 64], h2: [82, 80], kd1: [1, 0], kd2: [.25, 1]}]},
     'A1-3': {dur: 1200, props: 'sofa', keys: [hips({hip: [78, 62], neck: [79, 32], f1: [92, G], f2: [46, 84], t2: [40, 84]}), hips({hip: [74, 80], neck: [76, 50], f1: [92, G], f2: [46, 84], t2: [40, 84]})]},
     'A2-2': {durs: [1000, 1400, 1000], keys: [back, P({hip: [84, 78], neck: [58, 92]}, back), P({hip: [84, 78], neck: [58, 92]}, back)]},
     'A2-3': {dur: 1200, keys: [P({f2: [118, 72], kd2: [0, -1]}, back), P({hip: [84, 78], neck: [58, 92], f2: [123, 57]}, back)]},
@@ -1255,7 +1254,7 @@ const FIG = (() => {
     'C0-3': {durs: [500, 350, 350], keys: [sq[0], sq[1], {hip: [80, 50], neck: [80, 20], f1: [85, 94], f2: [81, 94], h1: [88, 8], h2: [84, 10], ed: [0, 1]}]},
     'C1-1': {dur: 650, props: 'counter', keys: [{...ctrUp, f1: [96, 92]}, ctrUp, {...ctrUp, f2: [94, 92]}, ctrUp]},
     'C1-2': {...D.C1, dur: 600},
-    'C2-1': {dur: 1000, front: true, keys: D.C2.keys.map((k, i) => i % 2 ? {...k, hip: [k.hip[0] > 80 ? 92 : 68, 67], neck: [k.hip[0] > 80 ? 89 : 71, 37], h1: [k.hip[0] > 80 ? 94 : 72, 51], h2: [k.hip[0] > 80 ? 88 : 66, 51]} : k)},
+    'C2-1': {dur: 1100, front: true, keys: D.C2.keys.map((k, i) => { if (!(i % 2)) return k; const hx = k.hip[0] > 80 ? 92 : 68; return {...k, hip: [hx, 67], neck: [k.hip[0] > 80 ? 89 : 71, 37], h1: [hx + 13, 65], h2: [hx - 13, 65]}; })},
     'C2-3': {dur: 1100, front: true, keys: D.C2.keys.map((k, i) => i === 1 ? {...k, hip: [100, 78], neck: [96, 50], h1: [110, 98], h2: [102, 70]} : i === 3 ? {...k, hip: [60, 78], neck: [64, 50], h1: [58, 70], h2: [50, 98]} : k)},
     'C4-1': {dur: 900, front: true, keys: [{...D.C4.keys[0], hip: [100, 70], f2: [86, G]}, {...D.C4.keys[2], hip: [60, 70], f1: [74, G]}]},
     'C4-3': {dur: 480, front: true, keys: D.C4.keys.map((k, i) => i % 2 ? {...k, hip: [80, 46], neck: [80, 16], f1: [88, 86], f2: [72, 86]} : {...k, hip: [k.hip[0] > 80 ? 114 : 46, 68], neck: [k.hip[0] > 80 ? 110 : 50, 39], f1: [k.f1[0] > 80 ? 118 : 82, k.f1[1]], f2: [k.f2[0] > 80 ? 78 : 42, k.f2[1]]})},
@@ -1280,7 +1279,8 @@ const FIG = (() => {
   function phase(id, ms) {
     const d = D[id], n = d.keys.length, durs = d.durs || Array(n).fill(d.dur), total = durs.reduce((a, b) => a + b, 0);
     let t = ((ms % total) + total) % total, i = 0; while (t >= durs[i]) { t -= durs[i]; i++; }
-    return {i, n, r: t / durs[i], u: (1 - Math.cos(Math.PI * t / durs[i])) / 2, A: d.keys[i], B: d.keys[(i + 1) % n]};
+    const dw = durs[i] >= 700 ? .78 : 1, e = Math.min(t / durs[i] / dw, 1);   // move, then hold the position briefly
+    return {i, n, r: e, u: (1 - Math.cos(Math.PI * e)) / 2, A: d.keys[i], B: d.keys[(i + 1) % n]};
   }
   function pose(id, ms) {
     const d = D[id]; if (!d || d.top) return null;
@@ -1347,7 +1347,7 @@ const FIG = (() => {
     C0: 'th gl', C1: 'th tr', C2: 'th gl', C3: 'ua fa', C4: 'th gl', C5: 'th'};
   const L = (a, b, c) => `<line class="${c}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
   const PROPS = {chair: '<rect class="pp" x="44" y="80" width="26" height="4" rx="1"/><rect class="pp" x="45" y="80" width="3" height="24"/><rect class="pp" x="66" y="80" width="3" height="24"/><rect class="pp" x="44" y="54" width="3" height="28"/>',
-    step: `<rect class="pp" x="40" y="96" width="52" height="8" rx="1"/>`,
+    step: `<rect class="pp" x="89" y="91" width="50" height="13" rx="1.5"/>`,
     wall: '<rect class="pp" x="113" y="20" width="5" height="84"/>',
     counter: '<rect class="pp" x="24" y="72" width="36" height="32" rx="1"/>',
     sofa: '<rect class="pp" x="12" y="84" width="40" height="20" rx="3"/><rect class="pp" x="8" y="66" width="10" height="38" rx="3"/>'};
@@ -1366,16 +1366,17 @@ const FIG = (() => {
     const head = V(p.neck, up, 11), side = fr ? [-up[1], up[0]] : null;
     if (fr && !st.sg) st.sg = (p.f1[0] >= p.f2[0] ? 1 : -1);
     const sg = fr ? st.sg : 0;
-    const hipR = n => fr ? V(p.hip, side, 4.5 * n * sg) : p.hip, shR = n => fr ? V(sh, side, 8.5 * n * sg) : sh;
+    const hipR = n => fr ? V(p.hip, side, 4.5 * n * sg) : p.hip, shR = n => fr ? V(sh, side, (n === 1 ? 10 : -10) * sg) : sh;
     const away = Math.abs(fc[0]) > .5 ? Math.sign(fc[0]) : Math.sign(p.hip[0] - p.neck[0]) || 1;
     const leg = (f, pref, t, kx, n) => {
-      const onToes = fs === -1 && !kx && !t && f[1] >= G - 1;         // planks: up on the toes, heels off the floor
-      const tgt = onToes ? [f[0] + 2.5, f[1] - 6] : f;
+      const w = fs === -1 && !kx && !t ? Math.min(Math.max((f[1] - (G - 8)) / 7, 0), 1) : 0;   // planks: up on the toes, eased in as the foot nears the floor
+      const tgt = [f[0] + 2.5 * w, f[1] - 6 * w];
       const [k, a] = kx ? [kx, f] : ik(hipR(n), tgt, TH, SH, pref, st, 'k' + n);
-      const toe = t || (onToes ? [f[0] - 1.5, G - 1] : fr ? a : [a[0] + 7 * away, a[1]]);
+      const flat = fr ? a : [a[0] + 7 * away, a[1]], toes = [f[0] - 1.5, Math.min(f[1], G - 1)];
+      const toe = t || [flat[0] + (toes[0] - flat[0]) * w, flat[1] + (toes[1] - flat[1]) * w];
       return [k, a, toe];
     };
-    const arm = (h, e, n) => e ? [e, h] : ik(shR(n), h, UA, FA, ed, st, 'e' + n);
+    const arm = (h, e, n) => e ? [e, h] : ik(shR(n), h, UA, FA, p['ed' + n] || ed, st, 'e' + n);
     const [k1, a1, t1] = leg(p.f1, p.kd1 || kd, p.t1, p.k1, 1), [k2, a2, t2] = leg(p.f2, p.kd2 || kd, p.t2, p.k2, 2);
     const [e1, w1] = arm(p.h1, p.e1, 1), [e2, w2] = arm(p.h2, p.e2, 2);
     const glow = m => hl.includes(m);
@@ -1407,12 +1408,16 @@ const FIG = (() => {
     const face = fr ? `<circle class="ey" cx="${f1(head[0] - 2.8)}" cy="${f1(head[1] + 1.2)}" r="1.1"/><circle class="ey" cx="${f1(head[0] + 2.8)}" cy="${f1(head[1] + 1.2)}" r="1.1"/>`
       : `<circle class="sk" cx="${f1(head[0] + fc[0] * 7.2)}" cy="${f1(head[1] + fc[1] * 7.2)}" r="1.8"/><circle class="ey" cx="${f1(head[0] + fc[0] * 4.6 + up[0] * 1.5)}" cy="${f1(head[1] + fc[1] * 4.6 + up[1] * 1.5)}" r="1.1"/>`;
     const neck = cap(V(sh, up, -1), V(p.neck, up, 5), 3.4, 3.2, 'sk');
-    const glute = glow('gl') ? poly(shorts, 'gwo') : '';   // under clothes, working muscles get an orange outline
+    const glute = glow('gl') && !fr ? poly(shorts, 'gwo') : '';   // under clothes, working muscles get an orange outline
     const trunk = glow('tr') ? poly(torso, 'gwo') : '';
-    return `<g class="${cls}"><g class="far">${armSvg(2, e2, w2)}${legSvg(2, k2, a2, t2)}</g>
+    if (fr) return `<g class="${cls}">${legSvg(2, k2, a2, t2)}${legSvg(1, k1, a1, t1)}
+      ${neck}${poly(torso, 'sh tor')}${poly(shorts, 'so tor')}${trunk}${glute}${armSvg(2, e2, w2)}${armSvg(1, e1, w1)}
+      <circle class="sk" cx="${f1(head[0])}" cy="${f1(head[1])}" r="7.6"/>${hair}${face}</g>`;   // facing us: both arms in front of the body
+    const flatArms = b2 === 'A2';   // glute bridge: arms lie on the floor beside the body, so they go behind it
+    return `<g class="${cls}"><g class="far">${armSvg(2, e2, w2)}${legSvg(2, k2, a2, t2)}</g>${flatArms ? armSvg(1, e1, w1) : ''}
       ${neck}${poly(torso, 'sh tor')}${poly(shorts, 'so tor')}${trunk}${glute}
       <circle class="sk" cx="${f1(head[0])}" cy="${f1(head[1])}" r="7.6"/>${hair}${face}
-      ${legSvg(1, k1, a1, t1)}${armSvg(1, e1, w1)}</g>`;
+      ${legSvg(1, k1, a1, t1)}${flatArms ? '' : armSvg(1, e1, w1)}</g>`;
   }
   /* Y-T-W from above: body face down, head up the frame. Each letter: arms slide into shape on the floor, lift, hold, lower.
      Lifted arms get thicker (nearer the eye) and cast a shadow; the shoulder blades glow as they squeeze. */
@@ -1451,7 +1456,7 @@ const FIG = (() => {
       <ellipse class="sd" cx="${sx.toFixed(1)}" cy="${G + 1}" rx="26" ry="2.6"/>${body(id, p, st, '')}${arrow(id, ms, p)}`;
   }
   /* Zoom each demo onto the space it moves through, so floor exercises fill the frame instead of a strip along the bottom. */
-  const PB = {chair: [44, 54, 70], step: [40, 96, 92], wall: [113, 20, 118], counter: [24, 72, 60], sofa: [8, 66, 52]}, VB = {};
+  const PB = {chair: [44, 54, 70], step: [89, 91, 139], wall: [113, 20, 118], counter: [24, 72, 60], sofa: [8, 66, 52]}, VB = {};
   function box(id) {
     if (VB[id]) return VB[id];
     const d = D[id]; if (!d || d.top) return '0 0 160 110';
@@ -1472,7 +1477,14 @@ const FIG = (() => {
   }
   const still = id => { const d = D[id]; return d?.top ? 600 + 450 + d.top / 2 : d ? (d.durs ? d.durs[0] : d.dur) : 0; };
   const pick = (id, lv) => D[id + '-' + lv] ? id + '-' + lv : id;
-  return {has: id => !!D[id], draw, still, pick, box, cue};
+    function frames(id) {   // each distinct position once, with the move that leads into it
+    const d = D[id]; if (!d) return [];
+    if (d.top) { const c = 600 + 450 + 450 + d.top; return [0, 1, 2].map(k => ({t: k * c + 1050 + d.top / 2, label: 'Lift into a ' + YS[k]})); }
+    const durs = d.durs || Array(d.keys.length).fill(d.dur), out = [], seen = new Set(); let t = 0;
+    d.keys.forEach((k, i) => { const sig = JSON.stringify(k); if (!seen.has(sig)) { seen.add(sig); out.push({t: t + .5, label: i ? cue(id, t - durs[i - 1] / 2) : 'Start'}); } t += durs[i]; });
+    return out.slice(0, 4);
+  }
+  return {has: id => !!D[id], draw, still, pick, box, cue, frames};
 })();
 const FX = new Set(), fxReduce = matchMedia('(prefers-reduced-motion: reduce)').matches, fxT0 = performance.now();
 const fxIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? FX.add(e.target) : FX.delete(e.target))) : null;
@@ -1587,6 +1599,8 @@ function openDemo(key) {
   $('#fxvBody').innerHTML = `<h3>${esc(e.n)} <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
     <svg class="fx" data-fx="${FIG.pick(key, lv)}" viewBox="${FIG.box(FIG.pick(key, lv))}" role="img" aria-label="${esc(e.n)}, ${esc(vr)}: animated demonstration"></svg>
     <p class="fxcap" aria-hidden="true"></p>
+    ${(() => { const id = FIG.pick(key, lv), fr = FIG.frames(id), vb = FIG.box(id);
+      return fr.length > 1 ? `<div class="fxfr" style="--n:${fr.length}" aria-label="Key positions">${fr.map((f, n) => `<figure><svg class="fx" viewBox="${vb}" aria-hidden="true">${FIG.draw(id, f.t, {})}</svg><figcaption><b>${n + 1}</b> · ${esc(f.label)}</figcaption></figure>`).join('')}</div>` : ''; })()}
     <p class="fxkey"><i></i> Orange: muscles doing the work · blue arrow: which way you're moving</p>
     <p style="margin:0"><b>${esc(vr)}</b> · ${esc(amt)}<br>${esc(e.how)}</p>
     <div class="g2"><button type="button" class="btn ghost" data-slow aria-pressed="${fxSlow}">${fxSlow ? 'Normal speed' : 'Slow motion'}</button><button type="button" class="btn" data-close>Done</button></div>`;
