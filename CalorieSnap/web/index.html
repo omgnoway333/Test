@@ -921,7 +921,7 @@ function renderWeight() {
       ${Math.abs(diff) >= 50 ? `<button type="button" class="btn" id="wUse">Use ${fmt(a.suggest)} kcal (${diff > 0 ? '+' : '−'}${fmt(Math.abs(diff))})</button>` : `<small class="note" style="margin:0">Your current ${fmt(goal)} kcal goal already matches this.</small>`}
       <small class="note" style="margin:0">Based on the last 4 weeks. Days under 800 kcal are skipped as not fully logged. If you skip logging snacks, this reads low.</small></div>`;
   }
-  $('#wCard').innerHTML = `<form class="wrow" id="wForm"><label class="f">${isToday ? "This morning's weight" : 'Weight on ' + esc($('#dayName').textContent)}<input name="w" type="number" inputmode="decimal" step="0.1" min="30" max="300" value="${esc(weights[key] ?? '')}" placeholder="${esc(curKg() ?? 'kg')}"></label>
+  $('#wCard').innerHTML = `<form class="wrow" id="wForm"><label class="f">${isToday ? "This morning's weight" : 'Weight on ' + esc($('#dayName').textContent)}<input name="w" type="number" inputmode="decimal" step="any" min="30" max="300" value="${esc(weights[key] ?? '')}" placeholder="${esc(curKg() ?? 'kg')}"></label>
     <button class="btn" type="submit">${weights[key] ? 'Update' : 'Save'}</button></form>${chart}${learn}`;
 }
 /* Morning weigh-in reminder: shown at the top of today's diary until noon if there's no weight logged yet.
@@ -935,11 +935,11 @@ function renderNudge() {
   if (el.dataset.k === sig && el.innerHTML) return;   // don't wipe what's being typed
   el.dataset.k = sig;
   el.innerHTML = `<div><b>Morning weigh-in</b><br><small>After the toilet, before food or drink, same scale.${n ? ` ${n}-day streak, keep it going.` : ''}</small></div>
-    <div class="wrow"><input name="w" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="${esc(curKg() ?? 'kg')}" aria-label="This morning's weight in kg"><button class="btn" type="submit">Save</button></div>`;
+    <div class="wrow"><input name="w" type="number" inputmode="decimal" step="any" min="30" max="300" placeholder="${esc(curKg() ?? 'kg')}" aria-label="This morning's weight in kg"><button class="btn" type="submit">Save</button></div>`;
 }
 $('#wNudge').addEventListener('submit', e => {
   e.preventDefault();
-  const key = dkey(new Date()), v = Math.round(num(new FormData(e.target).get('w')) * 10) / 10;
+  const key = dkey(new Date()), v = Math.round(num(new FormData(e.target).get('w')) * 100) / 100;
   if (!(v >= 30 && v <= 300)) return;
   weights[key] = v; e.target.innerHTML = ''; render(); store?.saveDay(key);
 });
@@ -947,7 +947,7 @@ $('#wNudge').addEventListener('submit', e => {
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dkey(day) !== dkey(new Date()) && view === 'diary' && $('#dayName').textContent === 'Today') day = new Date(); render(); } });
 $('#wCard').addEventListener('submit', e => {
   e.preventDefault();
-  const key = dkey(day), v = Math.round(num(new FormData(e.target).get('w')) * 10) / 10;
+  const key = dkey(day), v = Math.round(num(new FormData(e.target).get('w')) * 100) / 100;
   if (v >= 30 && v <= 300) weights[key] = v; else if (!e.target.w.value) delete weights[key]; else return;
   render(); store?.saveDay(key);
 });
