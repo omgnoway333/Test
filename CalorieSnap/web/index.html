@@ -121,6 +121,8 @@ h2 span{font-variant-numeric:tabular-nums}
 .feel span{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:9px 6px;font-weight:600;cursor:pointer}
 .feel input:checked+span{border-color:var(--leaf);background:var(--leafSoft)}.feel input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:2px}
 .wcard{display:grid;gap:10px}
+.wnudge{display:grid;gap:8px;border:1px solid var(--line);border-left:5px solid var(--sky);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.wnudge[hidden]{display:none}.wnudge b{font-size:15px}.wnudge small{color:var(--mute)}.wnudge .wrow{align-items:center}
 .wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
 .wrow input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;color:var(--ink);width:100%}
 .wch svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:12px}
@@ -207,6 +209,7 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   <div class="tabs" role="tablist" aria-label="Sections"><button type="button" role="tab" id="tDiary" aria-selected="true">Food diary</button><button type="button" role="tab" id="tTrain" aria-selected="false">Running</button><button type="button" role="tab" id="tStr" aria-selected="false">Strength</button></div>
 
   <div id="vDiary">
+  <form class="wnudge" id="wNudge" hidden></form>
   <div class="dial" id="dial">
     <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="50"/><circle class="pr" id="arc" cx="60" cy="60" r="50" stroke-dasharray="0 400"/></svg>
     <div class="read" aria-live="polite">
@@ -383,7 +386,7 @@ function render() {
     `<button class="wk${dkey(d) === key ? ' sel' : ''}" data-day="${dkey(d)}"><span>${d.toLocaleDateString(undefined, {weekday:'short'})}</span><span class="bar"><i class="${vals[i] > allows[i] ? 'ov' : ''}" style="--w:${vals[i]/scale*100}%"></i><em style="--g:${allows[i]/scale*100}%"></em></span><span class="n">${vals[i] ? fmt(vals[i]) : '–'}</span></button>`).join('');
   const logged = vals.filter(v => v > 0);
   $('#avg').textContent = logged.length ? `avg ${fmt(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal` : '';
-  renderWeight();
+  renderWeight(); renderNudge();
   renderTrain();
   renderStrength();
 }
@@ -913,6 +916,27 @@ function renderWeight() {
   $('#wCard').innerHTML = `<form class="wrow" id="wForm"><label class="f">${isToday ? "This morning's weight" : 'Weight on ' + esc($('#dayName').textContent)}<input name="w" type="number" inputmode="decimal" step="0.1" min="30" max="300" value="${esc(weights[key] ?? '')}" placeholder="${esc(curKg() ?? 'kg')}"></label>
     <button class="btn" type="submit">${weights[key] ? 'Update' : 'Save'}</button></form>${chart}${learn}`;
 }
+/* Morning weigh-in reminder: shown at the top of today's diary until noon if there's no weight logged yet.
+   (A page can't send phone notifications, so this nudges when the app is opened.) */
+const wStreak = () => { let n = 0; for (let d = addDays(new Date(), -1); weights[dkey(d)]; d = addDays(d, -1)) n++; return n; };
+function renderNudge() {
+  const el = $('#wNudge'), now = new Date(), key = dkey(now);
+  const show = dkey(day) === key && !weights[key] && now.getHours() < 12;
+  el.hidden = !show; if (!show) { el.innerHTML = ''; return; }
+  const n = wStreak(), sig = [key, n, curKg()].join();
+  if (el.dataset.k === sig && el.innerHTML) return;   // don't wipe what's being typed
+  el.dataset.k = sig;
+  el.innerHTML = `<div><b>Morning weigh-in</b><br><small>After the toilet, before food or drink, same scale.${n ? ` ${n}-day streak, keep it going.` : ''}</small></div>
+    <div class="wrow"><input name="w" type="number" inputmode="decimal" step="0.1" min="30" max="300" placeholder="${esc(curKg() ?? 'kg')}" aria-label="This morning's weight in kg"><button class="btn" type="submit">Save</button></div>`;
+}
+$('#wNudge').addEventListener('submit', e => {
+  e.preventDefault();
+  const key = dkey(new Date()), v = Math.round(num(new FormData(e.target).get('w')) * 10) / 10;
+  if (!(v >= 30 && v <= 300)) return;
+  weights[key] = v; e.target.innerHTML = ''; render(); store?.saveDay(key);
+});
+// Re-check when the app comes back to the screen, so a phone left open overnight shows the reminder in the morning.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (dkey(day) !== dkey(new Date()) && view === 'diary' && $('#dayName').textContent === 'Today') day = new Date(); render(); } });
 $('#wCard').addEventListener('submit', e => {
   e.preventDefault();
   const key = dkey(day), v = Math.round(num(new FormData(e.target).get('w')) * 10) / 10;
