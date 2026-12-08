@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Return to Work Planner</title>
+<meta name="claude:search" content="A UK maternity leave return-to-work planner. Enter leave start date, salary, employer maternity pay, holiday entitlement and how long you want off; it compares plans such as using accrued holiday to replace unpaid weeks, keeping-in-touch days and a phased return. Shows a week-by-week pay chart, key dates and notice deadlines. Also known as a maternity pay calculator or parental leave planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday money tool for a tender moment: calm, warm, exact
+   IDEA a pay-slip calendar for the year off: every week a bar of what lands in your account
+   PICTURE stacked weekly pay bars from leave start to 15 months, coloured by what pays you, ghost line = standard return
+   COLOUR white ground, berry band and maternity pay, coral for holiday, sun yellow for KIT, slate for work
+   TYPE Nunito 800 display + Nunito text
+   LAYOUT laptop: inputs column left, result + chart + plans right; phone: title, result, chart, plans, inputs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161116);--ink:light-dark(#24161f,#f4eaf0);--mut:light-dark(#6e5866,#b8a4b1);--line:light-dark(#eddfe6,#3a2b35);--panel:light-dark(#fbf3f7,#20171e);--band:light-dark(#7d1d4f,#3d1029);--full:light-dark(#7d1d4f,#e58ab6);--half:light-dark(#a3346b,#cf6c9c);--smp90:light-dark(#c85d93,#b05785);--smp:light-dark(#ebb3cd,#7c4462);--unpaid:light-dark(#b9a5b0,#6a5562);--kit:light-dark(#f0b400,#f3c63f);--hol:light-dark(#ff6b3d,#ff8a5c);--work:light-dark(#2e4756,#9db6c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.top .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800;text-wrap:balance}
+.top p{margin:6px 0 0;opacity:.88;max-width:52ch}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg span{font-size:14px;width:100%;opacity:.88}
+.seg button{font:600 15px Nunito,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#7d1d4f;border-color:#fff}
+.main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:32px;align-items:start}
+aside{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;position:sticky;top:16px}
+aside h2{font-size:20px;margin:0 0 8px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{font:16px Nunito,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--hol);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400}
+.chk input{width:22px;min-height:22px}
+.hint{font-size:13px;color:var(--mut);margin:4px 0 0}
+input[type=range]{padding:0;border:0;accent-color:var(--band);background:transparent}
+h2.find{font-size:clamp(24px,3vw,32px);line-height:1.12;letter-spacing:-.015em;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.sub{margin:0 0 16px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin-bottom:16px}
+.stats div{border-top:3px solid var(--line);padding-top:6px}
+.stats div:first-child{border-color:var(--hol)}
+.stats b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
+.stats small{font-size:13px;color:var(--mut)}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Nunito,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:8px 0 20px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.plan{position:relative;text-align:left;font:15px/1.4 Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:44px}
+.plan:hover{border-color:var(--mut)}
+.plan[aria-pressed=true]{border-color:var(--band);box-shadow:0 0 0 2px var(--band) inset}
+.plan b{display:block;font-size:16px}
+.plan .gain{display:block;font-weight:800;margin-top:6px}
+.plan .tag{position:absolute;top:-10px;right:10px;background:var(--hol);color:#fff;font-size:13px;font-weight:800;padding:1px 8px;border-radius:999px}
+.lev{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 24px}
+.lev h3{grid-column:1/-1;margin:0;font-size:17px}
+.lev output{font-weight:800;float:right}
+.warn{grid-column:1/-1;color:light-dark(#b3261e,#ff9b8f);font-weight:600;margin:6px 0 0}
+h2.sec{font-size:26px;letter-spacing:-.01em;margin:0 0 12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.on td{background:var(--panel);font-weight:700}
+.cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.dates{list-style:none;margin:0;padding:0}
+.dates li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.dates time{font-weight:800;white-space:nowrap}
+.dates li.key time{color:var(--hol)}
+.why{margin:0;padding-left:20px}
+.why li{margin-bottom:10px}
+.btn{font:700 15px Nunito,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--band);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:14px}
+details summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px;display:flex;align-items:center}
+.notes{font-size:14px;color:var(--mut);max-width:80ch}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}aside{position:static;order:2}.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.fig{height:240px}.dates li{grid-template-columns:7em minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.fig rect.b{transition:height .25s,y .25s}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+  <div><h1>Return to work planner</h1><p>Find the return date and mix of maternity leave, holiday and keeping-in-touch days that pays you most for the time off you want.</p></div>
+  <div class="seg" id="prio"><span>What matters most to you?</span>
+    <button data-v="money">Most money</button><button data-v="ease">Easing back in</button><button data-v="time">Most time at home</button></div>
+</div></header>
+
+<div class="band"><div class="wrap main">
+<aside>
+  <h2>Your details</h2>
+  <label for="start">Maternity leave starts</label><input type="date" id="start">
+  <div class="two">
+    <div><label for="salary">Annual salary (£)</label><input type="number" id="salary" min="0" step="500" inputmode="decimal"></div>
+    <div><label for="dpw">Days per week</label><select id="dpw"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+  </div>
+  <label for="scheme">Employer maternity pay</label>
+  <select id="scheme"><option value="0,0">Statutory only (SMP)</option><option value="6,12">6 weeks full, 12 weeks half pay</option><option value="13,13">13 weeks full, 13 weeks half pay</option><option value="26,0">26 weeks full pay</option><option value="c">Other (enter below)</option></select>
+  <div class="two">
+    <div><label for="fw">Weeks full pay</label><input type="number" id="fw" min="0" max="52"></div>
+    <div><label for="hw">Weeks half pay</label><input type="number" id="hw" min="0" max="52"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="plus"> Half pay is paid on top of SMP</label>
+  <label for="smp">SMP weekly rate (£)</label><input type="number" id="smp" step="0.01" min="0">
+  <p class="hint">£194.32 for 2026/27. It usually rises each April.</p>
+  <div class="two">
+    <div><label for="ent">Holiday days a year</label><input type="number" id="ent" min="0" step="0.5"></div>
+    <div><label for="hy">Holiday year starts</label><select id="hy"></select></div>
+  </div>
+  <p class="hint">Include bank holidays. Part-time: use your pro-rata figure.</p>
+  <label for="taken">Holiday already taken this holiday year</label><input type="number" id="taken" min="0" step="0.5">
+  <label for="target">I'd like to be back at work after <output id="targetO"></output></label>
+  <input type="range" id="target" min="26" max="52" step="1">
+</aside>
+
+<section>
+  <h2 class="find" id="find"></h2>
+  <p class="sub" id="sub"></p>
+  <div class="stats" id="stats"></div>
+  <div class="fig"><svg id="chart" role="img" aria-label="Weekly pay from start of leave"></svg></div>
+  <div class="legend" id="legend"></div>
+  <div class="plans" id="plans"></div>
+  <div class="lev" id="lev">
+    <h3 id="levH">Fine-tune this plan</h3>
+    <div><label for="lmat">Maternity leave <output id="lmatO"></output></label><input type="range" id="lmat" min="14" max="364"></div>
+    <div><label for="lblock">Holiday straight after <output id="lblockO"></output></label><input type="range" id="lblock" min="0" max="80"></div>
+    <div><label for="lpw">Phased return: holiday days a week <output id="lpwO"></output></label><input type="range" id="lpw" min="0" max="4"></div>
+    <div><label for="lpn">Phased return lasts <output id="lpnO"></output></label><input type="range" id="lpn" min="0" max="26"></div>
+    <div><label for="lkit">Keeping-in-touch days <output id="lkitO"></output></label><input type="range" id="lkit" min="0" max="10"></div>
+    <p class="warn" id="warn" hidden></p>
+  </div>
+</section>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2 class="sec">Plans side by side, over the first 15 months</h2>
+  <div class="scroll"><table id="cmp"></table></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap cols">
+  <div><h2 class="sec">Key dates for this plan</h2><ul class="dates" id="dates"></ul><button class="btn" id="copy">Copy plan summary</button> <span id="copied" class="hint"></span></div>
+  <div><h2 class="sec">Why it works</h2><ul class="why" id="why"></ul></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <details><summary>Week by week</summary><div class="scroll"><table id="weeks"></table></div></details>
+  <p class="notes">Based on UK Statutory Maternity Pay: 90% of average weekly earnings for 6 weeks, then the SMP rate or 90% (whichever is lower) for 33 weeks; weeks 40 to 52 are unpaid unless your employer pays more. It assumes you qualify for SMP and that average weekly earnings are salary ÷ 52. Pay is gross, before tax, National Insurance and pension. Holiday builds up as normal during maternity leave and can be carried over; holiday in the year you return is counted pro rata up to each date. Keeping-in-touch days are optional, need your employer's agreement and are assumed to be topped up to a normal day's pay. You must give at least 8 weeks' notice to end maternity leave early. Check your employer's policy and gov.uk before you decide; this is a planning aid, not advice.</p>
+</div></div>
+
+<script>
+{
+const DAY=864e5,WIN=65*7,KEY='rtw-planner-v1';
+const DEF={start:'2027-03-01',salary:38000,dpw:5,fw:0,hw:0,plus:true,smp:194.32,ent:33,hy:0,taken:3,target:52,prio:'money',plan:'bridge',custom:null};
+let st={...DEF};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const gbp=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fs=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const pd=s=>{const[y,m,d]=String(s).split('-').map(Number);return y?new Date(y,m-1,d):new Date(2027,2,1)};
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const LAB={full:'Full pay',half:'Half pay',smp90:'SMP at 90%',smp:'SMP',unpaid:'Unpaid',kit:'KIT day',hol:'Holiday',work:'Work',off:''};
+const ORD=['full','half','smp90','smp','kit','hol','work'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+$('hy').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
+
+let C;
+function ctx(){
+  const S=pd(st.start),dpw=+st.dpw||5,AWE=(+st.salary||0)/52,rate=+st.smp||0,fw=+st.fw||0,hw=+st.hw||0;
+  const wk=[];
+  for(let w=0;w<52;w++){
+    const s=w<6?.9*AWE:w<39?Math.min(rate,.9*AWE):0;let pay,type;
+    if(w<fw){pay=Math.max(AWE,s);type='full'}
+    else if(w<fw+hw){pay=st.plus?Math.min(AWE,AWE/2+s):Math.max(AWE/2,s);type='half'}
+    else{pay=s;type=s?(w<6?'smp90':'smp'):'unpaid'}
+    wk.push({pay,type});
+  }
+  C={S,dpw,AWE,day:AWE/dpw,wk};
+}
+const isW=d=>{const g=d.getDay();return g>=1&&g<=C.dpw};
+function accrued(date){
+  const hy=+st.hy;let y=C.S.getFullYear(),ys=new Date(y,hy,1);if(ys>C.S)ys=new Date(y-1,hy,1);
+  let sum=0;
+  while(ys<=date){const ye=new Date(ys.getFullYear()+1,hy,1);sum+=(+st.ent||0)*Math.min(1,(date-ys)/(ye-ys));ys=ye}
+  return Math.max(0,Math.floor((sum-(+st.taken||0))*2)/2);
+}
+function sim(p){
+  const mat=Math.max(14,Math.min(364,p.mat|0)),days=[];let left=p.block|0,R=null,used=0;
+  for(let i=0;i<WIN;i++){
+    const d=add(C.S,i),wd=isW(d);
+    if(i<mat){const k=C.wk[i/7|0];days.push({i,d,wd,s:k.type,pay:k.pay/7});continue}
+    if(R===null){
+      if(wd&&left>0){left--;used++;days.push({i,d,wd,s:'hol',pay:C.day});continue}
+      if(!wd){days.push({i,d,wd,s:'off',pay:0});continue}
+      R=i;
+    }
+    if(!wd){days.push({i,d,wd,s:'off',pay:0});continue}
+    const k=(i-R)/7|0;let s='work';
+    if(k<p.pn&&p.pw>0){const b=R+k*7,offs=[];for(let o=0;o<7;o++)if(isW(add(C.S,b+o)))offs.push(o);if(offs.slice(-p.pw).includes(i-b)){s='hol';used++}}
+    days.push({i,d,wd,s,pay:C.day});
+  }
+  // keeping-in-touch days: in the lowest-paid maternity weeks, latest first, never in the first 2 weeks
+  const weeks={};for(const x of days)if(x.i<mat&&x.i>=14&&x.wd){const w=x.i/7|0,g=C.day-C.wk[w].pay/C.dpw;if(g>0.01)(weeks[w]=weeks[w]||{w,g,ds:[]}).ds.push(x)}
+  const cand=[];for(const o of Object.values(weeks)){const ds=o.ds,mid=Math.floor(ds.length/2);for(let r=0;r<Math.min(2,ds.length);r++)cand.push({o,r,x:ds[(mid+r)%ds.length]})}
+  cand.sort((a,b)=>b.o.g-a.o.g||a.r-b.r||b.o.w-a.o.w);let kit=0,kitPay=0;
+  for(const c of cand){if(kit>=p.kit)break;c.x.s='kit';c.x.pay+=c.o.g;kitPay+=c.o.g;kit++}
+  let inc=0,off=0,unpaid=0;const wkly=[];
+  for(const x of days){inc+=x.pay;if(x.wd&&x.s!=='work'&&x.s!=='kit')off++;if(x.wd&&x.s==='unpaid')unpaid++;const w=x.i/7|0;(wkly[w]=wkly[w]||{t:0})[x.s]=(wkly[w][x.s]||0)+x.pay;wkly[w].t+=x.pay}
+  const Rd=R===null?add(C.S,WIN):add(C.S,R),need=R===null?WIN:R+(p.pw>0?p.pn*7:0);
+  return {p:{...p,mat},days,inc,off,unpaid,R,Rd,used,kit,kitPay,wkly,matEnd:add(C.S,mat-1),avail:accrued(add(C.S,need)),left:accrued(add(C.S,WIN))-used};
+}
+function bridge(T,reserve){
+  let mat=Math.min(T*7,364),block=0;const H=accrued(add(C.S,T*7))-reserve;
+  while(block+1<=H){let j=mat-1;while(j>=14&&!isW(add(C.S,j)))j--;if(j<14)break;if(C.day-C.wk[j/7|0].pay/C.dpw<=.005)break;mat=j;block++}
+  return {mat,block};
+}
+function presets(){
+  const T=+st.target,pw=C.dpw>=3?1:0,ph=pw?Math.min(10,Math.floor(accrued(add(C.S,T*7)))):0,g=bridge(T,ph*pw),b=bridge(T,0);
+  return {
+    standard:{n:'Standard return',d:`${T} weeks' maternity leave, holiday saved for later`,p:{mat:T*7,block:0,pw:0,pn:0,kit:0}},
+    bridge:{n:'Holiday bridge',d:'Paid holiday replaces the lowest-paid weeks, KIT days fill the rest',p:{...b,pw:0,pn:0,kit:10}},
+    gentle:{n:'Gentle phased return',d:`Short weeks for ${pl(ph,'week')} when you're back, rest of holiday bridges the gap`,p:{...g,pw,pn:ph,kit:10}},
+    max:{n:'Most time at home',d:'All 52 weeks, then every banked holiday day',p:{mat:364,block:Math.floor(accrued(add(C.S,364))),pw:0,pn:0,kit:10}}
+  };
+}
+const REC={money:'bridge',ease:'gentle',time:'max'};
+function wkLabel(n){return n%7?`${n/7|0} wk ${n%7} d`:pl(n/7,'week')}
+
+function chart(sel,base){
+  const s=$('chart'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const m={l:52,r:10,t:26,b:26},n=WIN/7,bw=(W-m.l-m.r)/n,pw=H-m.t-m.b;
+  const mx=Math.max(C.AWE,...sel.wkly.map(w=>w.t),...base.wkly.map(w=>w.t))*1.08||1,stp=[50,100,200,250,500,1000,2000].find(v=>mx/v<=5)||5000,top=Math.ceil(mx/stp)*stp;
+  const y=v=>m.t+pw-v/top*pw;let o=`<defs><pattern id="hat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="none"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--unpaid)" stroke-width="3"/></pattern></defs>`;
+  for(let v=0;v<=top;v+=stp)o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">£${v.toLocaleString('en-GB')}</text>`;
+  sel.wkly.forEach((w,i)=>{let acc=0;const x=m.l+i*bw,g=bw>5?1:0;
+    for(const k of ORD)if(w[k]>0){const h=w[k]/top*pw;o+=`<rect class="b" x="${x+g/2}" y="${y(acc)-h}" width="${Math.max(1,bw-g)}" height="${h}" fill="var(--${k})"/>`;acc+=w[k]}
+    if(sel.days.some(d=>d.wd&&d.s==='unpaid'&&(d.i/7|0)===i))o+=`<rect x="${x}" y="${y(0)-10}" width="${bw}" height="10" fill="url(#hat)"/>`;});
+  let path='';base.wkly.forEach((w,i)=>{const x=m.l+i*bw;path+=(i?'L':'M')+x+' '+y(w.t)+'L'+(x+bw)+' '+y(w.t)});
+  o+=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>`;
+  let pm=-1,cnt=0;sel.wkly.forEach((w,i)=>{const d=add(C.S,i*7),mo=d.getMonth();if(mo!==pm){if(pm>=0&&cnt++%(W<520?3:W<800?2:1)===0){const x=m.l+i*bw;o+=`<line x1="${x}" x2="${x}" y1="${y(0)}" y2="${y(0)+5}" stroke="var(--mut)"/><text x="${x+2}" y="${H-6}">${d.toLocaleDateString('en-GB',{month:'short'})}${mo===0?' '+String(d.getFullYear()).slice(2):''}</text>`}pm=mo}});
+  if(sel.R!==null){const x=m.l+sel.R/7*bw,left=x>W*.7;o+=`<line x1="${x}" x2="${x}" y1="${m.t-8}" y2="${y(0)}" stroke="var(--hol)" stroke-width="2"/><text x="${left?x-6:x+6}" y="${m.t+2}" text-anchor="${left?'end':'start'}" style="fill:var(--ink);font-weight:800">Back at work ${fs(sel.Rd)}</text>`}
+  s.innerHTML=o;
+}
+
+let cur,curBase;
+function render(){
+  ctx();const P=presets();
+  if(!st.custom)st.custom={...P.bridge.p};
+  const plans={...P,custom:{n:'Your own plan',d:'Set with the sliders below',p:st.custom}};
+  const sims={};for(const k in plans)sims[k]=sim(plans[k].p);
+  const sel=plans[st.plan]?st.plan:'bridge',S=sims[sel],B=sims.standard,rec=REC[st.prio];
+  cur=S;curBase=B;
+  for(const b of $('prio').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===st.prio);
+  for(const k of ['start','salary','dpw','fw','hw','smp','ent','hy','taken','target'])if(document.activeElement!==$(k))$(k).value=st[k];
+  $('plus').checked=!!st.plus;$('scheme').value=[...$('scheme').options].some(o=>o.value===st.fw+','+st.hw)?st.fw+','+st.hw:'c';
+  $('targetO').textContent=pl(+st.target,'week');
+  const diff=S.inc-B.inc,wks=Math.round((S.R??WIN)/7);
+  $('find').textContent=sel==='standard'?`Back at work on ${fd(S.Rd)} after ${wks} weeks`:sel==='max'?`${wks} weeks at home with your baby, back at work on ${fd(S.Rd)}`:diff>=1?`Back at work on ${fd(S.Rd)}, ${gbp(diff)} better off than a standard return`:`Back at work on ${fd(S.Rd)}`;
+  const q=S.p;$('sub').textContent=`Maternity leave to ${fd(S.matEnd)}`+(q.block?`, then ${pl(q.block,'day')} of paid holiday`:'')+(q.pw&&q.pn?`, then ${pl(q.pn,'week')} working ${C.dpw-q.pw} days`:'')+(S.kit?`. ${pl(S.kit,'KIT day')} worth ${gbp(S.kitPay)}.`:'.');
+  $('stats').innerHTML=[[fd(S.Rd).replace(/ \d{4}$/,''),'Back at work'],[pl(wks,'week'),'Time away'],[gbp(S.inc),'Gross pay, 15 months'],[pl(S.unpaid,'day'),'Unpaid work days'],[pl(Math.max(0,S.left),'day'),'Holiday left to use']].map(([b,s])=>`<div><b>${b}</b><small>${s}</small></div>`).join('');
+  const used=new Set(S.days.map(d=>d.s));
+  $('legend').innerHTML=ORD.filter(k=>used.has(k)).map(k=>`<span><i style="background:var(--${k})"></i>${LAB[k]}</span>`).join('')+(S.unpaid?'<span><i style="background:url(#);background-image:repeating-linear-gradient(45deg,var(--unpaid) 0 3px,transparent 3px 6px)"></i>Unpaid</span>':'')+'<span><i style="border:1.5px dashed var(--ink);background:none"></i>Standard return</span>';
+  $('plans').innerHTML=Object.entries(P).map(([k,v])=>{const d=sims[k].inc-B.inc;return `<button class="plan" data-k="${k}" aria-pressed="${k===sel}">${k===rec?'<span class="tag">Best for you</span>':''}<b>${v.n}</b>${v.d}<span class="gain">${k==='standard'?gbp(sims[k].inc):(d>=0?'+':'−')+gbp(Math.abs(d))} · back ${fs(sims[k].Rd)}</span></button>`}).join('');
+  $('levH').textContent=sel==='custom'?'Your own plan':'Fine-tune this plan (makes it your own)';
+  const L=S.p,set=(id,v,t)=>{if(document.activeElement!==$(id))$(id).value=v;$(id+'O').textContent=t};
+  $('lpw').max=Math.max(0,C.dpw-1);
+  set('lmat',L.mat,wkLabel(L.mat));set('lblock',L.block,pl(L.block,'day'));set('lpw',L.pw,pl(L.pw,'day'));set('lpn',L.pn,pl(L.pn,'week'));set('lkit',L.kit,pl(L.kit,'day'));
+  const over=S.used-S.avail;$('warn').hidden=over<=0;$('warn').textContent=over>0?`This uses ${pl(S.used,'holiday day')} but only about ${S.avail} will have built up. Shorten the holiday or the phased return.`:'';
+  const rows=['standard','bridge','gentle','max','custom'];
+  $('cmp').innerHTML='<thead><tr><th>Plan</th><th>Back at work</th><th class="n">Time away</th><th class="n">Gross pay</th><th class="n">vs standard</th><th class="n">Unpaid days</th><th class="n">Holiday left</th></tr></thead><tbody>'+rows.map(k=>{const x=sims[k],d=x.inc-B.inc;return `<tr class="${k===sel?'on':''}"><td>${plans[k].n}${k===rec?' (best for you)':''}</td><td class="n" style="text-align:left">${fd(x.Rd)}</td><td class="n">${pl(Math.round((x.R??WIN)/7),'wk')}</td><td class="n">${gbp(x.inc)}</td><td class="n">${k==='standard'?'':(d>=0?'+':'−')+gbp(Math.abs(d))}</td><td class="n">${x.unpaid}</td><td class="n">${Math.max(0,x.left)}</td></tr>`}).join('')+'</tbody>';
+  // key dates
+  const D=[],Sd=C.S,fw=+st.fw,hw=+st.hw,mat=L.mat;
+  D.push([Sd,'Maternity leave and pay start']);
+  if(fw>0&&fw*7<mat)D.push([add(Sd,fw*7),'Full employer pay ends']);
+  if(hw>0&&(fw+hw)*7<mat)D.push([add(Sd,(fw+hw)*7),'Half pay ends']);
+  if(42<mat&&fw<6)D.push([add(Sd,42),'SMP drops from 90% to the flat rate']);
+  if(273<mat)D.push([add(Sd,273),'SMP ends; leave is unpaid from here']);
+  const kd=S.days.filter(d=>d.s==='kit');if(kd.length)D.push([kd[0].d,`KIT days: ${kd.map(d=>fs(d.d)).join(', ')}`]);
+  if(mat<364){D.push([add(Sd,mat-56),'Last day to give 8 weeks’ notice of your new maternity end date, and book your holiday',1])}
+  D.push([S.matEnd,'Last day of maternity leave']);
+  if(L.block){const h=S.days.filter(d=>d.s==='hol'&&(S.R===null||d.i<S.R));if(h.length)D.push([h[0].d,`Paid holiday until ${fd(h[h.length-1].d)}`])}
+  D.push([S.Rd,'Back at work',1]);
+  if(L.pw&&L.pn)D.push([add(S.Rd,L.pn*7-1),`Phased return ends: ${C.dpw-L.pw}-day weeks until here`]);
+  D.sort((a,b)=>a[0]-b[0]);
+  $('dates').innerHTML=D.map(([d,t,k])=>`<li class="${k?'key':''}"><time>${fs(d)} ${String(d.getFullYear()).slice(2)}</time><span>${t}</span></li>`).join('');
+  // why
+  const W=[],holGain=diff-S.kitPay;
+  if(B.unpaid)W.push(`On a standard return, ${pl(B.unpaid,'work day')} after SMP ends are unpaid. Each day of holiday you take instead pays ${gbp(C.day)}.`);
+  if(holGain>1&&L.block)W.push(`Ending maternity leave ${pl(L.block,'work day')} early and taking banked holiday is worth ${gbp(holGain)}, with the same return date.`);
+  if(S.kit)W.push(`${pl(S.kit,'keeping-in-touch day')} in the lowest-paid weeks add ${gbp(S.kitPay)}. They're optional, need your employer's agreement, and can't be in the first 2 weeks after birth.`);
+  W.push(`Holiday keeps building while you're off. By ${fs(S.Rd)} you'll have about ${accrued(S.Rd)} days banked, and about ${Math.max(0,S.left)} left after this plan by the 15-month mark.`);
+  if(L.pw&&L.pn)W.push(`Using 1 holiday day a week gives you ${pl(L.pn,'short week')} at full pay while you and your baby settle into childcare.`);
+  if(fw+hw>0)W.push('Check your contract: enhanced maternity pay often has to be paid back if you don’t return for a set time, commonly 3 to 6 months.');
+  if(st.prio==='money'&&sel!=='bridge')W.push('The Holiday bridge plan pays the most for your chosen time away.');
+  $('why').innerHTML=W.map(t=>`<li>${t}</li>`).join('');
+  // weeks table
+  const last=Math.min(WIN/7,Math.ceil(((S.R??WIN)+(L.pw?L.pn*7:0))/7)+3);let wr='';
+  for(let w=0;w<last;w++){const ds=S.days.slice(w*7,w*7+7),c={};for(const d of ds)if(d.wd&&LAB[d.s])c[d.s]=(c[d.s]||0)+1;if(!Object.keys(c).length&&ds.length)for(const d of ds)if(LAB[d.s])c[d.s]=1;
+    wr+=`<tr><td class="n">${w+1}</td><td>${fs(ds[0].d)}</td><td>${ORD.concat('unpaid').filter(k=>c[k]).map(k=>`<span class="sw" style="background:var(--${k})"></span>${LAB[k]}${Object.keys(c).length>1?' '+c[k]+'d':''}`).join(' · ')}</td><td class="n">${gbp(S.wkly[w]?.t||0)}</td></tr>`}
+  $('weeks').innerHTML='<thead><tr><th class="n">Week</th><th>Starts</th><th>What</th><th class="n">Pay</th></tr></thead><tbody>'+wr+'</tbody>';
+  chart(S,B);save();
+  cur.D=D;
+}
+
+// events
+$('prio').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.prio=b.dataset.v;st.plan=REC[st.prio];render()});
+for(const k of ['start','salary','dpw','fw','hw','smp','ent','hy','taken','target'])$(k).addEventListener('input',()=>{const v=$(k).value;if(v==='')return;st[k]=k==='start'?v:+v;render()});
+$('plus').addEventListener('change',()=>{st.plus=$('plus').checked;render()});
+$('scheme').addEventListener('change',()=>{const v=$('scheme').value;if(v!=='c'){const[a,b]=v.split(',').map(Number);st.fw=a;st.hw=b;st.plus=true}render()});
+for(const k of ['lmat','lblock','lpw','lpn','lkit'])$(k).addEventListener('input',()=>{st.custom={mat:+$('lmat').value,block:+$('lblock').value,pw:+$('lpw').value,pn:+$('lpn').value,kit:+$('lkit').value};st.plan='custom';render()});
+$('plans').addEventListener('click',e=>{const b=e.target.closest('.plan');if(!b)return;st.plan=b.dataset.k;if(b.dataset.k!=='custom'){ctx();const P=presets();st.custom={...P[b.dataset.k].p}}render()});
+$('copy').addEventListener('click',async()=>{const t=`Return to work plan\n${$('find').textContent}\n${$('sub').textContent}\n\n`+cur.D.map(([d,x])=>`${fd(d)}: ${x}`).join('\n');try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Copy was blocked by the browser'}});
+const ro=new ResizeObserver(()=>{if(cur)chart(cur,curBase)});ro.observe($('chart'));
+render();
+}
+</script>
+</body>
+</html>
