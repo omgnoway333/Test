@@ -41,6 +41,10 @@ warm-ups, an estimated fitness level from heart rate, and one run log shared wit
 the food diary, so each run raises that day's calorie target. Runs and plan
 settings are saved privately to your account with the diary.
 
+A **Strength** tab has three no-equipment home workouts (legs and core, upper
+body and core, and a fat-burn circuit) at three levels, with a tick-off
+checklist, a workout log, and calories that raise the day's target like a run.
+
 Pages hosted on claude.ai can't reach outside services or the camera stream,
 so the web version can't look up barcodes in Open Food Facts. Its **Scan
 label** button takes a photo of the nutrition label or the front of the pack
