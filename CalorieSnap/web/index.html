@@ -127,6 +127,8 @@ h2 span{font-variant-numeric:tabular-nums}
 .wrow input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px;font-size:16px;color:var(--ink);width:100%}
 .wch svg{display:block;width:100%;height:auto;background:var(--panel);border-radius:12px}
 .wch circle{fill:var(--sky)}.wch .tl{stroke:var(--leaf);stroke-width:2.5;stroke-linecap:round}
+.wch .gl{stroke:var(--line);stroke-width:1}.wch .pl{fill:none;stroke:var(--sky);stroke-width:1.5;opacity:.45;stroke-linejoin:round}
+.wch text{font:10px system-ui,sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}.wch .yl{text-anchor:end}.wch .vl{font-weight:700;fill:var(--ink)}
 .wax{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px;font-variant-numeric:tabular-nums}
 .sh h4{margin:0 0 4px;font-size:14px;color:var(--mute);font-weight:600}
 #qa .sh{max-height:92dvh;overflow:auto}
@@ -229,6 +231,8 @@ label.f input,label.f select,label.f textarea,.it input,.it select{border:1px so
   </div>
 
   <div class="macros" id="macros"></div>
+  <h2>Week at this pace <span id="lossHead"></span></h2>
+  <div id="loss"></div>
   <div id="meals"></div>
   <h2>Exercise <button type="button" class="lk" id="aRun">+ Log run</button></h2>
   <div id="runs"></div>
@@ -394,7 +398,7 @@ function render() {
     `<button class="wk${dkey(d) === key ? ' sel' : ''}" data-day="${dkey(d)}"><span>${d.toLocaleDateString(undefined, {weekday:'short'})}</span><span class="bar"><i class="${vals[i] > allows[i] ? 'ov' : ''}" style="--w:${vals[i]/scale*100}%"></i><em style="--g:${allows[i]/scale*100}%"></em></span><span class="n">${vals[i] ? fmt(vals[i]) : '–'}</span></button>`).join('');
   const logged = vals.filter(v => v > 0);
   $('#avg').textContent = logged.length ? `avg ${fmt(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal` : '';
-  renderWeight(); renderNudge();
+  renderWeight(); renderNudge(); renderLoss(key, t.k, isToday);
   renderTrain();
   renderStrength();
 }
@@ -703,8 +707,8 @@ const SHOT_PROMPT = () => {
   return `This is a screenshot from the Strava app (or a similar fitness app) showing one workout. Today is ${now.toLocaleDateString('en-GB', {weekday: 'long'})} ${dkey(now)}; use it to turn "Today", "Yesterday" or a weekday name into a date.
 Read the values shown; do not guess numbers that are not visible.
 Reply with JSON only, exactly this shape:
-{"is_activity": true, "sport": "run|walk|ride|other", "date": "YYYY-MM-DD or empty", "time": "HH:MM 24h or empty", "title": "string", "distance_km": 0, "moving_time_min": 0, "avg_hr": 0}
-Convert miles to km and h:mm:ss to minutes (decimals allowed). Use 0 for anything not shown. Treadmill and virtual runs count as "run". If it isn't a workout screen, set is_activity false.`;
+{"is_activity": true, "sport": "run|walk|ride|other", "date": "YYYY-MM-DD or empty", "time": "HH:MM 24h or empty", "title": "string", "distance_km": 0, "moving_time_min": 0, "avg_hr": 0, "max_hr": 0, "cadence_spm": 0, "elevation_m": 0, "indoor": false, "splits": ["m:ss"]}
+Convert miles to km and h:mm:ss to minutes (decimals allowed). Use 0 for anything not shown. Cadence in steps per minute (double it if shown per leg). "indoor" is true if it says treadmill or indoor, or the map is missing because it was indoors. "splits" is the pace for each km in order, as shown (empty list if none are shown). Treadmill and virtual runs count as "run". If it isn't a workout screen, set is_activity false.`;
 };
 $('#shots').addEventListener('change', async e => {
   const files = [...(e.target.files || [])].slice(0, 20);
@@ -721,7 +725,9 @@ $('#shots').addEventListener('change', async e => {
       const v = await sample.json(SHOT_PROMPT(), {images: [blob], modelTier: 'default'});
       const km = num(v?.distance_km), mins = num(v?.moving_time_min);
       const date = isoOk(v?.date) ? v.date : dkey(day);
-      Object.assign(it, {date, time: /^\d{1,2}:\d{2}$/.test(v?.time || '') ? v.time : '', km: Math.round(km * 100) / 100, mins: Math.round(mins * 10) / 10 || null, hr: num(v?.avg_hr) || null, title: String(v?.title || '')});
+      Object.assign(it, {date, time: /^\d{1,2}:\d{2}$/.test(v?.time || '') ? v.time : '', km: Math.round(km * 100) / 100, mins: Math.round(mins * 10) / 10 || null, hr: num(v?.avg_hr) || null, title: String(v?.title || ''),
+        hrMax: Math.round(num(v?.max_hr)) || null, cad: Math.round(num(v?.cadence_spm)) || null, elev: Math.round(num(v?.elevation_m)),
+        treadmill: v?.indoor === true, splits: (Array.isArray(v?.splits) ? v.splits : []).map(String).filter(s => /^\d{1,2}:\d{2}$/.test(s)).slice(0, 50)});
       const near = r => Math.abs(num(r.km) - km) < 0.06;
       const dup = (runs[date] || []).some(near) || imp.items.slice(0, i).some(o => o.state === 'ok' && o.date === date && near(o));
       const future = date > dkey(new Date());
@@ -738,8 +744,15 @@ $('#shots').addEventListener('change', async e => {
     }
     drawImp();
   }
-  if (imp) { imp.busy = false; drawImp(); }
+  if (imp) { imp.busy = false; linkSessions(); drawImp(); }
 });
+/* Link each imported run, oldest first, to the next plan session not yet logged. */
+function linkSessions() {
+  const taken = new Set(planRuns().map(r => r.sessionId).filter(Boolean));
+  const open = PLAN.flatMap(w => w.sessions.map(s => s.id)).filter(id => !taken.has(id));
+  imp.items.filter(i => i.state === 'ok').sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || '') < (b.time || '') ? -1 : 1)
+    .forEach(i => { i.sessionId = i.date >= tStart() ? open.shift() || null : null; });
+}
 function drawImp() {
   if (!imp) return;
   const ok = imp.items.filter(i => i.state === 'ok' && i.on);
@@ -748,7 +761,7 @@ function drawImp() {
     <h3>Strava import <button type="button" class="x" data-close aria-label="Close">✕</button></h3>
     <div class="imp">${imp.items.map((it, n) => {
       const head = it.km ? `${dayOf(it.date).toLocaleDateString(undefined, {weekday: 'short', day: 'numeric', month: 'short'})} · ${km1(it.km)} km${it.mins ? ` · ${fmt(it.mins)} min` : ''}` : esc(it.name);
-      const sub = it.state === 'wait' ? 'Waiting…' : it.state === 'reading' ? 'Reading…' : it.state === 'ok' ? `${esc(it.title || 'Run')}${it.hr ? ` · ${fmt(it.hr)} bpm` : ''}` : esc(it.msg || '');
+      const sub = it.state === 'wait' ? 'Waiting…' : it.state === 'reading' ? 'Reading…' : it.state === 'ok' ? `${it.sessionId && sessionById(it.sessionId) ? esc(`Wk ${sessionById(it.sessionId).week} · ${sessionById(it.sessionId).name}`) : esc(it.title || 'Extra run')}${it.hr ? ` · ${fmt(it.hr)} bpm` : ''}${it.treadmill ? ' · Treadmill' : ''}` : esc(it.msg || '');
       return `<label class="imr${it.state === 'ok' ? '' : ' skip'}">${it.state === 'ok' ? `<input type="checkbox" data-n="${n}" ${it.on ? 'checked' : ''}>` : '<span></span>'}<span>${head}<small>${sub}</small></span><span class="kc">${it.state === 'ok' && kg ? fmt(runKcal(kg, it.km)) + ' kcal' : ''}</span></label>`;
     }).join('')}</div>
     ${imp.busy ? '<div class="busy">Claude is reading your screenshots…</div>' : ''}
@@ -766,7 +779,9 @@ $('#imBody').addEventListener('click', e => {
   for (const it of imp.items.filter(i => i.state === 'ok' && i.on)) {
     const [h, m] = (it.time || '12:00').split(':').map(Number);
     const t = dayOf(it.date).setHours(h, m);
-    runs[it.date] = [...(runs[it.date] || []), {id: uid(), t, src: 'strava', km: it.km, mins: it.mins, hr: it.hr, kgUsed: kg, kcal: runKcal(kg, it.km)}];
+    runs[it.date] = [...(runs[it.date] || []), {id: uid(), t, src: 'strava', km: it.km, mins: it.mins, hr: it.hr, hrMax: it.hrMax, cad: it.cad, elev: it.elev,
+      treadmill: it.treadmill, distChecked: true, feel: null, niggle: false, sessionId: it.sessionId || null, kgUsed: kg, kcal: runKcal(kg, it.km),
+      notes: ['From a Strava screenshot' + (it.title ? ` (${it.title})` : '') + (it.treadmill ? ', treadmill, distance as shown on Strava' : '') + '.', it.splits.length ? `Splits: ${it.splits.join(', ')}/km.` : ''].filter(Boolean).join(' ')}];
     touched.add(it.date);
   }
   touched.forEach(k => store?.saveDay(k));
@@ -872,7 +887,7 @@ $('#aAdd').addEventListener('click', () => openQuick());
    The scale trend (a straight-line fit over the last 4 weeks, which ignores day-to-day water swings)
    plus what you logged gives your real burn: intake + (kg lost a day x 7,700 kcal). */
 const WIN = 28;
-const curKg = () => { const t = wTrend(); return t ? Math.round(t.now * 10) / 10 : num(profile?.kg) || null; };
+const curKg = () => { const t = wTrend(), p = wPoints(WIN); return t && t.n > 2 && t.span >= 7 ? Math.round(t.now * 10) / 10 : p.length ? p[p.length - 1][1] : num(profile?.kg) || null; };
 const dIdx = k => Math.round((Date.parse(k + 'T12:00:00') - Date.parse(dkey(new Date()) + 'T12:00:00')) / 864e5);
 const wPoints = n => Object.entries(weights).filter(([k, v]) => num(v) > 0 && dIdx(k) > -n && dIdx(k) <= 0)
   .map(([k, v]) => [dIdx(k), num(v)]).sort((a, b) => a[0] - b[0]);
@@ -895,17 +910,50 @@ function adapt() {
   const raw = burn - rate * 7700 / 7, suggest = Math.round(Math.max(raw, floor, 1200) / 10) * 10;
   return {t, avgIn, burn, rate, suggest, floored: raw < Math.max(floor, 1200), expect: (burn - suggest) * 7 / 7700, days: intake.length};
 }
-const floorTxt = a => num(profile?.bmr) >= 1200 ? `your BMR (${fmt(profile.bmr)} kcal)` : '1,200 kcal';
+/* Week at this pace: if every day for a week matched this day's intake and exercise, how much would the scale move?
+   Daily burn = maintenance (learned from the weight trend once there's enough data, else the planner's formula),
+   with the planner's average running swapped for this day's actual exercise, as the target does. 7,700 kcal ≈ 1 kg. */
+function renderLoss(key, eaten, isToday) {
+  const a = adapt(), learned = !a.need, base = learned ? a.burn : num(profile?.maint);
+  if (!base) {
+    $('#lossHead').textContent = '';
+    $('#loss').innerHTML = `<div class="res"><small class="note" style="margin:0">See how much you'd lose in a week if every day went like this one. It needs your maintenance calories: <button type="button" class="lk" data-plan>work out a fat-loss goal</button> first. Once you've weighed in for two weeks, CalorieSnap uses your real burn instead.</small></div>`;
+    return;
+  }
+  const burn = Math.round(base - runAvg() + exNet(key)), def = burn - eaten, kg = def * 7 / 7700;
+  const atTarget = (burn - allowance(key)) * 7 / 7700;
+  const kgTxt = v => `${v > 0.005 ? '−' : v < -0.005 ? '+' : ''}${Math.abs(v).toFixed(2)} kg`;
+  $('#lossHead').textContent = kgTxt(kg);
+  $('#loss').innerHTML = `<div class="res">
+    <div><span>You burn about${exNet(key) ? ` (with ${isToday ? "today's" : "this day's"} exercise)` : ''}</span><b>${fmt(burn)} kcal</b></div>
+    <div><span>Eaten${isToday ? ' so far' : ''}</span><b>${fmt(eaten)} kcal</b></div>
+    <div><span>${def >= 0 ? 'Deficit' : 'Surplus'}</span><b>${fmt(Math.abs(def))} kcal</b></div>
+    <div class="tg"><span>${def >= 0 ? 'Loss' : 'Gain'} over 7 days at this pace</span><b>${kgTxt(kg)}</b></div>
+    <small class="note" style="margin:0">${eaten ? '' : 'Nothing logged yet, so this is the most it could be. '}Each extra 100 kcal eaten takes about 0.09 kg off the week. Eating exactly to your target: ${kgTxt(atTarget)}. Burn is ${learned ? 'worked out from your weight trend' : 'the fat-loss planner’s estimate'}; real weight also swings with water day to day.</small></div>`;
+}
+$('#loss').addEventListener('click', e => { if (e.target.closest('[data-plan]')) openPlanner(); });
+const floorTxt = a =>num(profile?.bmr) >= 1200 ? `your BMR (${fmt(profile.bmr)} kcal)` : '1,200 kcal';
 function renderWeight() {
   const key = dkey(day), isToday = key === dkey(new Date()), t = wTrend();
-  $('#wHead').textContent = t && t.n > 1 ? `${t.now.toFixed(1)} kg trend · ${t.perWeek > 0 ? '+' : t.perWeek < 0 ? '−' : ''}${Math.abs(t.perWeek).toFixed(2)} kg/wk` : '';
-  // 6-week chart: dots are weigh-ins, the line is the 4-week trend.
-  const pts = wPoints(42); let chart = '';
+  // The straight-line trend only means something once weigh-ins span a week; before that, show the change since the first one.
+  const pts = wPoints(42), first = pts[0], last = pts[pts.length - 1], steady = t && t.n > 2 && t.span >= 7;
+  const sgn = v => v > 0 ? '+' : v < 0 ? '−' : '±';
+  $('#wHead').textContent = steady ? `${t.now.toFixed(1)} kg trend · ${sgn(t.perWeek)}${Math.abs(t.perWeek).toFixed(2)} kg/wk`
+    : pts.length > 1 ? `${last[1].toFixed(1)} kg · ${sgn(last[1] - first[1])}${Math.abs(last[1] - first[1]).toFixed(1)} kg in ${last[0] - first[0]} day${last[0] - first[0] === 1 ? '' : 's'}` : '';
+  let chart = '';
   if (pts.length > 1) {
-    const ys = pts.map(p => p[1]), lo = Math.min(...ys) - .4, hi = Math.max(...ys) + .4, X = d => (d + 41) / 41 * 292 + 4, Y = v => 6 + (hi - v) / (hi - lo) * 68;
-    const line = t && t.n > 1 ? (() => { const x0 = Math.max(-WIN + 1, pts.find(p => p[0] > -WIN)?.[0] ?? 0); return `<line x1="${X(x0)}" y1="${Y(t.a + t.b * x0)}" x2="${X(0)}" y2="${Y(t.a)}" class="tl"/>`; })() : '';
-    chart = `<div class="wch"><svg viewBox="0 0 300 80" role="img" aria-label="Weigh-ins over the last six weeks">${line}${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3"/>`).join('')}</svg>
-      <div class="wax"><span>${addDays(new Date(), -41).toLocaleDateString(undefined, {day: 'numeric', month: 'short'})}</span><span>${(lo + .4).toFixed(1)} to ${(hi - .4).toFixed(1)} kg</span><span>Today</span></div></div>`;
+    // x: from the first weigh-in (at least a week, at most 6 weeks) to today. y: at least a 2 kg window, gridlines every 0.5 or 1 kg.
+    const span = Math.max(6, -first[0]), L = 34, R = 292, T = 10, B = 96, X = d => L + (d + span) / span * (R - L);
+    const ys = pts.map(p => p[1]), mid = (Math.min(...ys) + Math.max(...ys)) / 2, half = Math.max(1, (Math.max(...ys) - Math.min(...ys)) / 2 + .3);
+    const step = half * 2 > 4 ? 1 : .5, lo = Math.floor((mid - half) / step) * step, hi = Math.ceil((mid + half) / step) * step, Y = v => T + (hi - v) / (hi - lo) * (B - T);
+    const grid = []; for (let v = lo; v <= hi + 1e-9; v += step) grid.push(`<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 6}" y="${Y(v) + 3.5}" class="yl">${Number.isInteger(v) ? v : v.toFixed(1)}</text>`);
+    const path = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join('');
+    const line = steady ? (() => { const x0 = Math.max(-WIN + 1, first[0]); return `<line x1="${X(x0)}" y1="${Y(t.a + t.b * x0)}" x2="${X(0)}" y2="${Y(t.a)}" class="tl"/>`; })() : '';
+    const lx = X(last[0]), ly = Y(last[1]);
+    chart = `<div class="wch"><svg viewBox="0 0 300 108" role="img" aria-label="Weigh-ins: ${pts.map(p => p[1]).join(', ')} kg">${grid.join('')}<path d="${path}" class="pl"/>${line}${pts.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2"/>`).join('')}
+      <text x="${Math.min(lx, R - 4)}" y="${ly > T + 14 ? ly - 8 : ly + 15}" class="vl" text-anchor="${lx > R - 30 ? 'end' : 'middle'}">${last[1]}</text></svg>
+      <div class="wax" style="padding-left:${L / 3}%"><span>${addDays(new Date(), -span).toLocaleDateString(undefined, {day: 'numeric', month: 'short'})}</span><span>Today</span></div>
+      ${steady ? '' : `<small class="note" style="display:block;margin:6px 0 0;line-height:1.4">Early on, day-to-day changes are mostly water and food weight. The trend line appears once your weigh-ins span a week.</small>`}</div>`;
   }
   const a = adapt();
   let learn;
