@@ -90,6 +90,7 @@ h2 span{font-variant-numeric:tabular-nums}
 .fn b,.tile b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}.fn small,.tile small{color:var(--mute);font-size:13px}
 .tile{background:var(--panel);border-radius:14px;padding:10px 12px}
 .tban{border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--butter) 22%,transparent);border-left:4px solid var(--butter);font-size:15px}
+.stip{margin:8px 0 0;padding:0;list-style:none;font-size:13px;color:var(--mute);line-height:1.4}.stip li{padding-left:14px;position:relative;margin-top:3px}.stip li::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--line)}
 .wks{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
 .wkc{flex:none;min-width:62px;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;text-align:left;display:grid;cursor:pointer}
 .wkc small{font-size:12px;color:var(--mute)}.wkc[aria-pressed=true]{border-color:var(--tom);box-shadow:inset 0 0 0 1px var(--tom)}
@@ -381,6 +382,7 @@ function render() {
   const woRows = dayWo.map(x => { const w = woById(x.wid); return `<li><button class="row" data-wedit="${esc(x.id)}"><span class="ic wk2">${DUMB}</span><span class="nm">${esc(w ? w.name : 'Workout')}<small>${esc(x.mins)} min · level ${esc(x.level || 1)}</small></span><span class="kc">${fmt(x.kcal)} kcal burned</span></button></li>`; }).join('');
   $('#runs').innerHTML = dayRuns.length || dayWo.length
     ? `<ul class="rows">${woRows}${dayRuns.map(r => `<li><button class="row" data-run="${esc(r.id)}"><span class="ic run">${RUN_ICON}</span><span class="nm">${r.sessionId && typeof sessionById === 'function' && sessionById(r.sessionId) ? esc(sessionById(r.sessionId).name) : 'Run'} · ${esc(km1(r.km))} km${r.mins ? `<small>${esc(fmt(r.mins))} min · ${esc(paceOf(r))}/km</small>` : ''}</span><span class="kc">${fmt(r.kcal)} kcal burned</span></button></li>`).join('')}</ul>`
+      + (dayRuns.some(r => (typeof sessionById === 'function' && sessionById(r.sessionId)?.name === 'Long run') || num(r.mins) >= 45) ? `<p class="note"><b>Long run day.</b> Eat the extra within an hour of finishing, such as a shake plus a bagel or 2 slices of toast (about 300 kcal).</p>` : '')
       + `<p class="note">Today's target is ${fmt(allow)}: your ${fmt(goal)} goal${avg ? ` minus the ${fmt(avg)} a day it allows for running on average` : ''}, plus ${fmt(net)} for ${dayRuns.length + dayWo.length > 1 ? 'this exercise' : dayRuns.length ? 'this run' : 'this workout'} (the extra over what you'd burn sitting).</p>`
     : `<p class="note" style="margin-top:4px">No run or workout logged ${isToday ? 'today' : 'this day'}.${avg ? ` Rest-day target ${fmt(allow)} kcal; log exercise and it goes up.` : ' Log a run or workout and your target goes up.'}</p>`;
   $('#meals').innerHTML = list.length ? MEALS.map(([m, label]) => {
@@ -1041,7 +1043,7 @@ var PLAN = [
   {w:6, title:"Back in business", sessions:[
     {id:"w6s1", name:"Easy + strides", mins:30, type:"quality", desc:"25 min easy, then 6 treadmill strides: 20 sec at 13.5 to 14 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed: quick, light steps and loose shoulders. If your form starts to strain, drop 0.5 km/h. Hold the rails lightly while the belt speeds up and slows down."},
     {id:"w6s2", name:"Tempo reps", mins:40, type:"quality", desc:"10 min easy, 4 × 5 min at 5:15 to 5:20/km with 2 min jog between, 10 min easy."},
-    {id:"w6s3", name:"5k check-in", mins:35, type:"quality", desc:"10 min easy warm-up, then 5k hard but controlled. A parkrun is ideal. Compare with your old 25:00."}]},
+    {id:"w6s3", name:"5k check-in", mins:35, type:"quality", desc:"10 min easy warm-up, then 5k hard but controlled. Run it on the treadmill at 1% incline, the same way as week 12. Compare with your old 25:00."}]},
   {w:7, title:"Bank the base", sessions:[
     {id:"w7s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. Keep heart rate under about 150, even if that means 7:00/km or slower."},
     {id:"w7s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 13.5 to 14 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
@@ -1065,7 +1067,7 @@ var PLAN = [
   {w:12, title:"5k time trial", sessions:[
     {id:"w12s1", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 8 treadmill strides: 20 sec at 14.5 to 15 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w12s2", name:"Sharpener", mins:35, type:"quality", z:["sharp"], desc:"10 min easy, 5 × 2 min at 4:50 to 4:55/km with 2 min jog between, 7 min easy. At least 2 days before the time trial."},
-    {id:"w12s3", name:"5k time trial", mins:35, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Run the first km at target pace, settle, then push the last 2 km. A parkrun is ideal. Target: your week 6 time minus 60 to 90 sec, or about 24:00 to 24:45."}]}
+    {id:"w12s3", name:"5k time trial", mins:35, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Run the first km at target pace, settle, then push the last 2 km. Same setup as week 6: treadmill at 1% incline. Target: your week 6 time minus 60 to 90 sec, or about 24:00 to 24:45."}]}
 ];
 var WARM = {
   easy: { label:"Warm-up · 5 min", steps:[
@@ -1175,7 +1177,7 @@ const GUIDE = [['Easy', '6:40–7:00', '8.6–9.0 km/h', 'Most runs. You can tal
   ['5k pace', '4:50–5:05', '11.8–12.4 km/h', 'Weeks 9 and 12 reps. Hard, but even from first rep to last.'],
   ['Strides', '4:00–4:27', '13.5–15.0 km/h', '20 sec once the belt is up to speed, fast but relaxed, never a sprint. Start at 13.5 to 14 and build towards 15 by week 12. Then 1 min walking at 5.5 km/h.']];
 const guideHtml = () => `<h2>Pace guide</h2><div class="tcard pg">${GUIDE.map(g => `<div class="pgr"><b>${g[0]}</b><span class="pgp">${g[1]}<small>${g[2]}</small></span><p>${g[3]}</p></div>`).join('')}
-  <p class="note" style="margin:0">Fitness returns faster than tendons adapt, so hold back early even when you feel good. On a treadmill, set a 1% incline to match running outdoors.</p></div>
+  <p class="note" style="margin:0">Fitness returns faster than tendons adapt, so hold back early even when you feel good. Set the treadmill to 1% incline for every run, so runs and both 5k tests compare like for like. Open the outside door for air and keep water within reach.</p></div>
   <h2>Warm-up and stretches</h2>
   <div class="tcard rt"><div class="rh"><b>Before every run</b><span>5 min</span></div><p class="note" style="margin:0">Moving warm-up only. Save holding stretches for afterwards.</p>${stepList(WARM.easy.steps)}</div>
   <div class="tcard rt q"><div class="rh"><b>Extra on quality days</b><span>+3 min</span></div><p class="note" style="margin:0">After the easy jog, just before the hard part.</p>${stepList(WARM.quality.steps.slice(2))}</div>
@@ -1212,7 +1214,10 @@ function renderTrain() {
     const foot = r
       ? `<button type="button" class="dchip" data-edit="${esc(r.id)}" data-k="${esc(r.date)}">Done ${esc(fmtDate(r.date))} · ${esc(km1(r.km))} km${r.mins ? ` @ ${esc(paceOf(r))}/km` : ''}${r.hr ? ` · ${esc(r.hr)} bpm` : ''}</button>`
       : `<span class="tag">${esc(s.tag || (s.type === 'quality' ? 'Quality' : 'Easy'))}</span><button type="button" class="btn sm" data-log="${s.id}">Log run</button>`;
-    return `<article class="sess ${r ? 'done' : s.type}"><div class="rh"><b>${esc(s.name)}</b><span>${s.mins} min</span></div><p>${esc(s.desc)}</p>${paceBox(s)}
+    const tips = ['Treadmill at 1% incline · outside door open · water within reach'];
+    if (s.type === 'easy') tips.push('Over 150 bpm? Slow to 8 km/h until it drops, then carry on.');
+    if (s.name === 'Long run') tips.push('Afterwards: your diary target goes up for this run. Eat the extra within an hour, such as a shake plus a bagel or 2 slices of toast (about 300 kcal).');
+    return `<article class="sess ${r ? 'done' : s.type}"><div class="rh"><b>${esc(s.name)}</b><span>${s.mins} min</span></div><p>${esc(s.desc)}</p>${paceBox(s)}<ul class="stip">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <details class="warm"><summary>${esc(WARM[s.type].label)}</summary>${stepList(WARM[s.type].steps)}</details><div class="sf">${foot}</div></article>`;
   }).join('');
   const log = pr.length ? `<ul class="rows">${pr.map(r => { const s = r.sessionId ? sessionById(r.sessionId) : null;
