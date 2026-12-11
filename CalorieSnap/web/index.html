@@ -792,6 +792,7 @@ $('#im').addEventListener('close', () => { imp = null; });
 /* ---------- fat-loss goal planner ---------- */
 const ACT = [['1.2', 'Mostly sitting (desk job)'], ['1.375', 'On my feet some of the day'], ['1.55', 'Active job, on my feet most of the day']];
 const RATE = [['0.25', 'Gentle', '¼ kg a week'], ['0.5', 'Steady', '½ kg a week'], ['0.75', 'Faster', '¾ kg a week']];
+const minKcal = sex => sex === 'f' ? 1200 : 1500;
 function planCalc(d) {
   const kg = d.wUnit === 'st' ? num(d.w) * 6.35029 : num(d.w);
   const cm = d.hUnit === 'ft' ? (num(d.ft) * 12 + num(d.inch)) * 2.54 : num(d.h);
@@ -805,8 +806,9 @@ function planCalc(d) {
   const maint = life + run;
   const deficit = num(d.rate) * 7700 / 7;
   const raw = maint - deficit;
-  const target = Math.round(Math.max(raw, bmr) / 10) * 10;
-  return {kg, bmr: Math.round(bmr), life: Math.round(life), run: Math.round(run), maint: Math.round(maint), deficit: Math.round(deficit), target, floored: raw < bmr, protein: Math.round(kg * 1.8)};
+  // Can go below BMR (a deficit comes off total burn, not resting burn), but never under the usual safe minimum.
+  const target = Math.round(Math.max(raw, minKcal(d.sex)) / 10) * 10;
+  return {kg, bmr: Math.round(bmr), life: Math.round(life), run: Math.round(run), maint: Math.round(maint), deficit: Math.round(deficit), target, floored: raw < minKcal(d.sex) - 25, protein: Math.round(kg * 1.8)};
 }
 function openPlanner(draft) {
   const p = draft || profile || {sex: 'm', age: '', w: '', wUnit: 'kg', h: '', hUnit: 'cm', ft: '', inch: '', act: '1.2', runKm: 15, rate: '0.5'};
@@ -848,7 +850,7 @@ function drawPlan() {
     <div><span>− deficit</span><b>${fmt(r.maint - r.target)} kcal</b></div>
     <div class="tg"><span>Suggested daily goal</span><b>${fmt(r.target)} kcal</b></div>
     <div><span>Protein to keep muscle</span><b>${fmt(r.protein)} g</b></div>
-    ${r.floored ? `<small class="note" style="margin:0">Kept at your BMR rather than going lower, since you're training: about ${((r.maint - r.target) * 7 / 7700).toFixed(2)} kg a week instead.</small>` : ''}
+    ${r.floored ? `<small class="note" style="margin:0">Kept at ${fmt(minKcal(planData().sex))} kcal, the usual safe minimum, rather than going lower: about ${((r.maint - r.target) * 7 / 7700).toFixed(2)} kg a week instead.</small>` : ''}
     <small class="note" style="margin:0">An estimate. Weigh yourself a few mornings a week and compare 2 to 3 week averages: if it isn't moving, drop the goal by 100 to 150 kcal; if you feel flat on runs, raise it.</small>`
     : '<span class="note" style="margin:0">Fill in age, weight and height to see your numbers.</span>';
 }
@@ -912,9 +914,9 @@ function adapt() {
   if (need.length) return {need};
   const avgIn = intake.reduce((a, b) => a + b, 0) / intake.length;
   const burn = avgIn - t.perWeek / 7 * 7700;
-  const rate = num(profile?.rate) || 0.5, floor = num(profile?.bmr);
-  const raw = burn - rate * 7700 / 7, suggest = Math.round(Math.max(raw, floor, 1200) / 10) * 10;
-  return {t, avgIn, burn, rate, suggest, floored: raw < Math.max(floor, 1200), expect: (burn - suggest) * 7 / 7700, days: intake.length};
+  const rate = num(profile?.rate) || 0.5, floor = minKcal(profile?.sex);
+  const raw = burn - rate * 7700 / 7, suggest = Math.round(Math.max(raw, floor) / 10) * 10;
+  return {t, avgIn, burn, rate, suggest, floored: raw < floor - 25, expect: (burn - suggest) * 7 / 7700, days: intake.length};
 }
 /* Week at this pace: if every day for a week matched this day's intake and exercise, how much would the scale move?
    Daily burn = maintenance (learned from the weight trend once there's enough data, else the planner's formula),
@@ -938,7 +940,7 @@ function renderLoss(key, eaten, isToday) {
     <small class="note" style="margin:0">${eaten ? '' : 'Nothing logged yet, so this is the most it could be. '}Each extra 100 kcal eaten takes about 0.09 kg off the week. Eating exactly to your target: ${kgTxt(atTarget)}. Burn is ${learned ? 'worked out from your weight trend' : 'the fat-loss planner’s estimate'}; real weight also swings with water day to day.</small></div>`;
 }
 $('#loss').addEventListener('click', e => { if (e.target.closest('[data-plan]')) openPlanner(); });
-const floorTxt = a =>num(profile?.bmr) >= 1200 ? `your BMR (${fmt(profile.bmr)} kcal)` : '1,200 kcal';
+const floorTxt = a => `${fmt(minKcal(profile?.sex))} kcal, the usual safe minimum,`;
 function renderWeight() {
   const key = dkey(day), isToday = key === dkey(new Date()), t = wTrend();
   // The straight-line trend only means something once weigh-ins span a week; before that, show the change since the first one.
@@ -971,7 +973,7 @@ function renderWeight() {
       <div><span>So you actually burn about</span><b>${fmt(a.burn)} kcal</b></div>
       ${profile?.maint ? `<div><span>The formula guessed</span><b>${fmt(profile.maint)} kcal</b></div>` : ''}
       <div class="tg"><span>Goal for ${a.rate} kg a week</span><b>${fmt(a.suggest)} kcal</b></div>
-      ${a.floored ? `<small class="note" style="margin:0">Kept at ${floorTxt(a)} rather than going lower, since you're training: about ${Math.max(0, a.expect).toFixed(2)} kg a week instead of ${a.rate}.</small>` : ''}
+      ${a.floored ? `<small class="note" style="margin:0">Kept at ${floorTxt(a)} rather than going lower: about ${Math.max(0, a.expect).toFixed(2)} kg a week instead of ${a.rate}.</small>` : ''}
       ${Math.abs(diff) >= 50 ? `<button type="button" class="btn" id="wUse">Use ${fmt(a.suggest)} kcal (${diff > 0 ? '+' : '−'}${fmt(Math.abs(diff))})</button>` : `<small class="note" style="margin:0">Your current ${fmt(goal)} kcal goal already matches this.</small>`}
       <small class="note" style="margin:0">Based on the last 4 weeks. Days under 800 kcal are skipped as not fully logged. If you skip logging snacks, this reads low.</small></div>`;
   }
