@@ -827,7 +827,8 @@ function openPlanner(draft) {
     <small class="note" style="margin:0">Your Back to Running log shows about 10 to 14 km a week lately, building towards 15 to 18 km.</small>
     <label class="f">How fast<select name="rate">${RATE.map(([v, n, d]) => `<option value="${v}" ${String(p.rate) === v ? 'selected' : ''}>${n}: ${d}</option>`).join('')}</select></label>
     <div class="res" id="plRes"></div>
-    <button class="btn" type="submit" id="plUse" disabled>Use this goal</button>`;
+    <button class="btn" type="submit" id="plUse" value="keep" disabled>Save my details</button>
+    <button class="btn ghost" type="submit" id="plSwap" value="swap" hidden></button>`;
   drawPlan();
   if (!$('#pl').open) $('#pl').showModal();
 }
@@ -835,13 +836,17 @@ function planData() { return Object.fromEntries(new FormData($('#plForm'))); }
 function drawPlan() {
   const r = planCalc(planData());
   $('#plUse').disabled = !r;
+  // Saving your details never touches the daily goal; switching to the suggested number is a separate, explicit button.
+  const swap = r && r.target !== goal;
+  $('#plUse').textContent = swap ? `Save my details, keep ${fmt(goal)} kcal` : 'Save my details';
+  $('#plSwap').hidden = !swap; if (swap) $('#plSwap').textContent = `Change my goal to ${fmt(r.target)} kcal`;
   $('#plRes').innerHTML = r ? `
     <div><span>BMR (at rest)</span><b>${fmt(r.bmr)} kcal</b></div>
     <div><span>+ daily life</span><b>${fmt(r.life - r.bmr)} kcal</b></div>
     <div><span>+ running, averaged per day</span><b>${fmt(r.run)} kcal</b></div>
     <div><span>= maintenance</span><b>${fmt(r.maint)} kcal</b></div>
     <div><span>− deficit</span><b>${fmt(r.maint - r.target)} kcal</b></div>
-    <div class="tg"><span>Daily goal</span><b>${fmt(r.target)} kcal</b></div>
+    <div class="tg"><span>Suggested daily goal</span><b>${fmt(r.target)} kcal</b></div>
     <div><span>Protein to keep muscle</span><b>${fmt(r.protein)} g</b></div>
     ${r.floored ? `<small class="note" style="margin:0">Kept at your BMR rather than going lower, since you're training: about ${((r.maint - r.target) * 7 / 7700).toFixed(2)} kg a week instead.</small>` : ''}
     <small class="note" style="margin:0">An estimate. Weigh yourself a few mornings a week and compare 2 to 3 week averages: if it isn't moving, drop the goal by 100 to 150 kcal; if you feel flat on runs, raise it.</small>`
@@ -856,8 +861,9 @@ $('#plForm').addEventListener('click', e => { if (e.target.closest('[data-close]
 $('#plForm').addEventListener('submit', ev => {
   ev.preventDefault();
   const d = planData(), r = planCalc(d); if (!r) return;
-  profile = {...d, bmr: r.bmr, maint: r.maint, target: r.target, protein: r.protein, kg: Math.round(r.kg * 10) / 10};
-  goal = r.target; render(); store?.saveGoal(); $('#pl').close();
+  if (ev.submitter?.value === 'swap') goal = r.target;
+  profile = {...d, bmr: r.bmr, maint: r.maint, target: goal, suggested: r.target, protein: r.protein, kg: Math.round(r.kg * 10) / 10};
+  render(); store?.saveGoal(); $('#pl').close();
 });
 $('#aPlan').addEventListener('click', () => openPlanner());
 
