@@ -5,14 +5,12 @@ Who wrote “Walden”, about living in a cabin by a pond? | Henry David Thoreau
 Who wrote “The Portrait of a Lady” and “The Turn of the Screw”? | Henry James | Edith Wharton | William Dean Howells | Stephen Crane
 Who wrote “The Age of Innocence”, the first novel by a woman to win the Pulitzer? | Edith Wharton | Willa Cather | Pearl S. Buck | Henry James
 Who wrote “The Red Badge of Courage”? | Stephen Crane | Ambrose Bierce | Jack London | Frank Norris
-Who wrote “The Call of the Wild”? | Jack London | Stephen Crane | Upton Sinclair | Bret Harte
 Who wrote “The Jungle” about Chicago's meatpacking industry? | Upton Sinclair | Theodore Dreiser | Sinclair Lewis | Frank Norris
 Who wrote “Main Street” and “Babbitt”? | Sinclair Lewis | Upton Sinclair | Sherwood Anderson | Theodore Dreiser
 Who wrote “The Sound and the Fury”? | William Faulkner | Ernest Hemingway | Thomas Wolfe | Erskine Caldwell
 In which fictional county are most of Faulkner's novels set? | Yoknapatawpha County | Maycomb County | Winesburg | Macondo
 Who wrote “A Farewell to Arms” and “For Whom the Bell Tolls”? | Ernest Hemingway | F. Scott Fitzgerald | John Dos Passos | William Faulkner
 Who wrote “Tender Is the Night”? | F. Scott Fitzgerald | Ernest Hemingway | Thomas Wolfe | John O'Hara
-Who wrote “The Grapes of Wrath”? | John Steinbeck | William Faulkner | Erskine Caldwell | John Dos Passos
 Which family flees the Dust Bowl in “The Grapes of Wrath”? | The Joads | The Compsons | The Snopes | The Hamiltons
 Who wrote “Native Son”? | Richard Wright | Ralph Ellison | James Baldwin | Langston Hughes
 Who wrote “Go Tell It on the Mountain”? | James Baldwin | Richard Wright | Ralph Ellison | Toni Morrison
@@ -32,9 +30,7 @@ Who wrote “Lonesome Dove”? | Larry McMurtry | Cormac McCarthy | Louis L'Amou
 Who wrote “The Secret History”? | Donna Tartt | Joan Didion | Marilynne Robinson | Jhumpa Lahiri
 Who wrote “Gilead”, winner of the 2005 Pulitzer? | Marilynne Robinson | Annie Proulx | Toni Morrison | Anne Tyler
 Who wrote “The Underground Railroad”? | Colson Whitehead | Ta-Nehisi Coates | Jesmyn Ward | Paul Beatty
-Who wrote “The Handmaid's Tale”'s sequel “The Testaments”? | Margaret Atwood | Alice Munro | Carol Shields | Ursula K. Le Guin
 Which Canadian short-story writer won the 2013 Nobel Prize? | Alice Munro | Margaret Atwood | Mavis Gallant | Carol Shields
-Who wrote “Anne of Green Gables”? | L. M. Montgomery | Louisa May Alcott | Frances Hodgson Burnett | Kate Douglas Wiggin
 Which Australian novelist won the Nobel Prize in 1973? | Patrick White | Peter Carey | Thomas Keneally | Tim Winton
 Who wrote “Schindler's Ark”? | Thomas Keneally | Peter Carey | Patrick White | Richard Flanagan
 Who wrote “Oscar and Lucinda” and “True History of the Kelly Gang”? | Peter Carey | Thomas Keneally | Tim Winton | David Malouf
@@ -71,40 +67,31 @@ Who wrote “Howl”? | Allen Ginsberg | Jack Kerouac | Lawrence Ferlinghetti | 
 Who wrote “Ariel”, published after her death in 1963? | Sylvia Plath | Anne Sexton | Elizabeth Bishop | Adrienne Rich
 Who wrote the poem “One Art” (“The art of losing isn't hard to master”)? | Elizabeth Bishop | Sylvia Plath | Marianne Moore | Mary Oliver
 Who wrote “The Hill We Climb” for the 2021 US inauguration? | Amanda Gorman | Maya Angelou | Rupi Kaur | Elizabeth Alexander
-Who wrote the epic “Paradise Regained”? | John Milton | Edmund Spenser | John Dryden | Alexander Pope
 Who wrote the Greek tragedy “Oedipus Rex”? | Sophocles | Aeschylus | Euripides | Aristophanes
 Who wrote “Medea” and “The Bacchae”? | Euripides | Sophocles | Aeschylus | Seneca
 Who wrote the “Oresteia” trilogy? | Aeschylus | Sophocles | Euripides | Menander
 Who wrote the comedy “The Frogs”? | Aristophanes | Menander | Plautus | Euripides
 Who wrote the “Aeneid”? | Virgil | Ovid | Horace | Homer
 Who wrote the “Metamorphoses”? | Ovid | Virgil | Horace | Apuleius
-Who wrote “The Art of War”? | Sun Tzu | Confucius | Laozi | Mencius
 Who wrote “The Canterbury Tales”? | Geoffrey Chaucer | William Langland | John Gower | Thomas Malory
-Who wrote “Gulliver's Travels”? | Jonathan Swift | Daniel Defoe | Laurence Sterne | Henry Fielding
-In “Gulliver's Travels”, what is the land of tiny people called? | Lilliput | Brobdingnag | Laputa | Houyhnhnm-land
 In “Gulliver's Travels”, what is the land of giants called? | Brobdingnag | Lilliput | Laputa | Glubbdubdrib
-In “Moby-Dick”, who is the captain of the Pequod? | Ahab | Starbuck | Queequeg | Stubb
 In “Jane Eyre”, what is the name of Mr Rochester's house? | Thornfield Hall | Wuthering Heights | Pemberley | Manderley
 What is Mr Darcy's estate called in “Pride and Prejudice”? | Pemberley | Netherfield | Longbourn | Rosings
 Which Austen heroine is matched with Mr Knightley? | Emma Woodhouse | Elinor Dashwood | Anne Elliot | Fanny Price
 Which Austen novel features Fanny Price? | Mansfield Park | Emma | Persuasion | Sense and Sensibility
-Which Dickens novel features the convict Abel Magwitch? | Great Expectations | Little Dorrit | Bleak House | Oliver Twist
 Which Dickens novel features the endless lawsuit Jarndyce and Jarndyce? | Bleak House | Little Dorrit | Hard Times | Dombey and Son
 Which Dickens novel was left unfinished at his death? | The Mystery of Edwin Drood | Our Mutual Friend | Barnaby Rudge | Little Dorrit
 Which Dickens character says “Please, sir, I want some more”? | Oliver Twist | David Copperfield | Pip | Smike
 What is the name of the gang leader in “Oliver Twist”? | Fagin | Bill Sikes | the Artful Dodger | Mr Bumble
 In “Wuthering Heights”, who narrates most of the story to Mr Lockwood? | Nelly Dean | Catherine Earnshaw | Isabella Linton | Joseph
-In “The Great Gatsby”, who narrates the story? | Nick Carraway | Jay Gatsby | Tom Buchanan | Jordan Baker
 In “To Kill a Mockingbird”, what is Scout's real first name? | Jean Louise | Mary Ann | Sarah Jane | Elizabeth
 In “Of Mice and Men”, what is the name of George's companion? | Lennie | Curley | Slim | Candy
 In “1984”, what is the name of the protagonist? | Winston Smith | O'Brien | Emmanuel Goldstein | Bernard Marx
 In “Brave New World”, what drug keeps people happy? | Soma | Victory Gin | Melange | Moloko
 In “Animal Farm”, which pig represents Stalin? | Napoleon | Snowball | Squealer | Old Major
 In “Lord of the Flies”, which object symbolises order? | The conch shell | Piggy's glasses | The fire | The pig's head
-In “The Catcher in the Rye”, who is the narrator? | Holden Caulfield | Phoebe Caulfield | Stradlater | Ackley
 In “Frankenstein”, what is Frankenstein's first name? | Victor | Henry | Robert | William
 Which novel begins “It was a bright cold day in April, and the clocks were striking thirteen”? | 1984 | Brave New World | Fahrenheit 451 | We
-Which novel begins “Call me Ishmael”? | Moby-Dick | Treasure Island | The Old Man and the Sea | Robinson Crusoe
 Which novel begins “All happy families are alike”? | Anna Karenina | War and Peace | Madame Bovary | Middlemarch
 Which novel begins “It was the best of times, it was the worst of times”? | A Tale of Two Cities | Great Expectations | Bleak House | Les Misérables
 Which novel begins “In a hole in the ground there lived a hobbit”? | The Hobbit | The Fellowship of the Ring | The Silmarillion | Watership Down

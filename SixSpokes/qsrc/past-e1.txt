@@ -83,11 +83,8 @@ Who invented the telephone, by the usual account? | Alexander Graham Bell | Thom
 Who invented the practical light bulb, by the usual account? | Thomas Edison | Alexander Graham Bell | Michael Faraday | Benjamin Franklin
 Who invented the printing press in Europe around 1440? | Johannes Gutenberg | William Caxton | Leonardo da Vinci | Martin Luther
 Who invented the World Wide Web? | Tim Berners-Lee | Bill Gates | Steve Jobs | Vint Cerf
-Who discovered penicillin in 1928? | Alexander Fleming | Louis Pasteur | Edward Jenner | Joseph Lister
-Which famous scientist developed the theory of relativity? | Albert Einstein | Isaac Newton | Stephen Hawking | Niels Bohr
 Which scientist is famous for the story of an apple falling from a tree? | Isaac Newton | Galileo Galilei | Albert Einstein | Charles Darwin
 Which scientist wrote “On the Origin of Species”? | Charles Darwin | Alfred Russel Wallace | Gregor Mendel | Thomas Huxley
-Who painted the Mona Lisa? | Leonardo da Vinci | Michelangelo | Raphael | Botticelli
 Which Italian astronomer was put on trial for saying the Earth goes around the Sun? | Galileo Galilei | Nicolaus Copernicus | Johannes Kepler | Giordano Bruno
 What was the name of the ancient trade route linking China and Europe? | Silk Road | Spice Road | Amber Road | Tea Road
 What was the name of the US effort to land on the Moon? | Apollo programme | Gemini programme | Mercury programme | Artemis programme

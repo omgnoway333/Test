@@ -24,12 +24,10 @@ Who wrote “Le Morte d'Arthur”? | Thomas Malory | Geoffrey of Monmouth | Chr�
 Who wrote “Piers Plowman”? | William Langland | Geoffrey Chaucer | John Gower | John Lydgate
 In which language was “Beowulf” written? | Old English | Old Norse | Middle English | Latin
 Which monster does Beowulf fight first? | Grendel | Grendel's mother | A dragon | Fafnir
-In which Shakespeare play does the character Prospero appear? | The Tempest | A Midsummer Night's Dream | Twelfth Night | Cymbeline
 In which play does the stage direction “Exit, pursued by a bear” appear? | The Winter's Tale | The Tempest | Pericles | Titus Andronicus
 In which Shakespeare play do Beatrice and Benedick spar? | Much Ado About Nothing | As You Like It | Twelfth Night | The Taming of the Shrew
 In which Shakespeare play does Malvolio appear? | Twelfth Night | Much Ado About Nothing | As You Like It | Measure for Measure
 In which Shakespeare play is the forest of Arden? | As You Like It | A Midsummer Night's Dream | The Two Gentlemen of Verona | The Tempest
-Which Shakespeare play features Shylock? | The Merchant of Venice | Othello | Measure for Measure | Timon of Athens
 Who is the villain in “Othello”? | Iago | Cassio | Roderigo | Brabantio
 Who is Hamlet's mother? | Gertrude | Ophelia | Cordelia | Goneril
 Which of King Lear's daughters is the loyal one? | Cordelia | Goneril | Regan | Portia
@@ -46,7 +44,6 @@ Who wrote “Les Liaisons dangereuses”? | Pierre Choderlos de Laclos | Marquis
 Who wrote “The Red and the Black”? | Stendhal | Honoré de Balzac | Gustave Flaubert | Émile Zola
 Who wrote the series “La Comédie humaine”? | Honoré de Balzac | Émile Zola | Victor Hugo | Stendhal
 Who wrote “Germinal” about a mining strike? | Émile Zola | Honoré de Balzac | Victor Hugo | Guy de Maupassant
-Who wrote “The Hunchback of Notre-Dame”? | Victor Hugo | Alexandre Dumas | Émile Zola | Gustave Flaubert
 Who wrote “The Count of Monte Cristo”? | Alexandre Dumas | Victor Hugo | Jules Verne | Eugène Sue
 Who wrote the poetry collection “Les Fleurs du mal”? | Charles Baudelaire | Arthur Rimbaud | Paul Verlaine | Stéphane Mallarmé
 Which teenage French poet wrote “A Season in Hell”? | Arthur Rimbaud | Paul Verlaine | Charles Baudelaire | Guillaume Apollinaire
@@ -70,7 +67,6 @@ Who wrote “The Idiot”? | Fyodor Dostoevsky | Leo Tolstoy | Nikolai Gogol | M
 Who wrote “We”, an early dystopian novel? | Yevgeny Zamyatin | Mikhail Bulgakov | Andrei Platonov | Boris Pasternak
 Who wrote “Life and Fate” about Stalingrad? | Vasily Grossman | Mikhail Sholokhov | Aleksandr Solzhenitsyn | Ilya Ehrenburg
 Who wrote “The Decameron”? | Giovanni Boccaccio | Petrarch | Dante Alighieri | Niccolò Machiavelli
-Who wrote “The Prince” (1532)? | Niccolò Machiavelli | Baldassare Castiglione | Francesco Guicciardini | Thomas More
 Who wrote “Utopia” (1516)? | Thomas More | Francis Bacon | Erasmus | Tommaso Campanella
 Who wrote “In Praise of Folly”? | Erasmus | Thomas More | Martin Luther | Rabelais
 Who wrote “The Name of the Rose”? | Umberto Eco | Italo Calvino | Primo Levi | Alberto Moravia

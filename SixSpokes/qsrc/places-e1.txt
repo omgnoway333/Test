@@ -55,7 +55,6 @@ In which city is Times Square? | New York | Chicago | Los Angeles | Boston
 In which city is the Hollywood sign? | Los Angeles | San Diego | Las Vegas | San Francisco
 In which US state is the Grand Canyon? | Arizona | Nevada | Utah | Colorado
 In which city is Buckingham Palace? | London | Windsor | Edinburgh | Oxford
-In which city is the Louvre museum? | Paris | Brussels | Lyon | Geneva
 In which city is the Vatican? | Rome | Milan | Florence | Turin
 Which river flows through London? | Thames | Severn | Trent | Mersey
 Which river flows through Paris? | Seine | Loire | Rhône | Rhine

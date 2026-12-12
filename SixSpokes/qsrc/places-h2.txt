@@ -20,9 +20,7 @@ Into which body of water does the Rhine flow? | North Sea | Baltic Sea | Black S
 Into which sea does the Rhône flow? | Mediterranean | Atlantic | North Sea | Adriatic
 Into which ocean does the Congo River flow? | Atlantic | Indian | Southern | Mediterranean
 Into which ocean does the Ganges flow, via the Bay of Bengal? | Indian | Pacific | Arabian Sea | Atlantic
-Which river is the longest in Asia, flowing through China? | Yangtze | Yellow River | Mekong | Ob
 Which river is known as China's Sorrow because of its floods? | Yellow River | Yangtze | Pearl River | Huai
-Which river flows through both Mosul and Baghdad? | Tigris | Euphrates | Jordan | Karun
 Which two rivers define ancient Mesopotamia? | Tigris and Euphrates | Nile and Jordan | Indus and Ganges | Tigris and Jordan
 Which river is the main one in Pakistan? | Indus | Ganges | Jhelum | Sutlej
 Which country is home to the Mekong Delta? | Vietnam | Cambodia | Thailand | Laos
@@ -38,7 +36,6 @@ Which river forms much of the border between South Africa and Namibia? | Orange 
 Which mountain is the highest in Australia's mainland? | Mount Kosciuszko | Mount Townsend | Uluru | Mount Bogong
 Which mountain is the highest in New Zealand? | Aoraki / Mount Cook | Mount Ruapehu | Mount Taranaki | Mount Aspiring
 Which mountain is the highest in Turkey? | Mount Ararat | Mount Erciyes | Mount Olympus | Mount Nemrut
-Which mountain is the highest in the Alps? | Mont Blanc | Monte Rosa | Matterhorn | Dom
 Which mountain is the highest in Greece? | Mount Olympus | Mount Parnassus | Mount Ida | Mount Athos
 Which mountain is the highest in Russia and Europe? | Mount Elbrus | Mont Blanc | Dykh-Tau | Kazbek
 In which mountain range is Mount Elbrus? | Caucasus | Urals | Altai | Carpathians
@@ -63,7 +60,6 @@ In which country is the ancient city of Ephesus? | Turkey | Greece | Syria | Cyp
 In which country is the ancient city of Palmyra? | Syria | Iraq | Jordan | Lebanon
 In which country are the ruins of Babylon? | Iraq | Iran | Syria | Egypt
 In which country is Mohenjo-daro, of the Indus civilisation? | Pakistan | India | Afghanistan | Iran
-In which country is Borobudur, the world's largest Buddhist temple? | Indonesia | Cambodia | Myanmar | Thailand
 In which country is the temple city of Bagan? | Myanmar | Cambodia | Thailand | Laos
 In which country is Chichén Itzá? | Mexico | Guatemala | Belize | Honduras
 In which country is the Maya city of Tikal? | Guatemala | Mexico | Honduras | Belize

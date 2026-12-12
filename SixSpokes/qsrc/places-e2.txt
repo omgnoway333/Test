@@ -74,11 +74,9 @@ In which city is the Forbidden City? | Beijing | Shanghai | Tokyo | Seoul
 In which city is the Tower of London? | London | Windsor | Canterbury | York
 In which Scottish city is the castle on an extinct volcano called Castle Rock? | Edinburgh | Stirling | Glasgow | Inverness
 In which town is the Angel of the North sculpture? | Gateshead | Leeds | Sheffield | Carlisle
-In which city is the Rijksmuseum? | Amsterdam | Rotterdam | The Hague | Utrecht
 In which country is the Matterhorn, shared with Italy? | Switzerland | France | Austria | Germany
 In which country is the Serengeti? | Tanzania | Kenya | South Africa | Botswana
 In which country is Victoria Falls, shared with Zimbabwe? | Zambia | Botswana | Mozambique | Namibia
-In which country is Ayers Rock, also known as Uluru? | Australia | New Zealand | South Africa | United States
 In which country is the island of Bali? | Indonesia | Philippines | Thailand | Malaysia
 In which country is the island of Crete? | Greece | Italy | Turkey | Cyprus
 In which country is the island of Sicily? | Italy | Greece | Malta | Spain
@@ -94,7 +92,6 @@ What is the largest lake in Africa? | Lake Victoria | Lake Tanganyika | Lake Mal
 What is the largest lake in the UK by area? | Lough Neagh | Loch Lomond | Windermere | Loch Ness
 What is the largest lake in England? | Windermere | Ullswater | Coniston Water | Derwentwater
 Which national park in England contains Windermere? | Lake District | Peak District | Yorkshire Dales | Dartmoor
-Which famous ancient wall crosses northern England? | Hadrian's Wall | Offa's Dyke | Antonine Wall | Great Wall
 Which mountain is the highest in Wales? | Snowdon | Cadair Idris | Pen y Fan | Tryfan
 Which mountain is the highest in England? | Scafell Pike | Helvellyn | Skiddaw | Ben Nevis
 Which city is the largest in Scotland? | Glasgow | Edinburgh | Aberdeen | Dundee

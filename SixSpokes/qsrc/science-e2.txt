@@ -24,7 +24,6 @@ What do fish use to breathe underwater? | Gills | Lungs | Fins | Scales
 How many hearts does an octopus have? | Three | One | Two | Eight
 Which animal can change colour to match its surroundings? | Chameleon | Iguana | Gecko | Salamander
 What type of animal is a dolphin? | Mammal | Fish | Amphibian | Reptile
-What is the largest ocean on Earth? | Pacific | Atlantic | Indian | Arctic
 What percentage of Earth's surface is covered by water, roughly? | 71% | 50% | 90% | 60%
 What is the hottest layer at the centre of the Earth? | Inner core | Outer core | Mantle | Crust
 What is the outermost solid layer of the Earth called? | Crust | Mantle | Core | Atmosphere
@@ -51,7 +50,6 @@ What is a full eclipse of the Sun called? | Total solar eclipse | Lunar eclipse 
 Which is the smallest planet in our solar system? | Mercury | Mars | Venus | Pluto
 Which planet is known as Earth's “twin” for its similar size? | Venus | Mars | Mercury | Neptune
 Which space agency is in the United States? | NASA | ESA | Roscosmos | JAXA
-What was the name of the first artificial satellite, launched in 1957? | Sputnik 1 | Explorer 1 | Vostok 1 | Apollo 1
 What is the name of the large space station orbiting Earth since 1998? | International Space Station | Mir | Skylab | Tiangong-1
 Which telescope was launched in 1990 and named after an astronomer? | Hubble Space Telescope | James Webb | Kepler | Spitzer
 What does a telescope do? | Makes distant objects look closer | Makes small things look bigger | Measures heat | Records sound
@@ -83,12 +81,9 @@ What does a prism split white light into? | A spectrum of colours | Heat | Sound
 What does a convex lens in a magnifying glass do? | Makes things look bigger | Makes things look smaller | Bends sound | Blocks light
 What do we call energy that is stored, like in a stretched spring? | Potential energy | Kinetic energy | Thermal energy | Nuclear energy
 What do we call the energy of movement? | Kinetic energy | Potential energy | Chemical energy | Elastic energy
-Which famous scientist is linked with an apple falling from a tree? | Isaac Newton | Galileo Galilei | Albert Einstein | Charles Darwin
 Which equation is Albert Einstein famous for? | E = mc² | F = ma | a² + b² = c² | V = IR
-Who was the first woman to win a Nobel Prize? | Marie Curie | Rosalind Franklin | Ada Lovelace | Dorothy Hodgkin
 Who is known for studying chimpanzees in Tanzania? | Jane Goodall | Dian Fossey | David Attenborough | Birutė Galdikas
 Which naturalist presented “Planet Earth” and “Blue Planet”? | David Attenborough | Chris Packham | Steve Irwin | Bear Grylls
-Which ship did Charles Darwin sail on? | HMS Beagle | HMS Endeavour | HMS Victory | HMS Bounty
 On which islands did Darwin study finches? | Galápagos Islands | Canary Islands | Hawaiian Islands | Falkland Islands
 What does a stethoscope listen to? | Heart and lungs | Brain waves | Bones | Blood type
 What does an X-ray help doctors see? | Bones | Thoughts | Smells | Germs

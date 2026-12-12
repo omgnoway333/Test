@@ -3,7 +3,6 @@ Which band released the album “Nevermind”? | Nirvana | Pearl Jam | Soundgard
 Which band released the album “Definitely Maybe”? | Oasis | Blur | Suede | Pulp
 Which band released the album “Parklife”? | Blur | Oasis | Pulp | Supergrass
 Which band released the album “A Night at the Opera”? | Queen | Genesis | Yes | ELO
-Which band released the album “Sgt. Pepper's Lonely Hearts Club Band”? | The Beatles | The Beach Boys | The Kinks | The Rolling Stones
 Which band released the album “Pet Sounds”? | The Beach Boys | The Beatles | The Byrds | The Mamas and the Papas
 Which band released the album “The Joshua Tree”? | U2 | Simple Minds | R.E.M. | INXS
 Which band released the album “Back in Black”? | AC/DC | Def Leppard | Iron Maiden | Motörhead
@@ -68,7 +67,6 @@ Which band sang “I Bet You Look Good on the Dancefloor”? | Arctic Monkeys | 
 Which band sang “Take Me Out” in 2004? | Franz Ferdinand | Bloc Party | The Killers | Editors
 Which band sang “Sex on Fire”? | Kings of Leon | The Killers | Kasabian | Snow Patrol
 Which band sang “Chasing Cars”? | Snow Patrol | Keane | Coldplay | The Fray
-Which band sang “Somebody Told Me” and “Human”? | The Killers | Kings of Leon | Muse | The Bravery
 Which band sang “Viva la Vida”? | Coldplay | Keane | OneRepublic | Imagine Dragons
 Which band sang “Radioactive” in 2012? | Imagine Dragons | OneRepublic | Bastille | The Script
 Which band sang “Pompeii”? | Bastille | Imagine Dragons | The Lumineers | Two Door Cinema Club

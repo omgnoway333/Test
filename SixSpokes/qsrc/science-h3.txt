@@ -1,0 +1,68 @@
+What is the name for the energy currency molecule of cells? | ATP | DNA | RNA | NADH
+In which organelle does the Krebs cycle take place? | Mitochondrion | Chloroplast | Ribosome | Nucleus
+What is the name of the process by which cells break down glucose without oxygen in muscles? | Anaerobic respiration | Photosynthesis | Aerobic respiration | Transpiration
+What substance builds up in muscles during anaerobic exercise? | Lactic acid | Uric acid | Citric acid | Glucose
+What is the loss of water vapour from plant leaves called? | Transpiration | Respiration | Guttation | Osmosis
+What are the pores on a leaf's surface called? | Stomata | Xylem | Phloem | Cuticle
+Which plant tissue carries water up from the roots? | Xylem | Phloem | Cambium | Epidermis
+Which plant tissue carries sugars around the plant? | Phloem | Xylem | Stomata | Cortex
+What is a plant's response to light called? | Phototropism | Geotropism | Thigmotropism | Hydrotropism
+Which enzyme in saliva starts breaking down starch? | Amylase | Pepsin | Lipase | Trypsin
+Which enzyme in the stomach breaks down protein? | Pepsin | Amylase | Lipase | Lactase
+What are the building blocks of proteins? | Amino acids | Fatty acids | Nucleotides | Sugars
+How many different amino acids are commonly used to build human proteins? | 20 | 12 | 26 | 64
+What is the molecule that carries the genetic code from DNA to ribosomes? | Messenger RNA | Transfer RNA | ATP | Ribosomal DNA
+What is a three-base sequence of DNA or RNA coding for an amino acid called? | Codon | Gene | Allele | Exon
+What is the term for different versions of the same gene? | Alleles | Codons | Chromosomes | Genomes
+What is an organism's complete set of DNA called? | Genome | Proteome | Karyotype | Phenotype
+What is an organism's observable characteristics called? | Phenotype | Genotype | Genome | Karyotype
+In which year was the first draft of the human genome announced? | 2000 | 1990 | 2010 | 1995
+What is a change in a DNA sequence called? | Mutation | Mitosis | Meiosis | Translation
+Which part of the immune system makes antibodies? | B cells | Red blood cells | Platelets | Neurons
+Which cells does HIV mainly attack? | T helper cells | Red blood cells | Liver cells | Nerve cells
+What type of organism causes malaria? | A protozoan parasite (Plasmodium) | A virus | A bacterium | A fungus
+Which bacterium causes most stomach ulcers, a Nobel-winning discovery? | Helicobacter pylori | E. coli | Salmonella | Staphylococcus
+Which bacterium is commonly used in genetic research and lives in the gut? | E. coli | Streptococcus | Listeria | Clostridium
+What name is given to proteins that speed up reactions in living things? | Enzymes | Hormones | Antibodies | Lipids
+What is the protein found in hair and nails? | Keratin | Collagen | Elastin | Myosin
+What is the most abundant protein in the human body? | Collagen | Keratin | Haemoglobin | Insulin
+What is the pigment that gives skin its colour? | Melanin | Carotene | Chlorophyll | Bilirubin
+Which nerve carries signals from the eye to the brain? | Optic nerve | Vagus nerve | Auditory nerve | Sciatic nerve
+What is the longest nerve in the human body? | Sciatic nerve | Vagus nerve | Optic nerve | Ulnar nerve
+What is the gap between two nerve cells called? | Synapse | Axon | Dendrite | Node
+Which chemical messenger is linked with pleasure and reward in the brain? | Dopamine | Insulin | Adrenaline | Thyroxine
+Which part of the ear contains the organ of hearing, shaped like a snail? | Cochlea | Eardrum | Stirrup | Eustachian tube
+What are the three tiny bones of the middle ear? | Hammer, anvil and stirrup | Radius, ulna and humerus | Atlas, axis and coccyx | Talus, tarsus and patella
+What is the name of the bone at the base of the spine? | Coccyx | Sternum | Atlas | Ilium
+How many vertebrae are in the human neck? | Seven | Five | Twelve | Nine
+Which organ is affected by hepatitis? | Liver | Kidney | Heart | Lung
+Which organ is affected by nephritis? | Kidney | Liver | Brain | Skin
+Which organ is affected by pneumonia? | Lungs | Liver | Heart | Stomach
+What is the medical term for high blood pressure? | Hypertension | Hypotension | Hyperglycaemia | Tachycardia
+What is the medical term for low blood sugar? | Hypoglycaemia | Hyperglycaemia | Hypothermia | Hypoxia
+What is the medical term for a fast heart rate? | Tachycardia | Bradycardia | Arrhythmia | Angina
+What is the usual resting heart rate of an adult, roughly? | 60–100 beats per minute | 30–50 beats per minute | 120–150 beats per minute | 150–200 beats per minute
+What is the term for the speed at which a reaction proceeds in chemistry? | Reaction rate | Yield | Equilibrium | Activation
+What is the minimum energy needed to start a reaction called? | Activation energy | Bond energy | Kinetic energy | Lattice energy
+What is the name for a reaction that can go both forwards and backwards? | Reversible reaction | Exothermic reaction | Displacement reaction | Combustion reaction
+What is oxidation in terms of electrons? | Loss of electrons | Gain of electrons | Sharing electrons | Doubling electrons
+What is the name for chains of repeating units, like plastics? | Polymers | Monomers | Isomers | Alloys
+Which plastic is used in drinks bottles, often abbreviated PET? | Polyethylene terephthalate | Polyvinyl chloride | Polystyrene | Polypropylene
+What does PVC stand for? | Polyvinyl chloride | Polyvinyl carbonate | Phosphate vinyl compound | Polymer vinyl coating
+Which fuel is a mixture of hydrocarbons used in cars, also called gasoline? | Petrol | Diesel | Kerosene | Bitumen
+Which gas is produced by the incomplete burning of fuels and is poisonous? | Carbon monoxide | Carbon dioxide | Nitrogen | Ozone
+Which gas is a greenhouse gas released by cows and swamps? | Methane | Hydrogen | Argon | Neon
+Which gas has the formula O₃? | Ozone | Oxygen | Oxide | Peroxide
+Which acid is found in the human stomach? | Hydrochloric acid | Sulphuric acid | Nitric acid | Citric acid
+Which acid is found in vinegar? | Acetic (ethanoic) acid | Citric acid | Lactic acid | Formic acid
+Which acid is found in citrus fruits? | Citric acid | Acetic acid | Tartaric acid | Formic acid
+Which acid do ants use in their sting? | Formic acid | Citric acid | Lactic acid | Acetic acid
+What is the chemical formula of sulphuric acid? | H₂SO₄ | HCl | HNO₃ | H₂CO₃
+What is the chemical formula for glucose? | C₆H₁₂O₆ | C₁₂H₂₂O₁₁ | CH₄ | C₂H₅OH
+What is the chemical formula of ethanol? | C₂H₅OH | CH₃OH | C₆H₁₂O₆ | CH₃COOH
+Which gas turns limewater cloudy? | Carbon dioxide | Oxygen | Hydrogen | Nitrogen
+Which gas gives a “squeaky pop” with a lit splint? | Hydrogen | Oxygen | Carbon dioxide | Chlorine
+Which gas relights a glowing splint? | Oxygen | Hydrogen | Carbon dioxide | Nitrogen
+What colour flame does sodium give in a flame test? | Orange-yellow | Lilac | Brick red | Green
+What colour flame does potassium give in a flame test? | Lilac | Orange | Green | Crimson
+What colour flame does copper give in a flame test? | Blue-green | Lilac | Yellow | Red

@@ -41,9 +41,6 @@ Which planet is famous for its rings and is sixth from the Sun? | Saturn | Jupit
 Which planet is the hottest in our solar system? | Venus | Mercury | Mars | Jupiter
 Which planet is farthest from the Sun? | Neptune | Uranus | Pluto | Saturn
 What was Pluto reclassified as in 2006? | Dwarf planet | Comet | Asteroid | Moon
-What is the name of the first human to walk on the Moon? | Neil Armstrong | Buzz Aldrin | Yuri Gagarin | John Glenn
-Who was the first person in space? | Yuri Gagarin | Neil Armstrong | Alan Shepard | Valentina Tereshkova
-In which year did humans first land on the Moon? | 1969 | 1965 | 1972 | 1959
 What is a scientist who studies the stars called? | Astronomer | Astrologer | Geologist | Meteorologist
 What do we call a shooting star? | Meteor | Comet | Planet | Satellite
 What is a person who studies rocks called? | Geologist | Biologist | Botanist | Zoologist
@@ -59,7 +56,6 @@ What is the boiling point of water in Fahrenheit at sea level? | 212 Â°F | 100 Â
 What are the three states of matter we see every day? | Solid, liquid, gas | Hot, warm, cold | Rock, water, air | Light, heavy, empty
 What do we call water falling from clouds? | Precipitation | Evaporation | Condensation | Transpiration
 What do you call water turning into vapour? | Evaporation | Condensation | Freezing | Melting
-What colour do you get by mixing blue and yellow paint? | Green | Purple | Orange | Brown
 How many colours are in a rainbow? | Seven | Six | Five | Eight
 What is the first colour of a rainbow, at the top? | Red | Violet | Orange | Blue
 What does a magnet attract? | Iron and some other metals | All metals | Plastic | Wood
@@ -73,7 +69,6 @@ Which is a good electrical insulator? | Rubber | Copper | Aluminium | Silver
 What does a battery store? | Chemical energy | Light | Water | Air
 Who invented the light bulb that became widely used, in 1879? | Thomas Edison | Nikola Tesla | Alexander Graham Bell | Benjamin Franklin
 Who is credited with inventing the telephone? | Alexander Graham Bell | Thomas Edison | Guglielmo Marconi | Samuel Morse
-Who invented the World Wide Web? | Tim Berners-Lee | Bill Gates | Steve Jobs | Vint Cerf
 Which company makes the Windows operating system? | Microsoft | Apple | Google | IBM
 Which company makes the Android operating system? | Google | Apple | Samsung | Microsoft
 Who co-founded Apple with Steve Wozniak? | Steve Jobs | Bill Gates | Paul Allen | Larry Page

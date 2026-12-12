@@ -67,21 +67,15 @@ What term describes malware that locks files and demands payment? | Ransomware |
 Which pioneering programmer helped develop COBOL and popularised the term “bug”? | Grace Hopper | Ada Lovelace | Margaret Hamilton | Katherine Johnson
 Who led the software engineering for the Apollo guidance computer? | Margaret Hamilton | Grace Hopper | Katherine Johnson | Dorothy Vaughan
 Which NASA mathematician's work was shown in “Hidden Figures”? | Katherine Johnson | Grace Hopper | Margaret Hamilton | Ada Lovelace
-Who invented the jet engine in Britain? | Frank Whittle | Barnes Wallis | R. J. Mitchell | Geoffrey de Havilland
 Who designed the Spitfire? | R. J. Mitchell | Frank Whittle | Barnes Wallis | Sydney Camm
 Who designed the “bouncing bomb” used in the Dambusters raid? | Barnes Wallis | Frank Whittle | R. J. Mitchell | Christopher Cockerell
 Who invented the hovercraft? | Christopher Cockerell | Frank Whittle | Barnes Wallis | James Dyson
-Which Scottish engineer improved the steam engine with a separate condenser? | James Watt | Thomas Newcomen | George Stephenson | Richard Trevithick
 Who built the “Rocket” locomotive in 1829? | George and Robert Stephenson | Richard Trevithick | Isambard Kingdom Brunel | James Watt
 Who built the first full-scale working railway steam locomotive, in 1804? | Richard Trevithick | George Stephenson | James Watt | Matthew Murray
-Which engineer built the Great Western Railway and the SS Great Britain? | Isambard Kingdom Brunel | Thomas Telford | George Stephenson | Joseph Bazalgette
 Who built London's Victorian sewer system? | Joseph Bazalgette | Isambard Kingdom Brunel | Thomas Telford | John Rennie
 Who patented the first practical car powered by an internal-combustion engine, in 1886? | Karl Benz | Gottlieb Daimler | Henry Ford | Rudolf Diesel
 Who invented the moving assembly line for cars in 1913? | Henry Ford | Ransom Olds | Karl Benz | William Durant
-Who demonstrated the first working television in 1926? | John Logie Baird | Philo Farnsworth | Vladimir Zworykin | Guglielmo Marconi
-Who sent the first transatlantic radio signal in 1901? | Guglielmo Marconi | Nikola Tesla | Heinrich Hertz | Reginald Fessenden
 Who invented dynamite? | Alfred Nobel | Ascanio Sobrero | Alfred Krupp | Hiram Maxim
-Who invented the printing press with movable type in Europe around 1440? | Johannes Gutenberg | William Caxton | Aldus Manutius | Nicolas Jenson
 Who invented the cotton gin? | Eli Whitney | Richard Arkwright | James Hargreaves | Samuel Crompton
 Who invented the spinning jenny? | James Hargreaves | Richard Arkwright | Samuel Crompton | John Kay
 Who gave his name to the gas burner used in school labs? | Robert Bunsen | Michael Faraday | Humphry Davy | John Dalton

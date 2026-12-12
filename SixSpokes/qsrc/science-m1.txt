@@ -44,7 +44,6 @@ What is the SI unit of mass? | Kilogram | Gram | Pound | Newton
 What is the SI unit of energy? | Joule | Watt | Newton | Calorie
 What is the SI unit of pressure? | Pascal | Bar | Atmosphere | Newton
 What is the SI unit of electric charge? | Coulomb | Volt | Ampere | Farad
-What is the SI unit of power? | Watt | Joule | Volt | Ohm
 What is the unit of potential difference? | Volt | Ampere | Ohm | Watt
 Which law states V = I × R? | Ohm's law | Newton's second law | Boyle's law | Hooke's law
 Which law says force equals mass times acceleration? | Newton's second law | Newton's first law | Newton's third law | Hooke's law
@@ -95,9 +94,6 @@ What is a dying massive star's huge explosion called? | Supernova | Nebula | Pul
 What is a very dense, rapidly spinning star that sends out beams? | Pulsar | Quasar | Red giant | White dwarf
 What will our Sun become near the end of its life? | Red giant then white dwarf | Black hole | Neutron star | Supernova
 What was the name of the NASA programme that landed people on the Moon? | Apollo | Gemini | Mercury | Skylab
-Which Apollo mission had an explosion and returned safely in 1970? | Apollo 13 | Apollo 11 | Apollo 1 | Apollo 8
-Who was the first woman in space? | Valentina Tereshkova | Sally Ride | Svetlana Savitskaya | Mae Jemison
-Who was the first American woman in space? | Sally Ride | Christa McAuliffe | Mae Jemison | Eileen Collins
 What was the first animal to orbit the Earth? | Laika the dog | Ham the chimp | Belka the dog | Félicette the cat
 Which Mars rover landed in 2021 with a small helicopter called Ingenuity? | Perseverance | Curiosity | Opportunity | Spirit
 Which space telescope launched on Christmas Day 2021? | James Webb Space Telescope | Hubble | Chandra | Kepler

@@ -62,7 +62,6 @@ Which TV show is set in a paper company in Scranton? | The Office | Parks and Re
 Which TV series features Captain Kirk and Mr Spock? | Star Trek | Star Wars | Battlestar Galactica | Babylon 5
 Which TV character travels in the TARDIS? | The Doctor | Captain Jack | Sherlock Holmes | Merlin
 What does the TARDIS look like from outside? | A police box | A phone box | A post box | A lift
-Which detective lives at 221B Baker Street? | Sherlock Holmes | Hercule Poirot | Miss Marple | Inspector Morse
 Who played Sherlock in the BBC series “Sherlock”? | Benedict Cumberbatch | Martin Freeman | Tom Hiddleston | Matt Smith
 Which TV show features Del Boy and Rodney Trotter? | Only Fools and Horses | Steptoe and Son | Porridge | Open All Hours
 Which TV show features Basil Fawlty? | Fawlty Towers | Blackadder | The Good Life | Yes Minister
@@ -99,12 +98,10 @@ Which woodwind instrument is held sideways? | Flute | Clarinet | Oboe | Recorder
 Which instrument has black and white keys and strings hit by hammers? | Piano | Harpsichord | Organ | Accordion
 Which instrument is made of tuned metal bars hit with mallets? | Glockenspiel | Xylophone | Marimba | Triangle
 Which instrument is a tuned set of wooden bars hit with mallets? | Xylophone | Glockenspiel | Celesta | Vibraphone
-Which brass instrument has a slide? | Trombone | Trumpet | Tuba | French horn
 Which is the largest brass instrument in an orchestra? | Tuba | Trombone | French horn | Euphonium
 What does a conductor use to lead an orchestra? | Baton | Bow | Wand | Stick
 Which composer wrote “Für Elise”? | Beethoven | Mozart | Bach | Chopin
 Which composer wrote the “Nutcracker” ballet? | Tchaikovsky | Prokofiev | Stravinsky | Rachmaninoff
-Which composer wrote “The Blue Danube” waltz? | Johann Strauss II | Richard Strauss | Brahms | Schubert
 Which composer became deaf but kept writing music? | Beethoven | Mozart | Handel | Haydn
 Which composer was a child prodigy from Salzburg? | Mozart | Beethoven | Schubert | Haydn
 Who wrote “The Wedding March” often played at weddings? | Mendelssohn | Wagner | Elgar | Pachelbel
