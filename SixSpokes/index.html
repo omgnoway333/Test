@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six Spokes trivia</title>
-<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
+<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions for more points, and every third round is a music round where players name synthesised tunes. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -122,7 +122,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .qtext{font:800 clamp(21px,2.9vw,29px)/1.28 Inter,sans-serif;margin:0;letter-spacing:-.01em}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .opt{background:var(--card2);border:2px solid transparent;text-align:left;padding:12px 16px;min-height:66px;display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600;box-shadow:0 5px 0 var(--deep);transition:transform .1s,box-shadow .1s,border-color .1s}
-.opt:not(:disabled):hover{border-color:var(--cc);transform:translateY(-2px);box-shadow:0 7px 0 var(--deep)}
+.opt:not(:disabled):hover{border-color:var(--cc);background:#3a2b70}
 .opt:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
 .opt kbd{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cc);color:var(--dark);font:900 14px Unbounded,sans-serif}
 .opt.ok{background:var(--good);box-shadow:0 5px 0 #0d7a4b;animation:yes .5s}
@@ -141,7 +141,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:680px}
 .cat{background:var(--cc);color:var(--dark);font-weight:800;min-height:118px;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:17px;box-shadow:0 6px 0 rgba(0,0,0,.35);position:relative;overflow:hidden;transition:transform .1s}
 .cat::after{content:"";position:absolute;left:-30%;top:-70%;width:90%;height:120%;border-radius:50%;background:rgba(255,255,255,.2)}
-.cat:hover{transform:translateY(-3px)}
+.cat:hover{filter:brightness(1.08)}
 .cat .ico{width:34px;height:34px}
 .cat small{font-weight:700;font-size:12px;background:rgba(20,13,44,.85);color:#fff;border-radius:999px;padding:2px 10px}
 .vics{display:grid;gap:12px;width:100%;max-width:540px}
@@ -149,6 +149,34 @@ input[type=text]:focus{border-color:var(--acc)}
 .vic:hover{border-color:var(--acc)}
 .bigtok{position:relative;display:grid;place-items:center}
 .bigtok::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.22) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:turn 30s linear infinite}
+
+/* difficulty */
+.diffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.diff{position:relative;display:grid;justify-items:center;gap:6px;padding:20px 12px 16px;min-height:150px;border-radius:20px;color:var(--dark);box-shadow:0 6px 0 rgba(0,0,0,.4);transition:transform .1s;overflow:hidden}
+.diff::after{content:"";position:absolute;left:-30%;top:-70%;width:90%;height:120%;border-radius:50%;background:rgba(255,255,255,.22)}
+.diff:hover{filter:brightness(1.06)}
+.diff:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.d-e{background:#7ee0a1}.d-m{background:#ffd23f}.d-h{background:#ff6b7f}
+.diff b{font:900 22px Unbounded,sans-serif}
+.dp{font-weight:800;background:rgba(20,13,44,.88);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
+.stars{display:flex;gap:5px;height:22px;align-items:center}
+.stars i{width:16px;height:16px;background:var(--dark);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.diff kbd{position:absolute;top:10px;right:12px;font:800 12px Inter,sans-serif;opacity:.6}
+.dcard .hint{text-align:center}
+/* music */
+.tune{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--deep);border-radius:18px;padding:12px 14px}
+.pbtn{display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--dark);font-weight:800;border-radius:999px;padding:0 22px;min-height:50px;box-shadow:0 4px 0 var(--acc2)}
+.pbtn .ico{width:18px;height:18px;fill:currentColor}
+.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc2)}
+.eq{display:flex;align-items:flex-end;gap:4px;height:34px}
+.eq i{width:6px;height:20%;border-radius:3px;background:var(--acc)}
+.eq.on i{animation:eqb .5s ease-in-out infinite alternate}
+.eq i:nth-child(2n){animation-delay:.15s;background:#ff5c9f}.eq i:nth-child(3n){animation-delay:.3s;background:#16c7b4}.eq i:nth-child(4n){animation-delay:.08s;background:#4d8bff}
+@keyframes eqb{from{height:15%}to{height:100%}}
+.mhero{display:flex;align-items:center;gap:20px;margin-top:10px}
+.eq.eqbig{height:120px;gap:10px}
+.eq.eqbig i{width:18px;border-radius:9px}
+.mhero .qicon{width:72px;height:72px;background:var(--acc);color:var(--dark)}.mhero .qicon .ico{width:38px;height:38px}
 
 /* over */
 .over{max-width:900px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px);display:grid;gap:26px;justify-items:center;text-align:center}
@@ -166,7 +194,7 @@ input[type=text]:focus{border-color:var(--acc)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
 @media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.board{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.board h3{grid-column:1/-1}.pl{grid-template-columns:42px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.pl .tok{width:42px;height:42px}.pts{font-size:15px}}
-@media(max-width:560px){.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
+@media(max-width:560px){.diffs{gap:8px}.diff{min-height:128px;padding:16px 6px 12px}.diff b{font-size:16px}.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#confetti{display:none}}
 </style>
 </head>
@@ -189,7 +217,8 @@ arts:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.2-1-1.6-1-2.6 0-.9.8-1.
 science:'<ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.3"/>',
 sport:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/>',
 wild:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',
-steal:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'
+steal:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+play:'<path d="M7 4l13 8-13 8z"/>'
 };
 const ico=(k,cls)=>`<svg class="ico ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
 const CATS=[
@@ -455,8 +484,16 @@ sport:[
 ["In darts, how many points is the inner bullseye worth?", "50", "25", "60", "100"]
 ]
 };
+const MED={"places": [2, 8, 10, 12, 13, 14, 15, 17, 18, 19, 20, 23, 32, 36, 39], "screen": [4, 6, 7, 10, 14, 17, 26, 28, 29, 30, 31, 38, 39], "past": [2, 5, 10, 14, 15, 16, 17, 18, 22, 25, 26, 28, 29, 33, 35, 38, 39], "arts": [5, 7, 8, 10, 13, 14, 17, 18, 23, 25, 26, 27, 30, 31, 33, 35, 37, 38], "science": [3, 6, 8, 16, 20, 22, 28, 30, 32, 34, 35, 37], "sport": [4, 5, 9, 11, 13, 14, 15, 17, 18, 20, 28, 31, 32, 33, 35, 36, 37, 38, 39]};
+const HARD={"places": [["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek"], ["Which country is usually said to have the most natural lakes?", "Canada", "Finland", "Russia", "United States"], ["What is the deepest lake in the world?", "Lake Baikal", "Lake Tanganyika", "Caspian Sea", "Lake Superior"], ["What is the capital of Bhutan?", "Thimphu", "Kathmandu", "Paro", "Dhaka"], ["What is the longest river in Asia?", "Yangtze", "Mekong", "Ganges", "Yellow River"], ["The Faroe Islands are a self-governing part of which kingdom?", "Denmark", "Norway", "Iceland", "United Kingdom"], ["Which African country was formerly known as Abyssinia?", "Ethiopia", "Eritrea", "Somalia", "Sudan"], ["What is the capital of Burkina Faso?", "Ouagadougou", "Bamako", "Niamey", "Lomé"], ["Tbilisi is the capital of which country?", "Georgia", "Armenia", "Azerbaijan", "Moldova"], ["What is the largest landlocked country in the world?", "Kazakhstan", "Mongolia", "Chad", "Bolivia"]], "screen": [["Which film won the first Academy Award for Best Animated Feature?", "Shrek", "Monsters, Inc.", "Spirited Away", "Toy Story 2"], ["Who directed “Seven Samurai” (1954)?", "Akira Kurosawa", "Yasujirō Ozu", "Kenji Mizoguchi", "Hayao Miyazaki"], ["Who composed the opera “Carmen”?", "Georges Bizet", "Giuseppe Verdi", "Giacomo Puccini", "Jules Massenet"], ["In “Casablanca”, what is the name of Rick's nightclub?", "Rick's Café Américain", "The Blue Parrot", "Club Tangier", "Sam's Place"], ["Which band released the album “OK Computer”?", "Radiohead", "Muse", "Coldplay", "Blur"], ["Who was the first Black woman to win the Academy Award for Best Actress?", "Halle Berry", "Whoopi Goldberg", "Viola Davis", "Hattie McDaniel"], ["Who co-created “Twin Peaks” with Mark Frost?", "David Lynch", "David Fincher", "Ridley Scott", "Martin Scorsese"], ["What was the first music video shown on MTV in 1981?", "Video Killed the Radio Star", "Thriller", "Take On Me", "Money for Nothing"], ["In which decade was the first episode of “Doctor Who” broadcast?", "1960s", "1950s", "1970s", "1980s"], ["Which Alfred Hitchcock film has a famous shower scene?", "Psycho", "Vertigo", "Rear Window", "The Birds"]], "past": [["Which treaty formally ended World War I between Germany and the Allies?", "Treaty of Versailles", "Treaty of Paris", "Peace of Westphalia", "Treaty of Utrecht"], ["Who was the last tsar of Russia?", "Nicholas II", "Alexander III", "Peter the Great", "Alexander II"], ["In which year did Constantinople fall to the Ottomans?", "1453", "1204", "1389", "1492"], ["Most of the Great Wall that stands today was built under which dynasty?", "Ming", "Qin", "Han", "Tang"], ["The Rosetta Stone was key to deciphering which script?", "Egyptian hieroglyphs", "Cuneiform", "Linear B", "Maya script"], ["Who was the first female Prime Minister of the United Kingdom?", "Margaret Thatcher", "Theresa May", "Barbara Castle", "Shirley Williams"], ["At which 1805 battle did Nelson defeat the French and Spanish fleets?", "Trafalgar", "The Nile", "Copenhagen", "Jutland"], ["The Meiji Restoration transformed which country?", "Japan", "China", "Korea", "Thailand"], ["Which ancient people developed cuneiform writing?", "Sumerians", "Egyptians", "Minoans", "Phoenicians"], ["Who was the first emperor of a unified China?", "Qin Shi Huang", "Kublai Khan", "Sun Yat-sen", "Liu Bang"]], "arts": [["Who wrote “The Brothers Karamazov”?", "Fyodor Dostoevsky", "Leo Tolstoy", "Nikolai Gogol", "Alexander Pushkin"], ["Who painted “Guernica”?", "Pablo Picasso", "Joan Miró", "Salvador Dalí", "Francisco Goya"], ["Who wrote “In Search of Lost Time”?", "Marcel Proust", "Gustave Flaubert", "Émile Zola", "Victor Hugo"], ["Which architect designed Barcelona's Sagrada Família?", "Antoni Gaudí", "Le Corbusier", "Frank Lloyd Wright", "Oscar Niemeyer"], ["Who painted “The Garden of Earthly Delights”?", "Hieronymus Bosch", "Pieter Bruegel the Elder", "Albrecht Dürer", "Jan van Eyck"], ["Who wrote the poem “The Waste Land”?", "T. S. Eliot", "W. B. Yeats", "Ezra Pound", "W. H. Auden"], ["Who wrote the play “Waiting for Godot”?", "Samuel Beckett", "Harold Pinter", "Tom Stoppard", "Eugène Ionesco"], ["Which artist made the woodblock print “The Great Wave off Kanagawa”?", "Katsushika Hokusai", "Utagawa Hiroshige", "Kitagawa Utamaro", "Yayoi Kusama"], ["Who wrote the novel “Things Fall Apart”?", "Chinua Achebe", "Wole Soyinka", "Ngũgĩ wa Thiong'o", "Ben Okri"], ["Wassily Kandinsky is seen as a pioneer of which kind of art?", "Abstract art", "Pop Art", "Baroque", "Pre-Raphaelite"]], "science": [["Which element has the chemical symbol W?", "Tungsten", "Vanadium", "Xenon", "Tellurium"], ["What is the SI unit of electrical resistance?", "Ohm", "Volt", "Ampere", "Watt"], ["Who published a Sun-centred model of the solar system in 1543?", "Nicolaus Copernicus", "Galileo Galilei", "Tycho Brahe", "Ptolemy"], ["In DNA, which base pairs with adenine?", "Thymine", "Cytosine", "Guanine", "Uracil"], ["To the nearest degree, what is absolute zero in Celsius?", "−273 °C", "−173 °C", "−373 °C", "−100 °C"], ["Which planet in our solar system has the shortest day?", "Jupiter", "Saturn", "Earth", "Mercury"], ["Who wrote what is often called the first computer program, for Babbage's Analytical Engine?", "Ada Lovelace", "Grace Hopper", "Alan Turing", "Charles Babbage"], ["What is the most common blood type worldwide?", "O positive", "A positive", "B positive", "AB negative"], ["What is the boundary around a black hole beyond which nothing can escape?", "Event horizon", "Photon sphere", "Singularity", "Accretion disc"], ["What does a Geiger counter detect?", "Ionising radiation", "Earthquakes", "Air pressure", "Magnetic fields"]], "sport": [["Which country has won the most Summer Olympic gold medals in total?", "United States", "Soviet Union", "China", "Great Britain"], ["How many players per team are in the water in water polo, including the goalkeeper?", "Seven", "Six", "Eight", "Nine"], ["Where were the first modern Olympic Games held, in 1896?", "Athens", "Paris", "London", "Rome"], ["Who won tennis's “Golden Slam” in 1988?", "Steffi Graf", "Martina Navratilova", "Chris Evert", "Monica Seles"], ["In cricket, what is it called when a bowler takes wickets with three consecutive balls?", "Hat-trick", "Maiden", "Century", "Duck"], ["What is the inside diameter of a basketball hoop?", "18 inches", "16 inches", "20 inches", "24 inches"], ["The Thomas Cup is a world team championship in which sport?", "Badminton", "Table tennis", "Squash", "Tennis"], ["Which chess opening begins 1. e4 c5?", "Sicilian Defence", "French Defence", "Caro-Kann Defence", "Ruy López"], ["How long is a cricket pitch from wicket to wicket?", "22 yards", "20 yards", "24 yards", "18 yards"], ["Where was the first Rugby World Cup held, in 1987?", "New Zealand and Australia", "England", "South Africa", "France"]]};
+const TUNES=[["Ode to Joy", 150, "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*.5 D4*2"], ["Twinkle, Twinkle, Little Star", 130, "C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2"], ["Mary Had a Little Lamb", 140, "E4 D4 C4 D4 E4 E4 E4*2 D4 D4 D4*2 E4 G4 G4*2"], ["Frère Jacques", 140, "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4*2 E4 F4 G4*2"], ["Für Elise", 120, "E5*.5 D#5*.5 E5*.5 D#5*.5 E5*.5 B4*.5 D5*.5 C5*.5 A4*1.5 C4*.5 E4*.5 A4*.5 B4*1.5 E4*.5 G#4*.5 B4*.5 C5*1.5"], ["Happy Birthday", 120, "G4*.75 G4*.25 A4 G4 C5 B4*2 G4*.75 G4*.25 A4 G4 D5 C5*2"], ["Jingle Bells", 160, "E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*.5 E4*4"], ["Row, Row, Row Your Boat", 140, "C4*1.5 C4*1.5 C4 D4*.5 E4*1.5 E4 D4*.5 E4 F4*.5 G4*3"], ["London Bridge Is Falling Down", 140, "G4*1.5 A4*.5 G4 F4 E4 F4 G4*2 D4 E4 F4*2 E4 F4 G4*2"], ["In the Hall of the Mountain King", 150, "B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4 F4*.5 C#4*.5 F4 E4*.5 C4*.5 E4 B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4*.5 B4*.5 A4*.5 F#4*.5 D4*.5 F#4*.5 A4*2"], ["Brahms' Lullaby", 120, "E4*.5 E4*.5 G4*2 E4*.5 E4*.5 G4*2 E4*.5 G4*.5 C5 B4*1.5 A4*.5 A4 G4*2"], ["William Tell Overture", 110, "G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 D5*.5 E5*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 E5*.5 D5*.5 B4*.5 G4"], ["Can-can", 150, "C4*2 D4*.5 F4*.5 E4*.5 D4*.5 G4 G4 G4*.5 A4*.5 E4*.5 F4*.5 D4 D4 D4*.5 F4*.5 E4*.5 D4*.5 C4*.5 C5*.5 B4*.5 A4*.5 G4*.5 F4*.5 E4*.5 D4*.5"], ["Bridal Chorus (“Here Comes the Bride”)", 80, "C4 F4*.75 F4*.25 F4*2 C4 G4*.75 E4*.25 F4*2 C4 F4*.75 Bb4*.25 Bb4 A4*.75 G4*.25 F4*.75 E4*.25 F4*.75 G4*.25 F4*2"], ["Greensleeves", 170, "A4 C5*2 D5 E5*1.5 F5*.5 E5 D5*2 B4 G4*1.5 A4*.5 B4 C5*2 A4 A4*1.5 G#4*.5 A4 B4*2 G#4 E4*2"], ["Amazing Grace", 110, "D4 G4*2 B4*.5 G4*.5 B4*2 A4 G4*2 E4 D4*2 D4 G4*2 B4*.5 G4*.5 B4*2 A4 D5*3"], ["Auld Lang Syne", 110, "C4 F4*1.5 E4*.5 F4 A4 G4*1.5 F4*.5 G4 A4 F4*1.5 F4*.5 A4 C5 D5*3"], ["When the Saints Go Marching In", 170, "C4 E4 F4 G4*4 C4 E4 F4 G4*4 C4 E4 F4 G4*2 E4*2 C4*2 E4*2 D4*3"], ["Old MacDonald Had a Farm", 150, "G4 G4 G4 D4 E4 E4 D4*2 B4 B4 A4 A4 G4*3"], ["Eine kleine Nachtmusik", 130, "G4 R*.5 D4*.5 G4 R*.5 D4*.5 G4*.5 D4*.5 G4*.5 B4*.5 D5*2 C5 R*.5 A4*.5 C5 R*.5 A4*.5 C5*.5 A4*.5 F#4*.5 A4*.5 D4*2"], ["Yankee Doodle", 150, "C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4*2 B3*2"], ["Deck the Halls", 140, "G4*1.5 F4*.5 E4 D4 C4 D4 E4 C4 D4*.5 E4*.5 F4*.5 D4*.5 E4*1.5 D4*.5 C4 B3 C4*2"], ["Silent Night", 100, "G4*1.5 A4*.5 G4 E4*3 G4*1.5 A4*.5 G4 E4*3 D5*2 D5 B4*3 C5*2 C5 G4*3"], ["Pachelbel's Canon", 72, "F#5 E5 D5 C#5 B4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 G4 E4"]];
+const MQ=[["How many musicians play in a quartet?", "Four", "Three", "Five", "Six"], ["Which instrument family does the clarinet belong to?", "Woodwind", "Brass", "Strings", "Percussion"], ["Which pop star's fans are known as “Swifties”?", "Taylor Swift", "Billie Eilish", "Ariana Grande", "Katy Perry"], ["Who sang “No Woman, No Cry” with the Wailers?", "Bob Marley", "Peter Tosh", "Jimmy Cliff", "Toots Hibbert"], ["What is the musical term for gradually getting louder?", "Crescendo", "Diminuendo", "Staccato", "Legato"], ["Who is known as “the Queen of Soul”?", "Aretha Franklin", "Diana Ross", "Tina Turner", "Etta James"], ["Which instrument was Jimi Hendrix famous for playing?", "Electric guitar", "Drums", "Bass guitar", "Keyboards"], ["Which composer died aged 35, leaving more than 600 works?", "Wolfgang Amadeus Mozart", "Joseph Haydn", "Franz Schubert", "Johann Strauss II"], ["Which band released “Wonderwall” in 1995?", "Oasis", "Blur", "Pulp", "Radiohead"], ["Which instrument is Yo-Yo Ma famous for playing?", "Cello", "Violin", "Piano", "Viola"], ["Which rapper's real name is Marshall Mathers?", "Eminem", "Dr. Dre", "Jay-Z", "50 Cent"], ["What is a chord of three notes stacked in thirds called?", "Triad", "Octave", "Scale", "Interval"], ["Which Icelandic singer released the album “Homogenic”?", "Björk", "Adele", "Enya", "Sinéad O'Connor"], ["Which large orchestral instrument has 47 strings in its concert form?", "Harp", "Lute", "Sitar", "Zither"], ["Which Queen song begins “Is this the real life?”?", "Bohemian Rhapsody", "We Will Rock You", "Somebody to Love", "Don't Stop Me Now"], ["Who composed the ballet “The Nutcracker”?", "Pyotr Ilyich Tchaikovsky", "Igor Stravinsky", "Sergei Prokofiev", "Sergei Rachmaninoff"], ["What device clicks out a steady beat for musicians to practise with?", "Metronome", "Tuning fork", "Capo", "Pitch pipe"]];
+const LEVELS={e:{name:'Easy',pts:100},m:{name:'Medium',pts:150},h:{name:'Hard',pts:250}};
+const MUSIC={id:'screen',name:'Music round',c:'#ffd23f'};
+const LV={};
+CATS.forEach(c=>{const m=new Set(MED[c.id]);LV[c.id]={e:[],m:[],h:[]};Q[c.id].forEach((_,i)=>LV[c.id][m.has(i)?'m':'e'].push(i));HARD[c.id].forEach(q=>{LV[c.id].h.push(Q[c.id].length);Q[c.id].push(q)})});
 const SEGS=[0,1,2,'wild',3,4,5,'steal'];
-const LIM=20, MAXQ=2;
+const LIM=20, TLIM=25, MAXQ=2;
 const SEAT=['#ffd23f','#4d8bff','#ff5c9f','#16c7b4','#ff7033','#a77dff'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -465,7 +502,31 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const rad=d=>d*Math.PI/180;
 const pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
 
-let S, tm=null, spinning=false, armed=0;
+let S, tm=null, spinning=false, armed=0, ac=null, bus=null, eqT=null;
+const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function freq(n){const m=/^([A-G])(#|b)?(\d)$/.exec(n);if(!m)return 0;const mid=12*(+m[3]+1)+NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*2**((mid-69)/12)}
+function stopTune(){if(bus){try{bus.gain.cancelScheduledValues(0);bus.gain.value=0;bus.disconnect()}catch(e){}bus=null}clearTimeout(eqT);document.getElementById('eq')?.classList.remove('on')}
+function playTune(ti){
+  stopTune();
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){return}
+  const [,tempo,notes]=TUNES[ti],spb=60/tempo;
+  bus=ac.createGain();bus.gain.value=.9;bus.connect(ac.destination);
+  let t=ac.currentTime+.06;const t0=t;
+  notes.split(/\s+/).forEach(tok=>{
+    const [n,d]=tok.split('*'),dur=(d?+d:1)*spb,f=freq(n);
+    if(f){
+      [['triangle',.32,1],['sine',.12,2]].forEach(([type,vol,mul])=>{
+        const o=ac.createOscillator(),g=ac.createGain();
+        o.type=type;o.frequency.value=f*mul;
+        g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.12,dur*.95));
+        o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur);
+      });
+    }
+    t+=dur;
+  });
+  const eq=document.getElementById('eq');if(eq)eq.classList.add('on');
+  eqT=setTimeout(()=>document.getElementById('eq')?.classList.remove('on'),(t-t0)*1000);
+}
 
 function fresh(names){return{phase:'setup',setup:{names:names||['Player 1','Player 2'],max:10,timer:true}}}
 
@@ -547,25 +608,46 @@ const cur=()=>S.players[S.cur];
 const all=p=>p.chips.every(Boolean);
 const count=p=>p.chips.filter(Boolean).length;
 
-function start(names,max,timer){
+function start(names,max,timer,music){
   stopTimer();
-  S={phase:'play',max,timer,round:1,cur:0,turnQ:0,rot:0,winner:null,gain:null,
+  S={phase:'play',max,timer,music:music!==false,mq:null,round:1,cur:0,turnQ:0,rot:0,winner:null,gain:null,
     players:names.map(n=>({name:n,chips:[0,0,0,0,0,0],pts:0,streak:0,right:0,asked:0})),
-    decks:CATS.map(c=>shuf(Q[c.id].map((_,i)=>i))),stage:{t:'spin'}};
+    decks:newDecks(),tdeck:shuf(TUNES.map((_,i)=>i)),mdeck:shuf(MQ.map((_,i)=>i)),stage:{t:'spin'}};
   render();
 }
 
-function draw(ci){
-  if(!S.decks[ci].length)S.decks[ci]=shuf(Q[CATS[ci].id].map((_,i)=>i));
-  const qi=S.decks[ci].pop();
-  const order=shuf([0,1,2,3]);
-  return{qi,order,ans:order.indexOf(0)};
+function newDecks(){return CATS.map(c=>({e:shuf(LV[c.id].e),m:shuf(LV[c.id].m),h:shuf(LV[c.id].h)}))}
+function mc(q){const order=shuf([0,1,2,3]);return{q:q[0],opts:order.map(k=>q[k+1]),ans:order.indexOf(0),right:q[1]}}
+function draw(ci,lv){
+  const d=S.decks[ci];
+  if(!d[lv].length)d[lv]=shuf(LV[CATS[ci].id][lv]);
+  return mc(Q[CATS[ci].id][d[lv].pop()]);
 }
 
 function ask(ci,mode,victim){
-  const d=draw(ci);
+  if(mode==='final')return askQ(ci,mode,victim,'m');
+  S.stage={t:'diff',ci,mode,victim};
+  render();
+}
+function askQ(ci,mode,victim,lv){
+  const d=draw(ci,lv);
   S.turnQ++;S.gain=null;
-  S.stage={t:'q',ci,qi:d.qi,order:d.order,ans:d.ans,mode,victim,left:LIM,done:false,had:!!cur().chips[ci]};
+  S.stage={t:'q',ci,lv,...d,mode,victim,left:LIM,lim:LIM,done:false,had:!!cur().chips[ci]};
+  render();
+}
+function askMusic(){
+  let d,extra;
+  if(S.mq.n===0){
+    if(!S.tdeck.length)S.tdeck=shuf(TUNES.map((_,i)=>i));
+    const ti=S.tdeck.pop();
+    const wrong=shuf(TUNES.map((x,i)=>i).filter(i=>i!==ti)).slice(0,3).map(i=>TUNES[i][0]);
+    d=mc(['Name that tune',TUNES[ti][0],...wrong]);extra={kind:'tune',ti,played:false};
+  }else{
+    if(!S.mdeck.length)S.mdeck=shuf(MQ.map((_,i)=>i));
+    d=mc(MQ[S.mdeck.pop()]);extra={kind:'text'};
+  }
+  S.gain=null;
+  S.stage={t:'q',mode:'music',...d,...extra,left:extra.kind==='tune'?TLIM:LIM,lim:extra.kind==='tune'?TLIM:LIM,done:false};
   render();
 }
 
@@ -609,7 +691,7 @@ function startTimer(){
     const now=performance.now();
     st.left=Math.max(0,st.left-(now-last)/1000);last=now;
     const b=$('#tbar'),t=$('#tnum');
-    if(b){b.style.width=(st.left/LIM*100)+'%';b.classList.toggle('low',st.left<=5)}
+    if(b){b.style.width=(st.left/st.lim*100)+'%';b.classList.toggle('low',st.left<=5)}
     if(t)t.textContent=Math.ceil(st.left)+'s';
     if(st.left<=0)answer(-1);
   },100);
@@ -618,15 +700,17 @@ function startTimer(){
 function answer(i){
   const st=S.stage;
   if(st.t!=='q'||st.done)return;
-  stopTimer();
+  stopTimer();stopTune();
   st.done=true;st.picked=i;
-  const p=cur(),cat=CATS[st.ci];
+  const p=cur(),cat=st.mode==='music'?MUSIC:CATS[st.ci];
   p.asked++;
   st.ok=i===st.ans;
   if(st.ok){
     p.right++;p.streak++;
-    let pts=100+(S.timer?Math.round(st.left/LIM*50):25),msg;
-    if(st.mode==='steal'){
+    let pts=(st.mode==='music'?200:LEVELS[st.lv].pts)+(S.timer?Math.round(st.left/st.lim*50):25),msg;
+    if(st.mode==='music'){
+      msg=st.kind==='tune'?'You named that tune.':'Music points banked.';
+    }else if(st.mode==='steal'){
       const v=S.players[st.victim];
       pts+=50;
       if(v.chips[st.ci]&&!p.chips[st.ci]){v.chips[st.ci]=0;p.chips[st.ci]=1;S.gain=st.ci}
@@ -639,7 +723,7 @@ function answer(i){
     p.pts+=pts;st.pts=pts;st.msg=msg;
   }else{
     p.streak=0;
-    const right=esc(Q[cat.id][st.qi][1]);
+    const right=esc(st.right);
     st.msg=(i<0?"Time's up.":'Not quite.')+` The answer was <b>${right}</b>.`+(st.mode==='steal'?' The steal fails.':st.mode==='final'?' Try the final again next turn.':'');
   }
   render();
@@ -647,6 +731,11 @@ function answer(i){
 
 function nextInfo(){
   const st=S.stage,p=cur();
+  if(st.mode==='music'){
+    if(S.mq.n===0)return{label:'Music trivia'};
+    if(S.cur<S.players.length-1)return{label:`Pass to ${esc(S.players[S.cur+1].name)}`};
+    return{label:'Back to the wheel'};
+  }
   if(st.mode==='final'&&st.ok)return{label:'See results',bonus:false};
   if(st.ok&&st.mode!=='final'&&S.turnQ<MAXQ&&!all(p))return{label:'Bonus spin',bonus:true};
   const n=(S.cur+1)%S.players.length;
@@ -657,6 +746,14 @@ function nextInfo(){
 function cont(){
   const st=S.stage;
   S.gain=null;
+  if(st.mode==='music'){
+    if(S.mq.n===0){S.mq.n=1;return askMusic()}
+    S.mq.n=0;S.cur++;
+    if(S.cur<S.players.length){S.stage={t:'musicTurn'};return render()}
+    S.cur=0;S.mq=null;S.turnQ=0;
+    S.stage=all(cur())?{t:'final'}:{t:'spin'};
+    return render();
+  }
   if(st.mode==='final'&&st.ok){S.winner=S.cur;return end('final')}
   if(nextInfo().bonus){S.stage={t:'spin'};return render()}
   next();
@@ -668,13 +765,14 @@ function next(){
   if(S.cur===0){
     if(S.max&&S.round>=S.max)return end('rounds');
     S.round++;
+    if(S.music&&S.round%3===0){S.mq={n:0};S.stage={t:'musicIntro'};return render()}
   }
   S.stage=all(cur())?{t:'final'}:{t:'spin'};
   render();
 }
 
 function end(why){
-  stopTimer();
+  stopTimer();stopTune();
   S.phase='over';S.why=why;
   render();
   if(!reduced){
@@ -700,6 +798,8 @@ function setupHTML(){
     [CATS[0].c,'places','Spin the wheel to land on a category.'],
     [CATS[1].c,'screen','Answer before the 20-second clock runs out.'],
     [CATS[2].c,'past','A right answer wins that colour’s spoke and one bonus spin.'],
+    [CATS[3].c,'arts','Choose Easy, Medium or Hard: 100, 150 or 250 points.'],
+    ['#ffd23f','screen','Every third round is a music round: name the tune.'],
     ['#ffffff','wild','Wild lets you choose the category.'],
     [CATS[4].c,'steal','Steal: answer right to take a spoke from a rival.'],
     [CATS[5].c,'sport','Fill all six, then your rivals pick your final question.']
@@ -719,6 +819,9 @@ function setupHTML(){
       <div><div class="lbl">Answer clock</div><div class="seg">
         <button type="button" data-act="timer" data-v="1" aria-pressed="${st.timer}">20 seconds</button>
         <button type="button" data-act="timer" data-v="0" aria-pressed="${!st.timer}">Relaxed</button></div></div>
+      <div><div class="lbl">Music round</div><div class="seg">
+        <button type="button" data-act="music" data-v="1" aria-pressed="${st.music!==false}">Every third round</button>
+        <button type="button" data-act="music" data-v="0" aria-pressed="${st.music===false}">Off</button></div></div>
       <button class="big" type="submit">Start game</button>
     </form>
   </div>`;
@@ -756,9 +859,27 @@ function stageHTML(){
   }
   if(st.t==='steal')return `${turnHead('Steal!')}<p class="sub">${nm}, pick a rival. Answer right to take one of their spokes you don't have.</p>
     <div class="vics">${victims().map(v=>`<button type="button" class="vic" data-act="vic" data-i="${v.i}">${hex(v.p.chips,58)}<span><b>${esc(v.p.name)}</b><br><small class="mut">Could lose: ${v.can.map(k=>CATS[k].name).join(', ')}</small></span><span class="pts">${v.p.pts}</span></button>`).join('')}</div>`;
+  if(st.t==='diff'){
+    const c=CATS[st.ci];
+    const lead=st.mode==='steal'?`Steal from ${esc(S.players[st.victim].name)}. `:'';
+    return `${turnHead(`${nm}'s turn`)}
+    <div class="qcard dcard" style="--cc:${c.c}">
+      <div class="qhead"><span class="qicon">${ico(c.id)}</span><h3>${c.name}</h3><span class="qtag">${lead}${st.mode==='steal'?'':p.chips[st.ci]?'Points only':'Spoke up for grabs'}</span></div>
+      <div class="qbody"><p class="qtext">How brave are you feeling?</p>
+      <div class="diffs">${Object.entries(LEVELS).map(([k,l],i)=>`<button type="button" class="diff d-${k}" data-act="lv" data-v="${k}"><span class="stars">${'<i></i>'.repeat(i+1)}</span><b>${l.name}</b><span class="dp">${l.pts} pts</span><kbd>${i+1}</kbd></button>`).join('')}</div>
+      <p class="hint">A right answer wins the spoke at any level. Harder questions score more points.</p></div>
+    </div>`;
+  }
+  if(st.t==='musicIntro'||st.t==='musicTurn'){
+    const intro=st.t==='musicIntro';
+    return `<div class="mhero"><span class="qicon">${ico('screen')}</span><div class="eq eqbig on">${'<i></i>'.repeat(7)}</div></div>
+      ${turnHead(intro?'Music round':`${nm}, you're up`,intro?`Round ${S.round}`:'Music round')}
+      <p class="sub">${intro?'Everyone plays. Name a tune, then answer a music question: 200 points each, no spokes at stake. Turn the sound up!':'Get ready to listen. The tune plays as soon as you start.'}</p>
+      <button class="big" type="button" id="contBtn" data-act="mstart">${intro?`Start with ${nm}`:'Play my tune'}</button>`;
+  }
   if(st.t==='q'){
-    const c=CATS[st.ci],q=Q[c.id][st.qi],opts=st.order.map(k=>q[k+1]);
-    const tag=st.mode==='steal'?`Steal from ${esc(S.players[st.victim].name)}`:st.mode==='final'?'Final question':st.had?'Points only':'Spoke up for grabs';
+    const music=st.mode==='music',c=music?MUSIC:CATS[st.ci],opts=st.opts;
+    const tag=music?(st.kind==='tune'?'Name that tune':'Music trivia')+' · 200 pts':`${LEVELS[st.lv].name} · ${LEVELS[st.lv].pts} pts · `+(st.mode==='steal'?`Steal from ${esc(S.players[st.victim].name)}`:st.mode==='final'?'Final question':st.had?'Points only':'Spoke up for grabs');
     const ob=opts.map((o,i)=>{
       let cls='opt';
       if(st.done)cls+=i===st.ans?' ok':i===st.picked?' bad':' dim';
@@ -768,9 +889,10 @@ function stageHTML(){
     return `${turnHead(`${nm}'s turn`)}
     <article class="qcard" style="--cc:${c.c}">
       <div class="qhead"><span class="qicon">${ico(c.id)}</span><h3>${c.name}</h3><span class="qtag">${tag}${S.timer&&!st.done?` · <span id="tnum">${Math.ceil(st.left)}s</span>`:''}</span></div>
-      ${S.timer&&!st.done?`<div class="track"><div id="tbar" class="${st.left<=5?'low':''}" style="width:${st.left/LIM*100}%"></div></div>`:''}
+      ${S.timer&&!st.done?`<div class="track"><div id="tbar" class="${st.left<=5?'low':''}" style="width:${st.left/st.lim*100}%"></div></div>`:''}
       <div class="qbody">
-        <p class="qtext">${esc(q[0])}</p>
+        <p class="qtext">${esc(st.q)}</p>
+        ${music&&st.kind==='tune'?`<div class="tune"><button type="button" class="pbtn" data-act="play">${ico('play')}${st.played?'Replay tune':'Play tune'}</button><div class="eq" id="eq">${'<i></i>'.repeat(7)}</div><span class="hint"><kbd>P</kbd> to replay</span></div>`:''}
         <div class="opts">${ob}</div>
         ${st.done?`<div class="res"><p>${st.ok?`<span class="burst">+${st.pts}</span>`:''}${st.msg}</p><button class="big" type="button" id="contBtn" data-act="cont">${ni.label}</button></div>`:''}
       </div>
@@ -801,11 +923,15 @@ function render(){
   const stt=$('#status');
   if(S.phase==='play'){
     const dots=S.max&&S.max<=15?`<span class="rdots">${Array.from({length:S.max},(_,i)=>`<i class="${i<S.round?'d':''}"></i>`).join('')}</span>`:'';
-    stt.innerHTML=`${dots}<span class="rpill">Round ${S.round}${S.max?` of ${S.max}`:''}</span>`;
+    stt.innerHTML=`${dots}<span class="rpill">Round ${S.round}${S.max?` of ${S.max}`:''}${S.mq?' · Music':''}</span>`;
   }else stt.innerHTML='';
   $('#newBtn').style.visibility=S.phase==='setup'?'hidden':'visible';
   $('#newBtn').textContent='New game';armed=0;
-  if(S.phase==='play'&&S.stage.t==='q'){if(!S.stage.done)startTimer();else $('#contBtn')?.focus()}
+  if(S.phase==='play'&&S.stage.t==='q'){
+    const st=S.stage;
+    if(!st.done){startTimer();if(st.kind==='tune'&&!st.played){st.played=true;playTune(st.ti);const pb=$('[data-act=play]');if(pb)pb.lastChild.textContent='Replay tune'}}
+    else $('#contBtn')?.focus();
+  }
   save();
 }
 
@@ -821,14 +947,18 @@ app.addEventListener('click',e=>{
   else if(act==='rm'){S.setup.names.splice(i,1);render()}
   else if(act==='max'){S.setup.max=+b.dataset.v;render()}
   else if(act==='timer'){S.setup.timer=b.dataset.v==='1';render()}
+  else if(act==='music'){S.setup.music=b.dataset.v==='1';render()}
+  else if(act==='lv'){const st=S.stage;askQ(st.ci,st.mode,st.victim,b.dataset.v)}
+  else if(act==='mstart')askMusic();
+  else if(act==='play'){const st=S.stage;if(st.kind==='tune'&&!st.done){st.played=true;playTune(st.ti);b.lastChild.textContent='Replay tune'}}
   else if(act==='spin')spin();
   else if(act==='ans')answer(i);
   else if(act==='cont')cont();
   else if(act==='pick')ask(i,'normal');
   else if(act==='final')ask(i,'final');
   else if(act==='vic'){const v=victims().find(x=>x.i===i);if(v)ask(v.can[Math.random()*v.can.length|0],'steal',i)}
-  else if(act==='rematch')start(names(),S.max,S.timer);
-  else if(act==='setup'){const n=names(),m=S.max,t=S.timer;S=fresh(n);S.setup.max=m;S.setup.timer=t;render()}
+  else if(act==='rematch')start(names(),S.max,S.timer,S.music);
+  else if(act==='setup'){const n=names(),m=S.max,t=S.timer,mu=S.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render()}
 });
 app.addEventListener('input',e=>{
   const t=e.target;if(t.matches('input[data-i]'))S.setup.names[+t.dataset.i]=t.value;save();
@@ -837,17 +967,19 @@ app.addEventListener('submit',e=>{
   e.preventDefault();
   const st=S.setup;
   const n=st.names.map((x,i)=>x.trim()||`Player ${i+1}`);
-  start(n,st.max,st.timer);
+  start(n,st.max,st.timer,st.music);
 });
 $('#newBtn').addEventListener('click',()=>{
   if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
-  stopTimer();const n=names(),m=S.max??10,t=S.timer??true;S=fresh(n);S.setup.max=m;S.setup.timer=t;render();
+  stopTimer();stopTune();const n=names(),m=S.max??10,t=S.timer??true,mu=S.music??S.setup?.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render();
 });
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input')||S.phase!=='play')return;
   const st=S.stage;
   if(st.t==='spin'&&(e.key===' '||e.key==='Enter')){e.preventDefault();spin()}
   else if(st.t==='q'&&!st.done&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+  else if(st.t==='q'&&!st.done&&st.kind==='tune'&&(e.key==='p'||e.key==='P'))$('[data-act=play]')?.click();
+  else if(st.t==='diff'&&/^[1-3]$/.test(e.key))askQ(st.ci,st.mode,st.victim,'emh'[+e.key-1]);
 });
 
 $('#bg').innerHTML=backdrop();
@@ -857,7 +989,13 @@ function boot(data){
   let d=data&&data.phase?data:null;
   if(!d){try{d=JSON.parse(localStorage.getItem('sixspokes')||'null')}catch(e){}}
   S=d&&d.phase?d:fresh();
-  if(S.phase==='play'&&S.stage.t==='q'&&!S.stage.done&&S.timer)S.stage.left=Math.max(S.stage.left,5);
+  if(S.phase==='play'){
+    if(!S.decks||Array.isArray(S.decks[0]))S.decks=newDecks();
+    if(!S.tdeck){S.tdeck=shuf(TUNES.map((_,i)=>i));S.mdeck=shuf(MQ.map((_,i)=>i))}
+    if(S.music===undefined)S.music=true;
+    if(S.stage.t==='q'&&!S.stage.opts)S.stage={t:'spin'};
+    if(S.stage.t==='q'&&!S.stage.done&&S.timer)S.stage.left=Math.max(S.stage.left,5);
+  }
   render();
 }
 window.claude?.hot?.snapshot?.(()=>S);
