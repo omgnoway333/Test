@@ -772,7 +772,7 @@ function schedTune(c,dest,ti,t){
   return t;
 }
 
-function fresh(names){return{phase:'setup',setup:{names:names||['Player 1','Player 2'],max:10,timer:true}}}
+function fresh(names){return{phase:'setup',setup:{names:names||['Player 1','Player 2'],max:6,timer:true}}}
 
 function hex(chips,size,gain){
   let s='';
@@ -1420,7 +1420,7 @@ musBtn();
 document.addEventListener('mousemove',()=>document.body.classList.remove('still'));
 $('#newBtn').addEventListener('click',()=>{
   if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
-  stopTimer();stopTune();const n=names(),m=S.max??10,t=S.timer??true,mu=S.music??S.setup?.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render();
+  stopTimer();stopTune();const n=names(),m=S.max??6,t=S.timer??true,mu=S.music??S.setup?.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render();
 });
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input')||S.phase!=='play')return;
