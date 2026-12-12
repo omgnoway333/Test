@@ -144,7 +144,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .qtext{font:800 clamp(21px,2.9vw,29px)/1.28 Inter,sans-serif;margin:0;letter-spacing:-.01em}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .opt{background:var(--card2);border:2px solid transparent;text-align:left;padding:12px 16px;min-height:66px;display:flex;gap:14px;align-items:center;font-size:17px;font-weight:600;box-shadow:0 5px 0 var(--deep);transition:transform .1s,box-shadow .1s,border-color .1s}
-.opt:not(:disabled):hover{border-color:var(--cc);background:#3a2b70}
+@media(hover:hover) and (pointer:fine){body:not(.still) .opt:not(:disabled):hover{border-color:var(--cc);background:#3a2b70}}
 .opt:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--deep)}
 .opt kbd{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--cc);color:var(--dark);font:900 14px Unbounded,sans-serif}
 .opt.ok{background:var(--good);box-shadow:0 5px 0 #0d7a4b;animation:yes .5s}
@@ -162,7 +162,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .lbl2 b{color:var(--acc)}
 .life{min-height:38px;padding:5px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,210,63,.45);color:#fff;font:700 13px Inter,sans-serif;display:flex;gap:6px;align-items:baseline}
 .life small{color:var(--acc);font-weight:800;font-size:11.5px}
-.life:hover:not(:disabled){background:rgba(255,210,63,.16)}
+@media(hover:hover) and (pointer:fine){body:not(.still) .life:hover:not(:disabled){background:rgba(255,210,63,.16)}}
 .life:disabled{opacity:.38;cursor:not-allowed;border-color:rgba(255,255,255,.15)}
 @keyframes yes{40%{transform:scale(1.04)}}
 @keyframes no{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -562,7 +562,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const rad=d=>d*Math.PI/180;
 const pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
 
-let S, tm=null, spinning=false, armed=0, ac=null, bus=null, eqT=null;
+let qKey=null, S, tm=null, spinning=false, armed=0, ac=null, bus=null, eqT=null;
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){const m=/^([A-G])(#|b)?(\d)$/.exec(n);if(!m)return 0;const mid=12*(+m[3]+1)+NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*2**((mid-69)/12)}
 function stopTune(){if(bus){try{bus.gain.cancelScheduledValues(0);bus.gain.value=0;bus.disconnect()}catch(e){}bus=null}clearTimeout(eqT);document.getElementById('eq')?.classList.remove('on')}
@@ -1202,6 +1202,7 @@ function render(){
   if(S.phase==='play'&&S.stage.t==='howto')$('#contBtn')?.focus({preventScroll:true});
   if(S.phase==='play'&&S.stage.t==='q'){
     const st=S.stage;
+    if(!st.done&&qKey!==st.q){qKey=st.q;document.body.classList.add('still')}
     if(!st.done){startTimer();if(st.kind==='tune'&&!st.played){st.played=true;playTune(st.ti);const pb=$('[data-act=play]');if(pb)pb.lastChild.textContent='Replay tune'}}
     else $('#contBtn')?.focus({preventScroll:true});
   }
@@ -1268,6 +1269,7 @@ $('#musBtn').addEventListener('click',()=>{
 });
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,true));
 musBtn();
+document.addEventListener('mousemove',()=>document.body.classList.remove('still'));
 $('#newBtn').addEventListener('click',()=>{
   if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
   stopTimer();stopTune();const n=names(),m=S.max??10,t=S.timer??true,mu=S.music??S.setup?.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render();
