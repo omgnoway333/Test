@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six Spokes trivia</title>
-<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions for more points, and every third round is a music round where players name synthesised tunes. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
+<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions, where harder answers earn more points and keep your turn going, and every third round is a music round where players name synthesised tunes. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -164,6 +164,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .diff:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
 .d-e{background:#7ee0a1}.d-m{background:#ffd23f}.d-h{background:#ff6b7f}
 .diff b{font:900 22px Unbounded,sans-serif}
+.perk{font-weight:800;font-size:13px;position:relative;z-index:1}
 .dp{font-weight:800;background:rgba(20,13,44,.88);color:#fff;border-radius:999px;padding:3px 12px;font-size:14px}
 .stars{display:flex;gap:5px;height:22px;align-items:center}
 .stars i{width:16px;height:16px;background:var(--dark);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
@@ -494,12 +495,12 @@ const MED={"places": [2, 8, 10, 12, 13, 14, 15, 17, 18, 19, 20, 23, 32, 36, 39],
 const HARD={"places": [["What is the capital of Kazakhstan?", "Astana", "Almaty", "Tashkent", "Bishkek"], ["Which country is usually said to have the most natural lakes?", "Canada", "Finland", "Russia", "United States"], ["What is the deepest lake in the world?", "Lake Baikal", "Lake Tanganyika", "Caspian Sea", "Lake Superior"], ["What is the capital of Bhutan?", "Thimphu", "Kathmandu", "Paro", "Dhaka"], ["What is the longest river in Asia?", "Yangtze", "Mekong", "Ganges", "Yellow River"], ["The Faroe Islands are a self-governing part of which kingdom?", "Denmark", "Norway", "Iceland", "United Kingdom"], ["Which African country was formerly known as Abyssinia?", "Ethiopia", "Eritrea", "Somalia", "Sudan"], ["What is the capital of Burkina Faso?", "Ouagadougou", "Bamako", "Niamey", "Lomé"], ["Tbilisi is the capital of which country?", "Georgia", "Armenia", "Azerbaijan", "Moldova"], ["What is the largest landlocked country in the world?", "Kazakhstan", "Mongolia", "Chad", "Bolivia"]], "screen": [["Which film won the first Academy Award for Best Animated Feature?", "Shrek", "Monsters, Inc.", "Spirited Away", "Toy Story 2"], ["Who directed “Seven Samurai” (1954)?", "Akira Kurosawa", "Yasujirō Ozu", "Kenji Mizoguchi", "Hayao Miyazaki"], ["Who composed the opera “Carmen”?", "Georges Bizet", "Giuseppe Verdi", "Giacomo Puccini", "Jules Massenet"], ["In “Casablanca”, what is the name of Rick's nightclub?", "Rick's Café Américain", "The Blue Parrot", "Club Tangier", "Sam's Place"], ["Which band released the album “OK Computer”?", "Radiohead", "Muse", "Coldplay", "Blur"], ["Who was the first Black woman to win the Academy Award for Best Actress?", "Halle Berry", "Whoopi Goldberg", "Viola Davis", "Hattie McDaniel"], ["Who co-created “Twin Peaks” with Mark Frost?", "David Lynch", "David Fincher", "Ridley Scott", "Martin Scorsese"], ["What was the first music video shown on MTV in 1981?", "Video Killed the Radio Star", "Thriller", "Take On Me", "Money for Nothing"], ["In which decade was the first episode of “Doctor Who” broadcast?", "1960s", "1950s", "1970s", "1980s"], ["Which Alfred Hitchcock film has a famous shower scene?", "Psycho", "Vertigo", "Rear Window", "The Birds"]], "past": [["Which treaty formally ended World War I between Germany and the Allies?", "Treaty of Versailles", "Treaty of Paris", "Peace of Westphalia", "Treaty of Utrecht"], ["Who was the last tsar of Russia?", "Nicholas II", "Alexander III", "Peter the Great", "Alexander II"], ["In which year did Constantinople fall to the Ottomans?", "1453", "1204", "1389", "1492"], ["Most of the Great Wall that stands today was built under which dynasty?", "Ming", "Qin", "Han", "Tang"], ["The Rosetta Stone was key to deciphering which script?", "Egyptian hieroglyphs", "Cuneiform", "Linear B", "Maya script"], ["Who was the first female Prime Minister of the United Kingdom?", "Margaret Thatcher", "Theresa May", "Barbara Castle", "Shirley Williams"], ["At which 1805 battle did Nelson defeat the French and Spanish fleets?", "Trafalgar", "The Nile", "Copenhagen", "Jutland"], ["The Meiji Restoration transformed which country?", "Japan", "China", "Korea", "Thailand"], ["Which ancient people developed cuneiform writing?", "Sumerians", "Egyptians", "Minoans", "Phoenicians"], ["Who was the first emperor of a unified China?", "Qin Shi Huang", "Kublai Khan", "Sun Yat-sen", "Liu Bang"]], "arts": [["Who wrote “The Brothers Karamazov”?", "Fyodor Dostoevsky", "Leo Tolstoy", "Nikolai Gogol", "Alexander Pushkin"], ["Who painted “Guernica”?", "Pablo Picasso", "Joan Miró", "Salvador Dalí", "Francisco Goya"], ["Who wrote “In Search of Lost Time”?", "Marcel Proust", "Gustave Flaubert", "Émile Zola", "Victor Hugo"], ["Which architect designed Barcelona's Sagrada Família?", "Antoni Gaudí", "Le Corbusier", "Frank Lloyd Wright", "Oscar Niemeyer"], ["Who painted “The Garden of Earthly Delights”?", "Hieronymus Bosch", "Pieter Bruegel the Elder", "Albrecht Dürer", "Jan van Eyck"], ["Who wrote the poem “The Waste Land”?", "T. S. Eliot", "W. B. Yeats", "Ezra Pound", "W. H. Auden"], ["Who wrote the play “Waiting for Godot”?", "Samuel Beckett", "Harold Pinter", "Tom Stoppard", "Eugène Ionesco"], ["Which artist made the woodblock print “The Great Wave off Kanagawa”?", "Katsushika Hokusai", "Utagawa Hiroshige", "Kitagawa Utamaro", "Yayoi Kusama"], ["Who wrote the novel “Things Fall Apart”?", "Chinua Achebe", "Wole Soyinka", "Ngũgĩ wa Thiong'o", "Ben Okri"], ["Wassily Kandinsky is seen as a pioneer of which kind of art?", "Abstract art", "Pop Art", "Baroque", "Pre-Raphaelite"]], "science": [["Which element has the chemical symbol W?", "Tungsten", "Vanadium", "Xenon", "Tellurium"], ["What is the SI unit of electrical resistance?", "Ohm", "Volt", "Ampere", "Watt"], ["Who published a Sun-centred model of the solar system in 1543?", "Nicolaus Copernicus", "Galileo Galilei", "Tycho Brahe", "Ptolemy"], ["In DNA, which base pairs with adenine?", "Thymine", "Cytosine", "Guanine", "Uracil"], ["To the nearest degree, what is absolute zero in Celsius?", "−273 °C", "−173 °C", "−373 °C", "−100 °C"], ["Which planet in our solar system has the shortest day?", "Jupiter", "Saturn", "Earth", "Mercury"], ["Who wrote what is often called the first computer program, for Babbage's Analytical Engine?", "Ada Lovelace", "Grace Hopper", "Alan Turing", "Charles Babbage"], ["What is the most common blood type worldwide?", "O positive", "A positive", "B positive", "AB negative"], ["What is the boundary around a black hole beyond which nothing can escape?", "Event horizon", "Photon sphere", "Singularity", "Accretion disc"], ["What does a Geiger counter detect?", "Ionising radiation", "Earthquakes", "Air pressure", "Magnetic fields"]], "sport": [["Which country has won the most Summer Olympic gold medals in total?", "United States", "Soviet Union", "China", "Great Britain"], ["How many players per team are in the water in water polo, including the goalkeeper?", "Seven", "Six", "Eight", "Nine"], ["Where were the first modern Olympic Games held, in 1896?", "Athens", "Paris", "London", "Rome"], ["Who won tennis's “Golden Slam” in 1988?", "Steffi Graf", "Martina Navratilova", "Chris Evert", "Monica Seles"], ["In cricket, what is it called when a bowler takes wickets with three consecutive balls?", "Hat-trick", "Maiden", "Century", "Duck"], ["What is the inside diameter of a basketball hoop?", "18 inches", "16 inches", "20 inches", "24 inches"], ["The Thomas Cup is a world team championship in which sport?", "Badminton", "Table tennis", "Squash", "Tennis"], ["Which chess opening begins 1. e4 c5?", "Sicilian Defence", "French Defence", "Caro-Kann Defence", "Ruy López"], ["How long is a cricket pitch from wicket to wicket?", "22 yards", "20 yards", "24 yards", "18 yards"], ["Where was the first Rugby World Cup held, in 1987?", "New Zealand and Australia", "England", "South Africa", "France"]]};
 const TUNES=[["Ode to Joy", 150, "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*.5 D4*2"], ["Twinkle, Twinkle, Little Star", 130, "C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2"], ["Mary Had a Little Lamb", 140, "E4 D4 C4 D4 E4 E4 E4*2 D4 D4 D4*2 E4 G4 G4*2"], ["Frère Jacques", 140, "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4*2 E4 F4 G4*2"], ["Für Elise", 120, "E5*.5 D#5*.5 E5*.5 D#5*.5 E5*.5 B4*.5 D5*.5 C5*.5 A4*1.5 C4*.5 E4*.5 A4*.5 B4*1.5 E4*.5 G#4*.5 B4*.5 C5*1.5"], ["Happy Birthday", 120, "G4*.75 G4*.25 A4 G4 C5 B4*2 G4*.75 G4*.25 A4 G4 D5 C5*2"], ["Jingle Bells", 160, "E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*.5 E4*4"], ["Row, Row, Row Your Boat", 140, "C4*1.5 C4*1.5 C4 D4*.5 E4*1.5 E4 D4*.5 E4 F4*.5 G4*3"], ["London Bridge Is Falling Down", 140, "G4*1.5 A4*.5 G4 F4 E4 F4 G4*2 D4 E4 F4*2 E4 F4 G4*2"], ["In the Hall of the Mountain King", 150, "B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4 F4*.5 C#4*.5 F4 E4*.5 C4*.5 E4 B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4*.5 B4*.5 A4*.5 F#4*.5 D4*.5 F#4*.5 A4*2"], ["Brahms' Lullaby", 120, "E4*.5 E4*.5 G4*2 E4*.5 E4*.5 G4*2 E4*.5 G4*.5 C5 B4*1.5 A4*.5 A4 G4*2"], ["William Tell Overture", 110, "G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 D5*.5 E5*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 E5*.5 D5*.5 B4*.5 G4"], ["Can-can", 150, "C4*2 D4*.5 F4*.5 E4*.5 D4*.5 G4 G4 G4*.5 A4*.5 E4*.5 F4*.5 D4 D4 D4*.5 F4*.5 E4*.5 D4*.5 C4*.5 C5*.5 B4*.5 A4*.5 G4*.5 F4*.5 E4*.5 D4*.5"], ["Bridal Chorus (“Here Comes the Bride”)", 80, "C4 F4*.75 F4*.25 F4*2 C4 G4*.75 E4*.25 F4*2 C4 F4*.75 Bb4*.25 Bb4 A4*.75 G4*.25 F4*.75 E4*.25 F4*.75 G4*.25 F4*2"], ["Greensleeves", 170, "A4 C5*2 D5 E5*1.5 F5*.5 E5 D5*2 B4 G4*1.5 A4*.5 B4 C5*2 A4 A4*1.5 G#4*.5 A4 B4*2 G#4 E4*2"], ["Amazing Grace", 110, "D4 G4*2 B4*.5 G4*.5 B4*2 A4 G4*2 E4 D4*2 D4 G4*2 B4*.5 G4*.5 B4*2 A4 D5*3"], ["Auld Lang Syne", 110, "C4 F4*1.5 E4*.5 F4 A4 G4*1.5 F4*.5 G4 A4 F4*1.5 F4*.5 A4 C5 D5*3"], ["When the Saints Go Marching In", 170, "C4 E4 F4 G4*4 C4 E4 F4 G4*4 C4 E4 F4 G4*2 E4*2 C4*2 E4*2 D4*3"], ["Old MacDonald Had a Farm", 150, "G4 G4 G4 D4 E4 E4 D4*2 B4 B4 A4 A4 G4*3"], ["Eine kleine Nachtmusik", 130, "G4 R*.5 D4*.5 G4 R*.5 D4*.5 G4*.5 D4*.5 G4*.5 B4*.5 D5*2 C5 R*.5 A4*.5 C5 R*.5 A4*.5 C5*.5 A4*.5 F#4*.5 A4*.5 D4*2"], ["Yankee Doodle", 150, "C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4*2 B3*2"], ["Deck the Halls", 140, "G4*1.5 F4*.5 E4 D4 C4 D4 E4 C4 D4*.5 E4*.5 F4*.5 D4*.5 E4*1.5 D4*.5 C4 B3 C4*2"], ["Silent Night", 100, "G4*1.5 A4*.5 G4 E4*3 G4*1.5 A4*.5 G4 E4*3 D5*2 D5 B4*3 C5*2 C5 G4*3"], ["Pachelbel's Canon", 72, "F#5 E5 D5 C#5 B4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 G4 E4"]];
 const MQ=[["How many musicians play in a quartet?", "Four", "Three", "Five", "Six"], ["Which instrument family does the clarinet belong to?", "Woodwind", "Brass", "Strings", "Percussion"], ["Which pop star's fans are known as “Swifties”?", "Taylor Swift", "Billie Eilish", "Ariana Grande", "Katy Perry"], ["Who sang “No Woman, No Cry” with the Wailers?", "Bob Marley", "Peter Tosh", "Jimmy Cliff", "Toots Hibbert"], ["What is the musical term for gradually getting louder?", "Crescendo", "Diminuendo", "Staccato", "Legato"], ["Who is known as “the Queen of Soul”?", "Aretha Franklin", "Diana Ross", "Tina Turner", "Etta James"], ["Which instrument was Jimi Hendrix famous for playing?", "Electric guitar", "Drums", "Bass guitar", "Keyboards"], ["Which composer died aged 35, leaving more than 600 works?", "Wolfgang Amadeus Mozart", "Joseph Haydn", "Franz Schubert", "Johann Strauss II"], ["Which band released “Wonderwall” in 1995?", "Oasis", "Blur", "Pulp", "Radiohead"], ["Which instrument is Yo-Yo Ma famous for playing?", "Cello", "Violin", "Piano", "Viola"], ["Which rapper's real name is Marshall Mathers?", "Eminem", "Dr. Dre", "Jay-Z", "50 Cent"], ["What is a chord of three notes stacked in thirds called?", "Triad", "Octave", "Scale", "Interval"], ["Which Icelandic singer released the album “Homogenic”?", "Björk", "Adele", "Enya", "Sinéad O'Connor"], ["Which large orchestral instrument has 47 strings in its concert form?", "Harp", "Lute", "Sitar", "Zither"], ["Which Queen song begins “Is this the real life?”?", "Bohemian Rhapsody", "We Will Rock You", "Somebody to Love", "Don't Stop Me Now"], ["Who composed the ballet “The Nutcracker”?", "Pyotr Ilyich Tchaikovsky", "Igor Stravinsky", "Sergei Prokofiev", "Sergei Rachmaninoff"], ["What device clicks out a steady beat for musicians to practise with?", "Metronome", "Tuning fork", "Capo", "Pitch pipe"]];
-const LEVELS={e:{name:'Easy',pts:100},m:{name:'Medium',pts:150},h:{name:'Hard',pts:250}};
+const LEVELS={e:{name:'Easy',pts:100,perk:'Turn ends'},m:{name:'Medium',pts:150,perk:'+ bonus spin'},h:{name:'Hard',pts:250,perk:'+ pick next category'}};
 const MUSIC={id:'screen',name:'Music round',c:'#ffd23f'};
 const LV={};
 CATS.forEach(c=>{const m=new Set(MED[c.id]);LV[c.id]={e:[],m:[],h:[]};Q[c.id].forEach((_,i)=>LV[c.id][m.has(i)?'m':'e'].push(i));HARD[c.id].forEach(q=>{LV[c.id].h.push(Q[c.id].length);Q[c.id].push(q)})});
 const SEGS=[0,1,2,'wild',3,4,5,'steal'];
-const LIM=20, TLIM=25, MAXQ=2;
+const LIM=20, TLIM=25, MAXQ=3;
 const SEAT=['#ffd23f','#4d8bff','#ff5c9f','#16c7b4','#ff7033','#a77dff'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s);
@@ -726,6 +727,11 @@ function answer(i){
     }else if(!p.chips[st.ci]){p.chips[st.ci]=1;S.gain=st.ci;msg=`You win the ${cat.name} spoke.`}
     else msg='You already hold this spoke, so the points are banked.';
     if(p.streak>=3){pts+=25*(p.streak-2);msg+=` Streak of ${p.streak}!`}
+    if(st.mode!=='music'&&st.mode!=='final'&&!all(p)){
+      if(st.lv==='e')msg+=' Easy answers end your turn.';
+      else if(S.turnQ>=MAXQ)msg+=' That was your third question, so your turn ends.';
+      else msg+=st.lv==='h'?' Hard answer: you pick the next category.':' Medium answer: spin again.';
+    }
     p.pts+=pts;st.pts=pts;st.msg=msg;
   }else{
     p.streak=0;
@@ -743,7 +749,7 @@ function nextInfo(){
     return{label:'Back to the wheel'};
   }
   if(st.mode==='final'&&st.ok)return{label:'See results',bonus:false};
-  if(st.ok&&st.mode!=='final'&&S.turnQ<MAXQ&&!all(p))return{label:'Bonus spin',bonus:true};
+  if(st.ok&&st.mode!=='final'&&st.lv!=='e'&&S.turnQ<MAXQ&&!all(p))return st.lv==='h'?{label:'Pick next category',bonus:'pick'}:{label:'Bonus spin',bonus:'spin'};
   const n=(S.cur+1)%S.players.length;
   if(n===0&&S.max&&S.round>=S.max)return{label:'Finish game',bonus:false};
   return{label:S.players.length>1?`Pass to ${esc(S.players[n].name)}`:'Next round',bonus:false};
@@ -761,7 +767,8 @@ function cont(){
     return render();
   }
   if(st.mode==='final'&&st.ok){S.winner=S.cur;return end('final')}
-  if(nextInfo().bonus){S.stage={t:'spin'};return render()}
+  const nb=nextInfo().bonus;
+  if(nb){S.stage=nb==='pick'?{t:'pick',why:'hard'}:{t:'spin'};return render()}
   next();
 }
 
@@ -803,8 +810,8 @@ function setupHTML(){
   const steps=[
     [CATS[0].c,'places','Spin the wheel to land on a category.'],
     [CATS[1].c,'screen','Answer before the 20-second clock runs out.'],
-    [CATS[2].c,'past','A right answer wins that colour’s spoke and one bonus spin.'],
-    [CATS[3].c,'arts','Choose Easy, Medium or Hard: 100, 150 or 250 points.'],
+    [CATS[2].c,'past','A right answer wins that colour’s spoke.'],
+    [CATS[3].c,'arts','Easy ends your turn, Medium earns a bonus spin, Hard lets you pick next.'],
     ['#ffd23f','screen','Every third round is a music round: name the tune.'],
     ['#ffffff','wild','Wild lets you choose the category.'],
     [CATS[4].c,'steal','Steal: answer right to take a spoke from a rival.'],
@@ -852,12 +859,12 @@ function turnHead(text,tag){
 function stageHTML(){
   const st=S.stage,p=cur(),nm=esc(p.name);
   if(st.t==='spin')return `${turnHead(`${nm}'s turn`,S.turnQ?'Bonus spin':'')}
-    <p class="sub">${S.turnQ?'Right answer! Spin once more.':'Spin to choose a category.'}</p>
+    <p class="sub">${S.turnQ?`Right answer! Question ${S.turnQ+1} of up to ${MAXQ} this turn.`:'Spin to choose a category.'}</p>
     ${wheelBox(S.rot)}
     <button class="big" type="button" id="spinBtn" data-act="spin">Spin</button>
     <p class="hint"><kbd>Space</kbd> to spin · <kbd>1</kbd>–<kbd>4</kbd> to answer</p>`;
-  if(st.t==='pick')return `${turnHead(st.why==='wild'?'Wild!':'Nobody to steal from')}
-      <p class="sub">${nm}, choose any category.</p>${catButtons('pick')}`;
+  if(st.t==='pick')return `${turnHead(st.why==='wild'?'Wild!':st.why==='hard'?'Hard-earned pick':'Nobody to steal from',st.why==='hard'?'Bonus':'')}
+      <p class="sub">${nm}, choose ${st.why==='hard'?'the category for your next question':'any category'}.</p>${catButtons('pick')}`;
   if(st.t==='final'){
     const solo=S.players.length===1;
     return `<div class="bigtok">${hex(p.chips,120)}</div>${turnHead(`${nm} has all six`,'Final')}
@@ -868,8 +875,8 @@ function stageHTML(){
   if(st.t==='howto'){
     const rows=[
       ['#ffd23f','wild','<b>Goal:</b> fill your hexagon with all six coloured spokes, then answer one final question correctly to win.'],
-      [CATS[0].c,'places','<b>Win spokes:</b> spin the wheel and answer a question in that category correctly to earn its spoke. A right answer also gives you one bonus spin.'],
-      [CATS[3].c,'arts','<b>Choose your risk:</b> pick Easy (100), Medium (150) or Hard (250) points. Any level wins the spoke.'+(S.timer?' Fast answers earn up to 50 extra.':'')],
+      [CATS[0].c,'places','<b>Win spokes:</b> spin the wheel and answer a question in that category correctly to earn its spoke.'],
+      [CATS[3].c,'arts',`<b>Choose your risk:</b> any level wins the spoke, but harder ones keep your turn going. <b>Easy</b> (100 pts) ends your turn. <b>Medium</b> (150) earns a bonus spin. <b>Hard</b> (250) lets you pick your next category. Up to ${MAXQ} questions a turn.`+(S.timer?' Fast answers earn up to 50 extra.':'')],
       ['#ffffff','wild','<b>Wild</b> lets you pick any category. <b>Steal</b> lets you take a spoke from a rival if you answer correctly.'],
       [CATS[5].c,'sport','<b>The final:</b> once you hold all six, your rivals choose the category of your final question. Get it right and you win; get it wrong and you try again next turn.'],
       ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, everyone names a tune and answers a music question for 200 points each.']]:[]),
@@ -886,8 +893,8 @@ function stageHTML(){
     <div class="qcard dcard" style="--cc:${c.c}">
       <div class="qhead"><span class="qicon">${ico(c.id)}</span><h3>${c.name}</h3><span class="qtag">${lead}${st.mode==='steal'?'':p.chips[st.ci]?'Points only':'Spoke up for grabs'}</span></div>
       <div class="qbody"><p class="qtext">How brave are you feeling?</p>
-      <div class="diffs">${Object.entries(LEVELS).map(([k,l],i)=>`<button type="button" class="diff d-${k}" data-act="lv" data-v="${k}"><span class="stars">${'<i></i>'.repeat(i+1)}</span><b>${l.name}</b><span class="dp">${l.pts} pts</span><kbd>${i+1}</kbd></button>`).join('')}</div>
-      <p class="hint">A right answer wins the spoke at any level. Harder questions score more points.</p></div>
+      <div class="diffs">${Object.entries(LEVELS).map(([k,l],i)=>`<button type="button" class="diff d-${k}" data-act="lv" data-v="${k}"><span class="stars">${'<i></i>'.repeat(i+1)}</span><b>${l.name}</b><span class="dp">${l.pts} pts</span><span class="perk">${l.perk}</span><kbd>${i+1}</kbd></button>`).join('')}</div>
+      <p class="hint">Any right answer wins the spoke. Harder levels keep your turn going, up to ${MAXQ} questions a turn.${S.turnQ?` This is question ${S.turnQ+1} of ${MAXQ}.`:''}</p></div>
     </div>`;
   }
   if(st.t==='musicIntro'||st.t==='musicTurn'){
