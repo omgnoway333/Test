@@ -66,7 +66,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{background:var(--deep);border:1.5px solid var(--line);font-weight:600}
 .seg button[aria-pressed=true]{background:var(--acc);color:var(--dark);border-color:var(--acc);font-weight:800;box-shadow:0 3px 0 var(--acc2)}
-.players{display:grid;gap:10px}
+.players{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .card .big{width:100%}
 
 /* wheel */
@@ -150,11 +150,27 @@ input[type=text]:focus{border-color:var(--acc)}
 .bigtok{position:relative;display:grid;place-items:center}
 .bigtok::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:repeating-conic-gradient(rgba(255,210,63,.22) 0 10deg,transparent 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%);animation:turn 30s linear infinite}
 
+/* one-screen fit */
+.setup{padding-block:clamp(16px,3vh,40px)}
+.play{padding-top:clamp(10px,2vh,22px);padding-bottom:clamp(14px,2.5vh,32px)}
+.stage{gap:clamp(10px,1.8vh,20px)}
+.wheelbox{width:min(470px,86vw,calc(100vh - 330px));min-width:240px}
+.hwrap{width:min(360px,70vw,calc(100vh - 400px));min-width:200px}
+.hero{gap:clamp(12px,2vh,22px)}
+.card{gap:clamp(12px,2vh,20px)}
+@media(max-width:560px) and (max-height:900px){
+  .stage>.turn:first-child:has(+.qcard){display:none}
+  .qhead{padding:10px 14px}.qicon{width:40px;height:40px}.qicon .ico{width:22px;height:22px}
+  .qbody{gap:14px;padding:16px}.qtext{font-size:19px}.opts{gap:10px}.opt{min-height:52px;padding:8px 12px;font-size:16px}
+  .res{padding:10px 12px;gap:10px}.res .big{min-height:48px;width:100%}
+  .tune{padding:8px 10px;gap:10px}.tune .hint{display:none}.pbtn{min-height:44px}
+  .howto li{padding:8px 12px}.howto p{font-size:14px}
+}
 /* how to win */
-.howto{list-style:none;margin:0;padding:0;display:grid;gap:10px;width:100%;max-width:720px;text-align:left}
-.howto li{display:flex;gap:14px;align-items:center;background:rgba(39,27,77,.92);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:12px 16px;animation:rise .35s cubic-bezier(.2,1.2,.4,1) backwards}
+.howto{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;width:100%;max-width:820px;text-align:left}
+.howto li{display:flex;gap:12px;align-items:center;background:rgba(39,27,77,.92);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:10px 14px;animation:rise .35s cubic-bezier(.2,1.2,.4,1) backwards}
 .howto li:nth-child(2){animation-delay:.05s}.howto li:nth-child(3){animation-delay:.1s}.howto li:nth-child(4){animation-delay:.15s}.howto li:nth-child(5){animation-delay:.2s}.howto li:nth-child(6){animation-delay:.25s}.howto li:nth-child(7){animation-delay:.3s}
-.howto p{margin:0;font-size:16px}
+.howto p{margin:0;font-size:15px;line-height:1.4}
 .howto b{color:var(--acc)}
 /* difficulty */
 .diffs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -186,10 +202,10 @@ input[type=text]:focus{border-color:var(--acc)}
 .mhero .qicon{width:72px;height:72px;background:var(--acc);color:var(--dark)}.mhero .qicon .ico{width:38px;height:38px}
 
 /* over */
-.over{max-width:900px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px);display:grid;gap:26px;justify-items:center;text-align:center}
+.over{max-width:960px;margin:auto;padding:clamp(16px,3vh,48px) max(4vw,16px);display:grid;gap:clamp(12px,2.2vh,24px);justify-items:center;text-align:center}
 .over h1{font-size:clamp(36px,6vw,58px);font-weight:900}
 .over h1 span{color:var(--acc)}
-.rank{width:100%;display:grid;gap:10px;text-align:left}
+.rank{width:100%;display:grid;gap:10px;text-align:left;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .rank .pl{grid-template-columns:34px 58px minmax(0,1fr) auto}
 .rank .pl:first-child{border-color:var(--acc)}
 .pos{font:900 20px Unbounded,sans-serif;color:var(--mut)}
@@ -201,7 +217,9 @@ input[type=text]:focus{border-color:var(--acc)}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
 @media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.board{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.board h3{grid-column:1/-1}.pl{grid-template-columns:42px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.pl .tok{width:42px;height:42px}.pts{font-size:15px}}
-@media(max-width:560px){.diffs{gap:8px}.diff{min-height:128px;padding:16px 6px 12px}.diff b{font-size:16px}.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
+@media(max-width:860px){.board{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:2px}.board h3{display:none}.board .pl{flex:1 0 132px;grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board .pl .tok{width:34px;height:34px}.board .pl small{display:none}.board .pl .pts{grid-column:2;text-align:left;font-size:14px}.board .pl .pts small{display:inline;margin-left:3px}}
+@media(max-width:860px){.hero{grid-template-columns:clamp(110px,22vw,170px) minmax(0,1fr);align-items:center;gap:14px 20px}.hero .hwrap{width:100%;min-width:0;grid-row:span 2}.hero h1{font-size:clamp(24px,4.5vw,36px)}}
+@media(max-width:560px){.hero p{font-size:14px}.prow{grid-template-columns:34px minmax(0,1fr) 44px}.seat{width:32px;height:32px}.turn h2{font-size:24px}.wheelbox{width:min(86vw,calc(100vh - 300px))}.diffs{gap:8px}.diff{min-height:128px;padding:16px 6px 12px}.diff b{font-size:16px}.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#confetti{display:none}}
 </style>
 </head>
@@ -807,22 +825,11 @@ function setupHTML(){
     <input type="text" id="pname${i}" data-i="${i}" value="${esc(n)}" maxlength="18" aria-label="Player ${i+1} name">
     <button class="x" type="button" data-act="rm" data-i="${i}" aria-label="Remove player ${i+1}" ${st.names.length<2?'disabled':''}>×</button></div>`).join('');
   const rb=[[6,'6 rounds'],[10,'10 rounds'],[15,'15 rounds'],[0,'No limit']].map(([v,l])=>`<button type="button" data-act="max" data-v="${v}" aria-pressed="${st.max===v}">${l}</button>`).join('');
-  const steps=[
-    [CATS[0].c,'places','Spin the wheel to land on a category.'],
-    [CATS[1].c,'screen','Answer before the 20-second clock runs out.'],
-    [CATS[2].c,'past','A right answer wins that colour’s spoke.'],
-    [CATS[3].c,'arts','Easy ends your turn, Medium earns a bonus spin, Hard lets you pick next.'],
-    ['#ffd23f','screen','Every third round is a music round: name the tune.'],
-    ['#ffffff','wild','Wild lets you choose the category.'],
-    [CATS[4].c,'steal','Steal: answer right to take a spoke from a rival.'],
-    [CATS[5].c,'sport','Fill all six, then your rivals pick your final question.']
-  ].map(([c,k,t])=>`<li><span class="coin" style="background:${c}">${ico(k)}</span>${t}</li>`).join('');
   return `<div class="setup">
     <section class="hero">
       <div class="hwrap">${wheelBox(0)}</div>
       <h1>Spin, answer <span>and fill your hexagon</span></h1>
-      <p>A round-based trivia game for 1 to 6 players on one screen. Six categories, ${Object.values(Q).reduce((a,b)=>a+b.length,0)} questions, one winner.</p>
-      <ul class="steps">${steps}</ul>
+      <p>A round-based trivia game for 1 to 6 players on one screen. Six categories, a music round, ${Object.values(Q).reduce((a,b)=>a+b.length,0)} questions, one winner.</p>
     </section>
     <form class="card" id="setupForm">
       <h2>Who's playing?</h2>
@@ -874,15 +881,16 @@ function stageHTML(){
     <div class="vics">${victims().map(v=>`<button type="button" class="vic" data-act="vic" data-i="${v.i}">${hex(v.p.chips,58)}<span><b>${esc(v.p.name)}</b><br><small class="mut">Could lose: ${v.can.map(k=>CATS[k].name).join(', ')}</small></span><span class="pts">${v.p.pts}</span></button>`).join('')}</div>`;
   if(st.t==='howto'){
     const rows=[
-      ['#ffd23f','wild','<b>Goal:</b> fill your hexagon with all six coloured spokes, then answer one final question correctly to win.'],
-      [CATS[0].c,'places','<b>Win spokes:</b> spin the wheel and answer a question in that category correctly to earn its spoke.'],
-      [CATS[3].c,'arts',`<b>Choose your risk:</b> any level wins the spoke, but harder ones keep your turn going. <b>Easy</b> (100 pts) ends your turn. <b>Medium</b> (150) earns a bonus spin. <b>Hard</b> (250) lets you pick your next category. Up to ${MAXQ} questions a turn.`+(S.timer?' Fast answers earn up to 50 extra.':'')],
-      ['#ffffff','wild','<b>Wild</b> lets you pick any category. <b>Steal</b> lets you take a spoke from a rival if you answer correctly.'],
-      [CATS[5].c,'sport','<b>The final:</b> once you hold all six, your rivals choose the category of your final question. Get it right and you win; get it wrong and you try again next turn.'],
-      ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, everyone names a tune and answers a music question for 200 points each.']]:[]),
-      ...(S.max?[[CATS[2].c,'past',`<b>Out of time?</b> If nobody wins within ${S.max} rounds, the player with the most spokes wins. Points break a tie.`]]:[])
+      ['#ffd23f','wild','<b>Goal:</b> fill all six spokes of your hexagon, then answer a final question to win.'],
+      [CATS[0].c,'places','<b>Win spokes:</b> answer correctly in a category to earn its spoke.'],
+      [CATS[3].c,'arts',`<b>Choose your risk:</b> Easy (100) ends your turn, Medium (150) earns a bonus spin, Hard (250) lets you pick your next category. Max ${MAXQ} questions a turn.`],
+      ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke.'],
+      [CATS[5].c,'sport','<b>The final:</b> rivals pick the category. Miss it and you retry next turn.'],
+      ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, name a tune and answer a music question, 200 points each.']]:[]),
+      ...(S.max?[[CATS[2].c,'past',`<b>Out of time?</b> After ${S.max} rounds, most spokes wins. Points break a tie.`]]:[]),
+      ...(S.timer?[[CATS[1].c,'screen','<b>Be quick:</b> 20 seconds a question. Faster answers earn up to 50 extra points.']]:[])
     ];
-    return `<div class="bigtok">${hex([1,1,1,1,1,1],84)}</div>${turnHead('How to win')}
+    return `<div class="turn"><span class="bigtok">${hex([1,1,1,1,1,1],56)}</span><h2>How to win</h2></div>
       <ol class="howto">${rows.map(([c,k,t])=>`<li><span class="coin" style="background:${c}">${ico(k)}</span><p>${t}</p></li>`).join('')}</ol>
       <button class="big" type="button" id="contBtn" data-act="begin">${S.players.length>1?`${esc(S.players[0].name)} spins first`:"Let's play"}</button>`;
   }
@@ -932,7 +940,7 @@ function overHTML(){
   const r=ranking(),w=r[0].p;
   const reason=S.why==='final'?'Filled the hexagon and answered the final question.':`Most spokes after ${S.max} rounds${r[1]&&count(r[1].p)===count(w)?', ahead on points':''}.`;
   return `<div class="over">
-    <div class="bigtok">${hex(w.chips,160)}</div>
+    <div class="bigtok">${hex(w.chips,110)}</div>
     <h1><span>${esc(w.name)}</span> wins</h1>
     <p class="mut" style="margin:0;font-size:18px">${reason}</p>
     <div class="rank">${r.map((x,k)=>`<div class="pl"><span class="pos">${k+1}</span>${hex(x.p.chips,58)}
@@ -958,10 +966,25 @@ function render(){
   if(S.phase==='play'&&S.stage.t==='q'){
     const st=S.stage;
     if(!st.done){startTimer();if(st.kind==='tune'&&!st.played){st.played=true;playTune(st.ti);const pb=$('[data-act=play]');if(pb)pb.lastChild.textContent='Replay tune'}}
-    else $('#contBtn')?.focus();
+    else $('#contBtn')?.focus({preventScroll:true});
   }
   save();
+  fit();
 }
+
+function fit(){
+  const el=$('#app').firstElementChild;if(!el)return;
+  el.style.zoom='';
+  const avail=innerHeight-$('.bar').offsetHeight-2;
+  let z=1;
+  for(let i=0;i<4;i++){
+    const h=el.getBoundingClientRect().height;
+    if(h<=avail+1||z<=.6)break;
+    z=Math.max(.6,z*avail/h*.995);el.style.zoom=z.toFixed(3);
+  }
+}
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,80)});
+document.fonts?.ready?.then(()=>fit());
 
 function save(){try{localStorage.setItem('sixspokes',JSON.stringify(S))}catch(e){}}
 function names(){return S.players?S.players.map(p=>p.name):S.setup.names}
