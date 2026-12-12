@@ -167,6 +167,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .sdd i.y{background:var(--good);border-color:var(--good)}.sdd i.n{background:var(--bad);border-color:var(--bad)}
 .sdx{justify-self:center;font:800 11px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
 .sdh{max-width:620px}
+.stest{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.stest .ghost{min-height:40px;padding:0 16px}.stest span{font-size:13px}
 .lifes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lbl2{font:800 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-right:2px}
 .lbl2 b{color:var(--acc)}
@@ -575,7 +576,7 @@ const pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2
 let qKey=null, S, tm=null, spinning=false, armed=0, ac=null, bus=null, eqT=null;
 const NOTE={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 function freq(n){const m=/^([A-G])(#|b)?(\d)$/.exec(n);if(!m)return 0;const mid=12*(+m[3]+1)+NOTE[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*2**((mid-69)/12)}
-function stopTune(){if(bus){try{bus.gain.cancelScheduledValues(0);bus.gain.value=0;bus.disconnect()}catch(e){}bus=null}clearTimeout(eqT);document.getElementById('eq')?.classList.remove('on')}
+function stopTune(){if(typeof media!=='undefined'&&media.fx&&!media.fx.paused&&media.fx.dataset.src!==SIL)media.fx.pause();if(bus){try{bus.gain.cancelScheduledValues(0);bus.gain.value=0;bus.disconnect()}catch(e){}bus=null}clearTimeout(eqT);document.getElementById('eq')?.classList.remove('on')}
 /* ---------- background music: original loop, synthesised live ---------- */
 const BPM=132,EIGHTH=60/BPM/2;
 const CH={C:['C4','E4','G4'],Am:['A3','C4','E4'],F:['F3','A3','C4'],G:['G3','B3','D4'],Dm:['D4','F4','A4']};
@@ -598,24 +599,62 @@ function getAC(){
   }catch(e){return null}
 }
 const APPLE_TOUCH=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
-let sil=null;
-function silentLoop(on){
-  if(!APPLE_TOUCH)return;
-  try{
-    if(on){
-      if(!sil){
-        const n=4000,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
-        w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
-        v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-        let bin='';b.forEach(x=>bin+=String.fromCharCode(x));
-        sil=new Audio('data:audio/wav;base64,'+btoa(bin));sil.loop=true;sil.setAttribute('playsinline','');sil.preload='auto';
-      }
-      if(sil.paused)sil.play().catch(()=>{});
-    }else if(sil&&!sil.paused)sil.pause();
-  }catch(e){}
+// iPhone/iPad (incl. the Claude app): play pre-rendered audio through <audio> elements, the most reliable route there
+const MEDIA=APPLE_TOUCH;
+const media={bgm:null,fx:null,bgmURL:null,chimeURL:null,tunes:{},unlocked:false,blocked:true,err:''};
+function wavURL(data,sr){
+  const n=data.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++)v.setInt16(44+i*2,Math.max(-1,Math.min(1,data[i]))*32767,true);
+  return URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
 }
+const SIL=(()=>{const z=new Float32Array(4000);try{return wavURL(z,8000)}catch(e){return ''}})();
+function offline(sec,fn){
+  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!O)return Promise.reject(new Error('no offline audio'));
+  const sr=22050,oc=new O(1,Math.ceil(sr*sec),sr),sa=ac,sg=bgm.gain;
+  ac=oc;try{fn(oc)}finally{ac=sa;bgm.gain=sg}
+  return new Promise((res,rej)=>{oc.oncomplete=e=>res(e.renderedBuffer);try{const pr=oc.startRendering();if(pr&&pr.then)pr.then(res,rej)}catch(e){rej(e)}});
+}
+async function renderBgm(){
+  const L=64*EIGHTH,buf=await offline(L+1,oc=>{bgm.gain=oc.createGain();bgm.gain.gain.value=.24;bgm.gain.connect(oc.destination);for(let st=0;st<64;st++)bgmStep(st,st*EIGHTH+.002)});
+  const d=buf.getChannelData(0),n=Math.round(L*buf.sampleRate),out=d.slice(0,n);
+  for(let i=0;i+n<d.length;i++)out[i]+=d[n+i];
+  return wavURL(out,buf.sampleRate);
+}
+async function renderTune(ti){
+  if(media.tunes[ti])return media.tunes[ti];
+  let len=.2;TUNES[ti][2].split(/\s+/).forEach(tok=>{const d=tok.split('*')[1];len+=(d?+d:1)*60/TUNES[ti][1]});
+  const buf=await offline(len+.3,oc=>{const g=oc.createGain();g.gain.value=.9;g.connect(oc.destination);schedTune(oc,g,ti,.05)});
+  return media.tunes[ti]={url:wavURL(buf.getChannelData(0),buf.sampleRate),len};
+}
+async function renderFanfare(){
+  const buf=await offline(2.4,oc=>{const g=oc.createGain();g.gain.value=.22;g.connect(oc.destination);schedFanfare(g,.05)});
+  return wavURL(buf.getChannelData(0),buf.sampleRate);
+}
+function mEl(loop){const a=new Audio();a.setAttribute('playsinline','');a.setAttribute('webkit-playsinline','');a.preload='auto';a.loop=!!loop;return a}
+function mPlay(el,src){
+  if(src&&el.dataset.src!==src){el.src=src;el.dataset.src=src}
+  try{const pr=el.play();if(pr&&pr.then)pr.then(()=>{if(el===media.bgm||el.dataset.src!==SIL){media.blocked=false;media.err=''}musBtn()},e=>{if(e&&e.name==='AbortError')return;media.err=e.name||'error';if(el===media.bgm)media.blocked=true;musBtn()})}catch(e){media.err=e.name||'error'}
+}
+function unlockMedia(){
+  if(!MEDIA)return;
+  if(!media.bgm){media.bgm=mEl(true);media.fx=mEl(false)}
+  if(!media.unlocked){
+    media.unlocked=true;
+    mPlay(media.fx,SIL);
+    if(!(bgm.on&&S&&S.phase==='play'))mPlay(media.bgm,SIL);
+  }
+}
+function bgmSyncMedia(on,vol){
+  if(!media.bgm)return;
+  if(on){mPlay(media.bgm,media.bgmURL||SIL);try{media.bgm.volume=Math.min(1,vol/.24)}catch(e){}}
+  else if(!media.bgm.paused){media.bgm.pause()}
+  musBtn();
+}
+function silentLoop(){}
 function unlockAudio(){
-  if(bgm.on||(typeof S!=='undefined'&&S&&S.mq))silentLoop(true);
+  unlockMedia();
   const c=getAC();if(!c)return;
   if(c.state!=='running'){
     c.resume().catch(()=>{});
@@ -667,6 +706,10 @@ function bgmStop(){
   const g=bgm.gain;g.gain.setTargetAtTime(0,ac.currentTime,.1);setTimeout(()=>{try{g.disconnect()}catch(e){}},600);
 }
 function bgmSync(){
+  if(MEDIA){
+    const st=S.stage||{},on=bgm.on&&S.phase==='play'&&!S.mq&&st.kind!=='tune';
+    bgmSyncMedia(on,(st.t==='q'&&!st.done)?.12:.24);return;
+  }
   const want=bgm.on&&S.phase==='play';
   if(!want){bgmStop();return}
   bgmStart();if(!bgm.playing)return;
@@ -674,40 +717,58 @@ function bgmSync(){
   bgm.target=S.mq||st.kind==='tune'?0:(st.t==='q'&&!st.done)?.12:.24;
   bgm.gain.gain.setTargetAtTime(bgm.target,ac.currentTime,.25);
 }
-function fanfare(){
-  if(!bgm.on||!getAC())return;
-  ac.resume().catch(()=>{});
-  const out=ac.createGain();out.gain.value=.22;out.connect(ac.destination);
-  const t=ac.currentTime+.05,b=.13;
+function schedFanfare(out,t){
+  const b=.13;
   ['G4','C5','E5','G5'].forEach((n,i)=>tone(freq(n),t+i*b,b*1.2,'triangle',.5,0,out));
   ['C5','E5','G5','C6'].forEach(n=>{tone(freq(n),t+4*b,1.4,'triangle',.3,0,out);tone(freq(n),t+4*b,1.1,'square',.05,2600,out)});
+}
+function fanfare(){
+  if(!bgm.on)return;
+  if(MEDIA){if(media.fx)renderFanfare().then(u=>mPlay(media.fx,u)).catch(()=>{});return}
+  if(!getAC())return;
+  ac.resume().catch(()=>{});
+  const out=ac.createGain();out.gain.value=.22;out.connect(ac.destination);
+  schedFanfare(out,ac.currentTime+.05);
   setTimeout(()=>{try{out.disconnect()}catch(e){}},2600);
 }
 function musBtn(){
-  const b=$('#musBtn');b.setAttribute('aria-pressed',bgm.on);const need=bgm.on&&(!ac||ac.state!=='running');b.classList.toggle('need',need);b.title=need?'Tap anywhere to start the music':bgm.on?'Music on':'Music off';
+  const b=$('#musBtn');b.setAttribute('aria-pressed',bgm.on);const need=bgm.on&&(MEDIA?media.blocked&&typeof S!=='undefined'&&S&&S.phase==='play':(!ac||ac.state!=='running'));b.classList.toggle('need',need);b.title=need?'Tap anywhere to start the music':bgm.on?'Music on':'Music off';
   b.innerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${bgm.on?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`;
 }
 
 function playTune(ti){
-  stopTune();silentLoop(true);
+  stopTune();
+  if(MEDIA){
+    unlockMedia();
+    renderTune(ti).then(r=>{
+      if(S.stage.ti!==ti)return;
+      mPlay(media.fx,r.url);
+      const eq=document.getElementById('eq');if(eq)eq.classList.add('on');
+      eqT=setTimeout(()=>document.getElementById('eq')?.classList.remove('on'),r.len*1000);
+    }).catch(e=>{media.err=e.message});
+    return;
+  }
   if(!getAC())return;ac.resume().catch(()=>{});
-  const [,tempo,notes]=TUNES[ti],spb=60/tempo;
   bus=ac.createGain();bus.gain.value=.9;bus.connect(ac.destination);
-  let t=ac.currentTime+.06;const t0=t;
+  const t0=ac.currentTime+.06,t=schedTune(ac,bus,ti,t0);
+  const eq=document.getElementById('eq');if(eq)eq.classList.add('on');
+  eqT=setTimeout(()=>document.getElementById('eq')?.classList.remove('on'),(t-t0)*1000);
+}
+function schedTune(c,dest,ti,t){
+  const [,tempo,notes]=TUNES[ti],spb=60/tempo;
   notes.split(/\s+/).forEach(tok=>{
     const [n,d]=tok.split('*'),dur=(d?+d:1)*spb,f=freq(n);
     if(f){
       [['triangle',.32,1],['sine',.12,2]].forEach(([type,vol,mul])=>{
-        const o=ac.createOscillator(),g=ac.createGain();
+        const o=c.createOscillator(),g=c.createGain();
         o.type=type;o.frequency.value=f*mul;
         g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+Math.max(.12,dur*.95));
-        o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur);
+        o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur);
       });
     }
     t+=dur;
   });
-  const eq=document.getElementById('eq');if(eq)eq.classList.add('on');
-  eqT=setTimeout(()=>document.getElementById('eq')?.classList.remove('on'),(t-t0)*1000);
+  return t;
 }
 
 function fresh(names){return{phase:'setup',setup:{names:names||['Player 1','Player 2'],max:10,timer:true}}}
@@ -1081,6 +1142,7 @@ function setupHTML(){
       <div><div class="lbl">Music round</div><div class="seg">
         <button type="button" data-act="music" data-v="1" aria-pressed="${st.music!==false}">Every third round</button>
         <button type="button" data-act="music" data-v="0" aria-pressed="${st.music===false}">Off</button></div></div>
+      <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span></div>
       <button class="big" type="submit">Start game</button>
     </form>
   </div>`;
@@ -1312,6 +1374,7 @@ app.addEventListener('click',e=>{
   else if(act==='bopen'){bOpen=true;render()}
   else if(act==='bclose'){bOpen=false;render()}
   else if(act==='sdgo')askSd();
+  else if(act==='stest')soundTest();
   else if(act==='begin'){turnStart();render()}
   else if(act==='life')useLife(b.dataset.v);
   else if(act==='play'){const st=S.stage;if(st.kind==='tune'&&!st.done){st.played=true;playTune(st.ti);b.lastChild.textContent='Replay tune'}}
@@ -1370,6 +1433,25 @@ function boot(data){
     if(S.stage.t==='q'&&!S.stage.done&&S.timer)S.stage.left=Math.max(S.stage.left,5);
   }
   render();
+  if(MEDIA&&!media.bgmURL){
+    renderBgm().then(u=>{media.bgmURL=u;bgmSync()}).catch(e=>{media.err='render: '+(e.message||e)});
+    offline(1,oc=>{const g=oc.createGain();g.gain.value=.3;g.connect(oc.destination);['C5','E5','G5','C6'].forEach((n,i)=>tone(freq(n),.05+i*.12,.5,'triangle',.6,0,g))}).then(b=>{media.chimeURL=wavURL(b.getChannelData(0),b.sampleRate)}).catch(()=>{});
+  }
+}
+function soundTest(){
+  const out=$('#stestMsg');const say=t=>{if(out)out.textContent=t};
+  if(MEDIA){
+    unlockMedia();
+    if(!media.chimeURL){say('Still preparing sound, try again in a second.');return}
+    mPlay(media.fx,media.chimeURL);
+    setTimeout(()=>say(media.err?`Sound was blocked (${media.err}).`:'Played a chime (media player). Nothing? Check the volume and Silent Mode.'),600);
+    return;
+  }
+  const c=getAC();if(!c){say('This browser has no Web Audio.');return}
+  c.resume().catch(()=>{});
+  const g=c.createGain();g.gain.value=.3;g.connect(c.destination);
+  ['C5','E5','G5','C6'].forEach((n,i)=>tone(freq(n),c.currentTime+.05+i*.12,.5,'triangle',.6,0,g));
+  setTimeout(()=>say(`Played a chime (web audio, ${c.state}). Nothing? Check the volume.`),600);
 }
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
