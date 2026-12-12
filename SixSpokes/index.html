@@ -987,6 +987,7 @@ function answer(i){
     }else if(!p.chips[st.ci]){p.chips[st.ci]=1;S.gain=st.ci;msg=`You win the ${cat.name.replace(/^the /i,"")} spoke.`}
     else msg='You already hold this spoke, so the points are banked.';
     if(p.streak>=3){pts+=25*(p.streak-2);msg+=` Streak of ${p.streak}!`}
+    if(st.mode!=='music'&&st.mode!=='final'&&all(p))msg+=' That’s all six! Go straight to your final question.';
     if(st.mode!=='music'&&st.mode!=='final'&&!all(p)){
       if(st.lv==='e')msg+=' Easy answers end your turn.';
       else if(S.turnQ>=MAXQ){
@@ -1075,6 +1076,7 @@ function nextInfo(){
     return{label:'Back to the wheel'};
   }
   if(st.mode==='final'&&st.ok)return{label:'See results',bonus:false};
+  if(st.ok&&st.mode!=='final'&&all(p))return{label:'Go for the final',bonus:'final'};
   if(st.ok&&st.mode!=='final'&&st.lv!=='e'&&S.turnQ<MAXQ&&!all(p))return st.lv==='h'?{label:'Pick next category',bonus:'pick'}:{label:'Bonus spin',bonus:'spin'};
   const n=(S.cur+1)%S.players.length;
   if(n===0&&S.max&&S.round>=S.max)return{label:S.players.length>1?'On to the showdown':'Finish game',bonus:false};
@@ -1095,7 +1097,7 @@ function cont(){
   }
   if(st.mode==='final'&&st.ok){S.winner=S.cur;return end('final')}
   const nb=nextInfo().bonus;
-  if(nb){S.stage=nb==='pick'?{t:'pick',why:'hard'}:{t:'spin'};return render()}
+  if(nb){S.stage=nb==='final'?{t:'final'}:nb==='pick'?{t:'pick',why:'hard'}:{t:'spin'};return render()}
   next();
 }
 
@@ -1254,7 +1256,7 @@ function stageHTML(){
       [CATS[3].c,'arts',`<b>Choose your risk:</b> Easy (100) ends your turn, Medium (150) earns a bonus spin, Hard (250) lets you pick your next category. Max ${MAXQ} questions a turn; on the last one, Medium earns a free lifeline and Hard a head start next turn.`],
       ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300), Swap question (250) or +30 seconds (150). One lifeline per round.'],
       ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke, once per round.'],
-      [CATS[5].c,'sport','<b>The final:</b> rivals pick the category. Miss it and you retry next turn.'],
+      [CATS[5].c,'sport','<b>The final:</b> fill your sixth spoke and go straight to a final question; rivals pick the category. Miss it and you retry next turn.'],
       ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, name a tune and answer a music question, 200 points each.']]:[]),
       ...(S.max?[[CATS[2].c,'past',`<b>Out of time?</b> After ${S.max} rounds${S.players.length>1?', the top two (most spokes, then points) play a best-of-5 showdown':', most spokes wins'}.`]]:[]),
       ...(S.timer?[[CATS[1].c,'screen','<b>Be quick:</b> 1 minute a question. Faster answers earn up to 50 extra points.']]:[])
