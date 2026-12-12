@@ -281,6 +281,51 @@ input[type=text]:focus{border-color:var(--acc)}
 @media(max-width:860px){.hero{grid-template-columns:clamp(110px,22vw,170px) minmax(0,1fr);align-items:center;gap:14px 20px}.hero .hwrap{width:100%;min-width:0;grid-row:span 2}.hero h1{font-size:clamp(24px,4.5vw,36px)}}
 @media(max-width:560px){.lifes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{font-size:14px}.prow{grid-template-columns:34px minmax(0,1fr) 44px}.seat{width:32px;height:32px}.turn h2{font-size:24px}.wheelbox{width:min(86vw,calc(100vh - 300px))}.diffs{gap:8px}.diff{min-height:128px;padding:16px 6px 12px}.diff b{font-size:16px}.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#confetti{display:none}}
+
+/* ===== stage look: textures, gloss and game-show lights ===== */
+body{display:flex;flex-direction:column}
+#app{flex:1 0 auto;display:flex;flex-direction:column}
+#app>*{width:100%;margin-block:auto}
+.play{align-items:center}
+#bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
+.bar{background:linear-gradient(180deg,rgba(24,14,52,.94),rgba(18,11,40,.82));border-bottom:0;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:10px;background:radial-gradient(circle,#fff6cf 0 1.8px,rgba(255,210,63,.55) 2.6px,rgba(255,210,63,0) 5px) 6px 50%/24px 10px repeat-x;pointer-events:none}
+.logo svg{filter:drop-shadow(0 2px 6px rgba(255,210,63,.35))}
+.card,.qcard,.ovc{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0L28 8.1V24.3L14 32.3L0 24.3V8.1Z M14 32.3V48.5' fill='none' stroke='%23fff' stroke-opacity='.045' stroke-width='1.2'/%3E%3C/svg%3E"),linear-gradient(180deg,#30225f,#231846 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(255,255,255,.07),0 30px 70px rgba(0,0,0,.45)}
+.qhead{background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 16px,rgba(255,255,255,0) 16px 32px),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)),var(--cc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.qicon{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 4px rgba(255,255,255,.35)}
+.track{background:#0d0820;box-shadow:inset 0 2px 3px rgba(0,0,0,.5)}
+#tbar{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--cc)}
+#tbar.low{background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 60%),var(--bad)}
+.qtext{text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.opt{background:linear-gradient(180deg,#3f2f80,#2b1f5f);border:2px solid rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 5px 0 #140c2e,0 10px 20px rgba(0,0,0,.28)}
+@media(hover:hover) and (pointer:fine){body:not(.still) .opt:not(:disabled):hover{background:linear-gradient(180deg,#4a3896,#33256f);border-color:var(--cc)}}
+.opt:not(:disabled):active{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 1px 0 #140c2e}
+.opt kbd{width:36px;height:32px;border-radius:0;clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 55%),var(--cc)}
+.opt.ok{background:linear-gradient(180deg,#2ad88f,#119a5e);border-color:#7dffc4;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 5px 0 #0b6a40,0 0 0 4px rgba(24,184,116,.28),0 0 34px rgba(24,184,116,.55)}
+.opt.bad{background:linear-gradient(180deg,#ff5a75,#d22a49);border-color:#ffb0bd;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 5px 0 #8f1a31,0 0 26px rgba(239,62,92,.45)}
+.opt.ok kbd,.opt.bad kbd{background:#fff}
+.res{background:linear-gradient(180deg,#160e33,#0f0926);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,210,63,.12)}
+.burst{background:linear-gradient(180deg,#fff0a8,#ffd23f 50%,#f0b400);box-shadow:0 3px 0 var(--acc2),0 0 18px rgba(255,210,63,.45)}
+.big{background:linear-gradient(180deg,#ffe98f,#ffd23f 45%,#f7bf16);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 0 var(--acc2),0 0 0 3px rgba(255,210,63,.18),0 14px 30px rgba(0,0,0,.4)}
+.big:hover{background:linear-gradient(180deg,#fff2b5,#ffdc5e 45%,#ffc928)}
+.pbtn,.bbtn{background:linear-gradient(180deg,#ffe98f,#ffd23f 45%,#f7bf16)}
+.gboard{background:radial-gradient(circle at 50% 45%,rgba(255,210,63,.1),rgba(255,210,63,0) 60%),rgba(16,10,36,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 40px rgba(0,0,0,.35)}
+.pl{background:linear-gradient(180deg,rgba(52,37,102,.95),rgba(34,24,70,.95));box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px rgba(0,0,0,.25)}
+.pl.on{background:linear-gradient(180deg,rgba(70,52,130,.98),rgba(40,28,82,.98));box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 4px rgba(255,210,63,.18),0 0 30px rgba(255,210,63,.22),0 12px 30px rgba(0,0,0,.3)}
+.pts{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.board h3,.lbl2{color:#e8defe}
+.turn h2,.over h1,.hero h1{text-shadow:0 4px 0 rgba(0,0,0,.28),0 0 30px rgba(255,210,63,.12)}
+.diff,.cat{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.12),0 6px 0 rgba(0,0,0,.4),0 14px 26px rgba(0,0,0,.3)}
+.diff{background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0) 50%)}
+.cat{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%)}
+.life{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#ffe98f,#ffd23f 50%,#f7bf16)}
+.steps li,.howto li,.sdrow{background:linear-gradient(180deg,rgba(52,37,102,.94),rgba(34,24,70,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.09)}
+.wheelbox::after{background:radial-gradient(ellipse,rgba(5,2,15,.75),rgba(5,2,15,0) 70%);bottom:-8%;height:12%}
+.wheelbox::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(circle,rgba(255,210,63,.2),rgba(255,210,63,0) 65%);z-index:-1}
+@media(prefers-reduced-motion:reduce){#bg .bulb{animation:none}}
+@media(max-width:860px){.hero .hwrap .wheelbox{min-width:0}}
 </style>
 </head>
 <body>
@@ -869,18 +914,40 @@ function wheelBox(rot){
 
 function backdrop(){
   const W=1000,H=700;
-  let hexes='';
-  const spots=[[80,140,40,0],[900,110,56,1],[150,560,34,2],[860,600,46,3],[500,660,28,4],[60,380,22,5],[950,380,26,0],[300,60,20,1],[700,50,24,4]];
-  spots.forEach(([x,y,r,c],i)=>{const p=Array.from({length:6},(_,k)=>[x+r*Math.sin(rad(k*60)),y-r*Math.cos(rad(k*60))].map(v=>v.toFixed(1)).join(' ')).join(' ');hexes+=`<polygon points="${p}" fill="none" stroke="${CATS[c].c}" stroke-width="3" opacity=".22" transform="rotate(${i*13} ${x} ${y})"/>`});
+  // soft coloured stage-light bokeh
+  const glows=[[90,250,120,0],[910,230,130,1],[230,520,90,2],[780,540,110,3],[500,170,150,4],[640,420,80,5]];
+  let bok='';glows.forEach(([x,y,r,c],i)=>{bok+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#gl${c})"/>`});
+  let gdefs=CATS.map((c,i)=>`<radialGradient id="gl${i}"><stop offset="0" stop-color="${c.c}" stop-opacity=".22"/><stop offset="1" stop-color="${c.c}" stop-opacity="0"/></radialGradient>`).join('');
+  // a few hexagon outlines, the game's motif
+  let hexes='';[[150,150,38,0],[860,140,48,1],[110,470,30,2],[900,470,36,3]].forEach(([x,y,r,c],i)=>{const p=Array.from({length:6},(_,k)=>[x+r*Math.sin(rad(k*60)),y-r*Math.cos(rad(k*60))].map(v=>v.toFixed(1)).join(' ')).join(' ');hexes+=`<polygon points="${p}" fill="none" stroke="${CATS[c].c}" stroke-width="3" opacity=".18" transform="rotate(${i*13} ${x} ${y})"/>`});
   let stars='';
-  for(let i=0;i<40;i++){const x=(i*137.5)%W,y=(i*89.3)%H;stars+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1+(i%3)*.6}" fill="#fff" style="animation-delay:${(i%7)*.4}s"/>`}
+  for(let i=0;i<34;i++){const x=120+(i*137.5)%760,y=40+(i*89.3)%420;stars+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1+(i%3)*.55}" fill="#fff" style="animation-delay:${(i%7)*.4}s"/>`}
+  // footlights along the front of the stage
+  let feet='';for(let i=0;i<15;i++){const t=i/14,x=110+t*780,y=628+Math.pow((t-.5)*2,2)*26;feet+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="url(#fl)"/><circle class="${i%2?'bulb b2':'bulb'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#fff3c4"/>`}
+  // curtain swag (left), mirrored for the right
+  const cur=`<path d="M-10 -10H104C92 120 74 250 80 360C84 420 98 455 108 480C84 505 56 560 34 640L-10 700Z" fill="url(#fold)"/><path d="M-10 -10H104C92 120 74 250 80 360C84 420 98 455 108 480C84 505 56 560 34 640L-10 700Z" fill="url(#shade)"/><ellipse cx="94" cy="468" rx="13" ry="7" fill="#e9a800" transform="rotate(-25 94 468)"/><ellipse cx="92" cy="466" rx="8" ry="3" fill="#fff0a8" opacity=".7" transform="rotate(-25 92 466)"/>`;
+  let scal='';for(let i=0;i<10;i++){const x=i*100;scal+=`<path d="M${x} 60Q${x+50} 120 ${x+100} 60" fill="#4a0e36"/><path d="M${x+4} 66Q${x+50} 116 ${x+96} 66" fill="none" stroke="#ffd23f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`}
   return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <polygon points="120,-20 200,-20 520,${H} 260,${H}" fill="url(#beam)"/>
-    <polygon points="800,-20 880,-20 740,${H} 480,${H}" fill="url(#beam)"/>
-    <polygon points="470,-20 530,-20 640,${H} 360,${H}" fill="url(#beam)" opacity=".6"/>
-    <ellipse cx="500" cy="${H+40}" rx="560" ry="120" fill="#0e0822" opacity=".7"/>
-    ${hexes}${stars}</svg>`;
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="30" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#3b0a2b"/><stop offset=".45" stop-color="#8a1c5c"/><stop offset=".6" stop-color="#a4286d"/><stop offset="1" stop-color="#3b0a2b"/></linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12082a" stop-opacity=".1"/><stop offset=".7" stop-color="#12082a" stop-opacity=".35"/><stop offset="1" stop-color="#12082a" stop-opacity=".75"/></linearGradient>
+    <linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0720"/><stop offset="1" stop-color="#6d1549"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2678"/><stop offset=".35" stop-color="#1d1245"/><stop offset="1" stop-color="#0b0620"/></linearGradient>
+    <radialGradient id="sheen" cx=".5" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fl"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
+    ${gdefs}</defs>
+    ${bok}
+    <polygon points="140,-20 220,-20 520,${H} 270,${H}" fill="url(#beam)"/>
+    <polygon points="780,-20 860,-20 730,${H} 480,${H}" fill="url(#beam)"/>
+    <polygon points="470,-20 530,-20 640,${H} 360,${H}" fill="url(#beam)" opacity=".55"/>
+    ${hexes}${stars}
+    <path d="M-40 ${H}L60 630Q500 596 940 630L1040 ${H}Z" fill="url(#floor)"/>
+    <ellipse cx="500" cy="664" rx="380" ry="50" fill="url(#sheen)"/>
+    <path d="M60 630Q500 596 940 630" fill="none" stroke="#ffd23f" stroke-opacity=".5" stroke-width="2.5"/>
+    ${feet}
+    ${cur}<g transform="translate(1000 0) scale(-1 1)">${cur}</g>
+    <rect x="-10" y="-10" width="1020" height="72" fill="url(#val)"/>${scal}
+  </svg>`;
 }
 
 const cur=()=>S.players[S.cur];
@@ -1292,7 +1359,7 @@ function piecePos(i,lane){
 }
 function boardSVG(id){
   const L=lanes();let g='';
-  for(let k=0;k<6;k++){const [x,y]=BP(93,k*60);g+=`<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2b1f55" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`}
+  for(let k=0;k<6;k++){const [x,y]=BP(93,k*60);g+=`<line x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#ffffff" stroke-opacity=".14" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`}
   S.players.forEach((p,i)=>{
     const a=L[i]*60,prog=count(p),held=CATS.map((c,k)=>p.chips[k]?c.c:null).filter(Boolean),on=i===S.cur&&S.phase==='play';
     const [x1,y1]=BP(97,a),[x2,y2]=BP(20,a);
@@ -1316,8 +1383,9 @@ function boardSVG(id){
     const nm=p.name.length>9?p.name.slice(0,8)+'…':p.name,t=`${nm} ${count(p)}/6`,w=Math.max(36,t.length*5.6+12);x=Math.max(-120+w/2,Math.min(120-w/2,x));
     g+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><rect x="${(-w/2).toFixed(1)}" y="-8.5" width="${w.toFixed(1)}" height="17" rx="8.5" fill="${SEAT[i]}" stroke="${on?'#fff':'#140d2c'}" stroke-width="${on?2:1.5}"/><text y=".8" fill="#140d2c" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" dominant-baseline="middle">${esc(nm)} <tspan font-weight="900">${count(p)}/6</tspan></text></g>`;
   });
-  return `<svg class="bsvg" viewBox="-121 -121 242 242" role="img" aria-label="Game board: ${S.players.map(p=>`${esc(p.name)} ${count(p)} of 6`).join(', ')}"><defs><linearGradient id="bgold${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#b57400"/></linearGradient></defs>
-    <polygon points="${hexAt(104,0,0)}" fill="#ffc832" fill-opacity=".9"/><polygon points="${hexAt(101,0,0)}" fill="#160f30"/>${g}</svg>`;
+  return `<svg class="bsvg" viewBox="-121 -121 242 242" role="img" aria-label="Game board: ${S.players.map(p=>`${esc(p.name)} ${count(p)} of 6`).join(', ')}"><defs><linearGradient id="bgold${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#b57400"/></linearGradient>
+    <radialGradient id="bfloor${id}"><stop offset="0" stop-color="#2a1d5a"/><stop offset="1" stop-color="#140d2c"/></radialGradient></defs>
+    <polygon points="${hexAt(106,0,0)}" fill="url(#bgold${id})"/><polygon points="${hexAt(101,0,0)}" fill="url(#bfloor${id})"/>${CATS.map((c,i)=>`<path d="M0 0L${pt(101,i*60)}L${pt(101,i*60+60)}Z" fill="${c.c}" fill-opacity=".16"/><path d="M${pt(101,i*60)}L${pt(101,i*60+60)}" stroke="${c.c}" stroke-width="5" stroke-opacity=".85"/>`).join('')}${g}</svg>`;
 }
 let lastPos={},bOpen=false;
 function animatePieces(){
