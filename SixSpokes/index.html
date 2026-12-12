@@ -34,7 +34,7 @@ button:disabled{cursor:default}
 .rdots i.d{background:var(--acc)}
 .ghost{background:transparent;border:1.5px solid var(--line)}
 .ibtn{width:44px;padding:0;display:grid;place-items:center}
-.spot{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}.spot[hidden]{display:none}
+.spot{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}.spot[hidden],.ibtn[hidden]{display:none}
 .own{display:grid;gap:8px;margin-top:8px}.own .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.own .row2 input{flex:1 1 100%}.own .row2 .ghost{min-height:46px}.own a{min-height:46px;display:inline-flex;align-items:center}.own a[aria-disabled=true]{opacity:.45;pointer-events:none}.own p{margin:0;font-size:13px}
 .bar button,.rpill{white-space:nowrap}
 @media(max-width:420px){.bar{gap:8px}.rpill{font-size:13px;padding:5px 10px}#newBtn{padding:0 12px}}
@@ -604,8 +604,11 @@ function spotifyLink(v){
   m=v.match(/^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|artist|track)\/([A-Za-z0-9]+)/);
   return m?`https://open.spotify.com/${m[1]}/${m[2]}`:'';
 }
-function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=own.on?'ambient':'playback'}catch(e){}}
-function ownLink(){const a=$('#spotBtn');if(!a)return;const u=own.on&&spotifyLink(own.url);a.hidden=!u;if(u)a.href=u}
+function audioMode(){
+  try{if(navigator.audioSession)navigator.audioSession.type=own.on?'ambient':'playback'}catch(e){}
+  if(own.on){try{bgmStop()}catch(e){}try{if(ac&&ac.state==='running')ac.suspend()}catch(e){}try{media.bgm&&media.bgm.pause();media.fx&&media.fx.pause()}catch(e){}}
+}
+function ownLink(){const mb=$('#musBtn');if(mb)mb.hidden=own.on;const a=$('#spotBtn');if(!a)return;const u=own.on&&spotifyLink(own.url);a.hidden=!u;if(u)a.href=u}
 function getAC(){
   try{
     if(!ac){
@@ -672,6 +675,7 @@ function bgmSyncMedia(on,vol){
 }
 function silentLoop(){}
 function unlockAudio(){
+  if(own.on)return; // stay off the iPad's audio so Spotify keeps playing
   unlockMedia();
   const c=getAC();if(!c)return;
   if(c.state!=='running'){
@@ -741,7 +745,7 @@ function schedFanfare(out,t){
   ['C5','E5','G5','C6'].forEach(n=>{tone(freq(n),t+4*b,1.4,'triangle',.3,0,out);tone(freq(n),t+4*b,1.1,'square',.05,2600,out)});
 }
 function fanfare(){
-  if(!bgm.on)return;
+  if(!bgm.on||own.on)return;
   if(MEDIA){if(media.fx)renderFanfare().then(u=>mPlay(media.fx,u)).catch(()=>{});return}
   if(!getAC())return;
   ac.resume().catch(()=>{});
@@ -1156,8 +1160,8 @@ function ranking(){
 /* ---------- views ---------- */
 function ownHint(){
   if(!own.url.trim())return 'In Spotify, tap Share then Copy link on a playlist, and paste it here.';
-  if(spotifyLink(own.url)===DJ_URL)return 'Spotify DJ needs Premium. Tap Open in Spotify, press play, then come back. Pause it when the music round plays a tune.';
-  return spotifyLink(own.url)?'Start it playing in Spotify, then come back. Game sound effects play over it. Pause Spotify when the music round plays a tune.':'That doesn\'t look like a Spotify link.';
+  if(spotifyLink(own.url)===DJ_URL)return 'Spotify DJ needs Premium. Tap Open in Spotify, press play, then come back. The game stays silent; a music-round tune pauses Spotify.';
+  return spotifyLink(own.url)?'Start it playing in Spotify, then come back. The game stays silent so Spotify keeps going. A music-round tune pauses Spotify; press play in Spotify afterwards.':'That doesn\'t look like a Spotify link.';
 }
 function setupHTML(){
   const st=S.setup;
@@ -1338,7 +1342,7 @@ function stageHTML(){
       ${S.timer&&!st.done?`<div class="track"><div id="tbar" class="${st.left<=5?'low':''}" style="width:${st.left/st.lim*100}%"></div></div>`:''}
       <div class="qbody">
         <p class="qtext">${esc(st.q)}</p>
-        ${music&&st.kind==='tune'?`<div class="tune"><button type="button" class="pbtn" data-act="play">${ico('play')}${st.played?'Replay tune':'Play tune'}</button><div class="eq" id="eq">${'<i></i>'.repeat(7)}</div><span class="hint">${own.on&&!st.played?'Pause Spotify, then play the tune':'<kbd>P</kbd> to replay'}</span></div>`:''}
+        ${music&&st.kind==='tune'?`<div class="tune"><button type="button" class="pbtn" data-act="play">${ico('play')}${st.played?'Replay tune':'Play tune'}</button><div class="eq" id="eq">${'<i></i>'.repeat(7)}</div><span class="hint">${own.on&&!st.played?'Playing the tune pauses Spotify':'<kbd>P</kbd> to replay'}</span></div>`:''}
         ${st.done||st.mode==='sd'?'':lifeHTML()}
         <div class="opts ${st.crowd?'crowd':''}">${ob}</div>
         ${st.done?'':'<p class="hint rule">House rule: the first answer said out loud is final.</p>'}
