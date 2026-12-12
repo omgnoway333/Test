@@ -1,0 +1,112 @@
+What is the chemical symbol for caesium? | Cs | Ce | Cm | Cz
+Which element has the highest melting point of all metals? | Tungsten | Osmium | Titanium | Platinum
+Which is the densest naturally occurring element? | Osmium | Lead | Gold | Uranium
+Which element was first found in the Sun's spectrum before on Earth? | Helium | Neon | Argon | Hydrogen
+Which element is named after the Greek word for “green”, for its colour? | Chlorine | Chromium | Thallium | Copper
+Which element's name comes from the Greek for “stranger”? | Xenon | Krypton | Neon | Argon
+Which element's name comes from the Greek for “hidden”? | Krypton | Xenon | Argon | Radon
+Which element is named after the planet discovered in 1781? | Uranium | Neptunium | Plutonium | Cerium
+Which element is named after Marie Curie and Pierre Curie? | Curium | Polonium | Radium | Einsteinium
+Which element was named after Poland? | Polonium | Francium | Germanium | Gallium
+Which element has atomic number 92? | Uranium | Plutonium | Thorium | Lead
+Which element is the main component of most semiconductors? | Silicon | Germanium | Carbon | Gallium
+Which element has the symbol Fe, from its Latin name? | Iron (ferrum) | Fluorine | Fermium | Francium
+What is the Latin name for gold that gives its symbol Au? | Aurum | Argentum | Aureus | Aurelium
+What is the Latin name for lead that gives Pb? | Plumbum | Plumbus | Pondus | Petra
+How many elements are on the periodic table as currently named? | 118 | 108 | 112 | 126
+What is the last element of period 7, number 118? | Oganesson | Tennessine | Livermorium | Nihonium
+Which allotrope of carbon is a single layer of atoms in a hexagonal lattice? | Graphene | Graphite | Fullerene | Diamond
+What is the name of the C₆₀ carbon molecule? | Buckminsterfullerene | Graphene | Nanotube | Carbyne
+What type of bond usually forms between two non-metal atoms? | Covalent | Ionic | Hydrogen | Van der Waals
+What type of bond holds sodium chloride together? | Ionic | Covalent | Metallic | Hydrogen
+What is the name for compounds with the same formula but different structures? | Isomers | Isotopes | Allotropes | Polymers
+What does an Avogadro's number of particles make? | One mole | One litre | One gram | One kilogram
+What is the volume of one mole of ideal gas at room temperature and pressure, roughly? | 24 litres | 1 litre | 12 litres | 100 litres
+Which law says gas pressure is inversely proportional to volume at constant temperature? | Boyle's law | Charles's law | Avogadro's law | Dalton's law
+Which law says gas volume is proportional to temperature at constant pressure? | Charles's law | Boyle's law | Graham's law | Henry's law
+What process makes ammonia from nitrogen and hydrogen industrially? | Haber process | Contact process | Solvay process | Ostwald process
+What process makes sulphuric acid industrially? | Contact process | Haber process | Bessemer process | Hall–Héroult process
+What process is used to extract aluminium from its ore? | Electrolysis (Hall–Héroult) | Blast furnace | Roasting | Froth flotation
+What is the main ore of aluminium? | Bauxite | Haematite | Galena | Malachite
+What is the main ore of lead? | Galena | Bauxite | Cinnabar | Haematite
+What is the main ore of mercury? | Cinnabar | Galena | Magnetite | Pyrite
+What mineral is known as “fool's gold”? | Pyrite | Mica | Galena | Fluorite
+Which mineral is the softest on the Mohs scale? | Talc | Gypsum | Calcite | Mica
+What number is diamond on the Mohs hardness scale? | 10 | 9 | 8 | 12
+What is the main mineral in sand on most beaches? | Quartz | Feldspar | Calcite | Mica
+What type of rock is marble? | Metamorphic | Igneous | Sedimentary | Volcanic
+What does marble form from? | Limestone | Sandstone | Granite | Shale
+What does slate form from? | Shale (mudstone) | Limestone | Basalt | Granite
+Which kind of rock is granite? | Igneous (intrusive) | Sedimentary | Metamorphic | Extrusive volcanic glass
+What is the name of the supercontinent that broke up about 200 million years ago? | Pangaea | Gondwana | Laurasia | Rodinia
+Who proposed the theory of continental drift in 1912? | Alfred Wegener | Charles Lyell | James Hutton | Harry Hess
+What does the Beaufort scale measure? | Wind force | Earthquakes | Hardness | Rainfall
+Which layer of the atmosphere contains the ozone layer? | Stratosphere | Troposphere | Mesosphere | Thermosphere
+In which layer of the atmosphere does weather happen? | Troposphere | Stratosphere | Mesosphere | Exosphere
+In which atmospheric layer do most meteors burn up? | Mesosphere | Troposphere | Stratosphere | Exosphere
+Which gases were mainly blamed for damaging the ozone layer? | CFCs | Carbon dioxide | Methane | Sulphur dioxide
+Which 1987 treaty phased out ozone-depleting chemicals? | Montreal Protocol | Kyoto Protocol | Paris Agreement | Rio Declaration
+What is the name of the period of warm ocean water in the Pacific that affects global weather? | El Niño | La Niña | Gulf Stream | Monsoon
+What is the Earth's oldest geological eon? | Hadean | Archean | Proterozoic | Phanerozoic
+In which geological period did the dinosaurs die out? | Cretaceous | Jurassic | Triassic | Permian
+What hit Earth 66 million years ago at Chicxulub? | An asteroid | A comet swarm | A supernova blast | A gamma-ray burst
+Which mass extinction is known as “the Great Dying”? | Permian–Triassic | Cretaceous–Paleogene | Ordovician–Silurian | Late Devonian
+What is the name of the current geological epoch, officially? | Holocene | Pleistocene | Anthropocene | Miocene
+What was the name of the early hominin fossil “Lucy”? | Australopithecus afarensis | Homo habilis | Homo erectus | Paranthropus boisei
+In which country was “Lucy” found? | Ethiopia | Kenya | Tanzania | South Africa
+Which species of human lived in Europe until about 40,000 years ago? | Neanderthals | Denisovans | Homo floresiensis | Homo naledi
+What is the half-life of carbon-14, roughly? | 5,730 years | 573 years | 57,300 years | 1,000 years
+What kind of radiation is a helium nucleus? | Alpha | Beta | Gamma | Neutron
+What kind of radiation is a fast electron? | Beta | Alpha | Gamma | X-ray
+Which type of radiation is the most penetrating? | Gamma | Alpha | Beta | Ultraviolet
+What is joining atomic nuclei to release energy called? | Nuclear fusion | Nuclear fission | Radioactive decay | Ionisation
+What is splitting atomic nuclei to release energy called? | Nuclear fission | Nuclear fusion | Electrolysis | Annihilation
+Which element is most commonly used as fuel in nuclear power stations? | Uranium | Plutonium | Thorium | Radium
+Where was the world's first controlled nuclear chain reaction achieved, in 1942? | Chicago | Los Alamos | Manchester | Cambridge
+Who led the Manhattan Project's scientific work at Los Alamos? | J. Robert Oppenheimer | Enrico Fermi | Edward Teller | Niels Bohr
+Which subatomic particle was predicted by Wolfgang Pauli in 1930? | Neutrino | Positron | Muon | Pion
+What is the antiparticle of the electron called? | Positron | Antiproton | Neutrino | Muon
+What are protons and neutrons made of? | Quarks | Leptons | Bosons | Muons
+How many types (flavours) of quark are there? | Six | Three | Four | Eight
+Which force holds quarks together? | Strong nuclear force | Weak nuclear force | Electromagnetism | Gravity
+What is the name of the particle accelerator near Geneva? | Large Hadron Collider | Tevatron | Diamond Light Source | SLAC
+What is the circumference of the Large Hadron Collider, roughly? | 27 km | 7 km | 54 km | 100 km
+What does the “c” stand for in E = mc²? | The speed of light | Charge | Constant of gravity | Calorie
+What did Einstein win the Nobel Prize for? | The photoelectric effect | Relativity | Brownian motion | E = mc²
+In which year did Einstein publish special relativity? | 1905 | 1915 | 1899 | 1921
+Which experiment in 1887 found no evidence of the “ether”? | Michelson–Morley | Millikan oil-drop | Geiger–Marsden | Stern–Gerlach
+Which experiment measured the charge of the electron? | Millikan oil-drop experiment | Michelson–Morley experiment | Double-slit experiment | Cavendish experiment
+Which experiment first measured the gravitational constant, in 1798? | Cavendish experiment | Millikan experiment | Foucault pendulum | Rutherford experiment
+What did the Foucault pendulum demonstrate? | Earth's rotation | Gravity | Air resistance | Earth's magnetism
+Which physicist is credited with the idea of quanta of energy in 1900? | Max Planck | Albert Einstein | Niels Bohr | Paul Dirac
+Who formulated the equations unifying electricity and magnetism? | James Clerk Maxwell | Michael Faraday | Hendrik Lorentz | Heinrich Hertz
+Who first demonstrated radio waves in a lab in the 1880s? | Heinrich Hertz | Guglielmo Marconi | Nikola Tesla | Oliver Lodge
+What was first detected by LIGO in 2015? | Gravitational waves | The Higgs boson | Dark matter | Neutrinos from a supernova
+What is the cosmic microwave background? | Leftover radiation from the Big Bang | Radio noise from the Sun | Light from black holes | Signals from pulsars
+Roughly how old is the universe? | 13.8 billion years | 4.5 billion years | 100 billion years | 1 billion years
+Roughly how old is the Earth? | 4.5 billion years | 13.8 billion years | 450 million years | 10,000 years
+What makes up about 27% of the universe's mass-energy but cannot be seen? | Dark matter | Dark energy | Antimatter | Neutrinos
+What name is given to the force thought to be accelerating the universe's expansion? | Dark energy | Dark matter | Gravity waves | Cosmic strings
+What was the first black hole image of 2019 taken of? | M87* | Sagittarius A* | Cygnus X-1 | Andromeda's core
+What is the supermassive black hole at the centre of the Milky Way? | Sagittarius A* | M87* | Cygnus X-1 | TON 618
+What is the name of Pluto's largest moon? | Charon | Nix | Hydra | Styx
+Which moon of Jupiter has the most active volcanoes? | Io | Europa | Ganymede | Callisto
+Which moon of Saturn sprays water geysers into space? | Enceladus | Titan | Mimas | Iapetus
+Which moon of Saturn looks like the Death Star because of a huge crater? | Mimas | Tethys | Dione | Rhea
+Which planet has the strongest winds in the solar system? | Neptune | Jupiter | Saturn | Uranus
+Which planet rotates in the opposite direction to most others? | Venus | Mars | Mercury | Jupiter
+On which planet is a day longer than its year? | Venus | Mercury | Mars | Uranus
+What is the dwarf planet in the asteroid belt? | Ceres | Eris | Makemake | Haumea
+What is the distance from the Earth to the Sun called, as a unit? | Astronomical unit | Parsec | Light-year | Kiloparsec
+What is a parsec, roughly, in light-years? | 3.26 | 1 | 10 | 0.5
+What is the name of the region of icy bodies beyond Neptune? | Kuiper Belt | Oort Cloud | Asteroid belt | Heliosheath
+What is the hypothetical cloud of comets far beyond the Kuiper Belt? | Oort Cloud | Kuiper Belt | Scattered disc | Van Allen belt
+Which star in Orion is a red supergiant? | Betelgeuse | Rigel | Bellatrix | Saiph
+What is the classification of our Sun? | G-type main-sequence star (yellow dwarf) | Red dwarf | Blue giant | White dwarf
+What is the name for a planet orbiting a star other than the Sun? | Exoplanet | Protoplanet | Planetoid | Rogue moon
+Which NASA telescope found thousands of exoplanets from 2009? | Kepler | Hubble | Spitzer | Chandra
+Which NASA mission crashed into an asteroid moonlet in 2022 to test deflection? | DART | OSIRIS-REx | Lucy | Psyche
+Which spacecraft orbited Saturn from 2004 to 2017? | Cassini | Galileo | Juno | Voyager 2
+Which Japanese missions returned samples from asteroids? | Hayabusa | Akatsuki | SELENE | Ikaros
+Which country first landed a rover on the far side of the Moon, in 2019? | China | India | Russia | USA
+Which country's Chandrayaan-3 landed near the Moon's south pole in 2023? | India | China | Japan | Israel

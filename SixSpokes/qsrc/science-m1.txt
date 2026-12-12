@@ -1,0 +1,116 @@
+What is the chemical symbol for tin? | Sn | Ti | Tn | Si
+What is the chemical symbol for mercury? | Hg | Me | Mr | Mc
+What is the chemical symbol for antimony? | Sb | An | Am | At
+What is the chemical symbol for platinum? | Pt | Pl | Pa | Pm
+What is the chemical symbol for zinc? | Zn | Zi | Z | Zc
+What is the chemical symbol for chlorine? | Cl | C | Ch | Co
+What is the chemical symbol for sulphur? | S | Su | Sl | Sf
+What is the chemical symbol for magnesium? | Mg | Mn | Ma | Ms
+What is the chemical symbol for phosphorus? | P | Ph | Po | Pr
+Which element has the atomic number 6? | Carbon | Nitrogen | Oxygen | Boron
+Which element has the atomic number 8? | Oxygen | Nitrogen | Fluorine | Carbon
+Which element has the atomic number 2? | Helium | Lithium | Hydrogen | Neon
+Which is the lightest metal? | Lithium | Aluminium | Sodium | Magnesium
+Which is the most abundant gas in the atmosphere after nitrogen? | Oxygen | Argon | Carbon dioxide | Hydrogen
+Which noble gas is the third most abundant in the atmosphere? | Argon | Neon | Helium | Krypton
+Which group of elements includes helium, neon and argon? | Noble gases | Halogens | Alkali metals | Lanthanides
+Which group includes fluorine, chlorine and iodine? | Halogens | Noble gases | Alkali metals | Metalloids
+Which group includes lithium, sodium and potassium? | Alkali metals | Alkaline earth metals | Halogens | Transition metals
+What is the most common element in the Earth's crust? | Oxygen | Silicon | Iron | Aluminium
+What is the most abundant metal in the Earth's crust? | Aluminium | Iron | Copper | Calcium
+What does the “pH” scale measure? | Acidity or alkalinity | Pressure | Hardness | Density
+What is the pH of a strong acid, roughly? | 1 | 7 | 10 | 14
+What is the chemical formula of carbon dioxide? | CO₂ | CO | C₂O | CO₃
+What is the chemical formula of methane? | CH₄ | C₂H₆ | CH₃ | CO₂
+What is the chemical formula of ammonia? | NH₃ | NH₄ | N₂H | NO₂
+What is the common name for calcium carbonate found in cliffs? | Chalk (limestone) | Gypsum | Quartz | Salt
+What is the common name for sodium hydrogen carbonate? | Baking soda | Caustic soda | Washing soda | Epsom salt
+What is the common name for dinitrogen monoxide, used as an anaesthetic? | Laughing gas | Marsh gas | Tear gas | Mustard gas
+What is “dry ice”? | Solid carbon dioxide | Frozen nitrogen | Frozen helium | Very cold water ice
+What is an atom with a different number of neutrons called? | Isotope | Ion | Isomer | Allotrope
+What is an atom that has gained or lost electrons called? | Ion | Isotope | Molecule | Proton
+What particle in the nucleus has no charge? | Neutron | Proton | Electron | Positron
+What is the positively charged particle in the nucleus? | Proton | Neutron | Electron | Photon
+What particle is a packet of light? | Photon | Electron | Neutrino | Gluon
+What is the process of a liquid turning into a gas at the surface called? | Evaporation | Condensation | Sublimation | Deposition
+What is a solid turning straight into a gas called? | Sublimation | Evaporation | Melting | Condensation
+What kind of reaction gives out heat? | Exothermic | Endothermic | Reversible | Neutral
+What is the scientific name for burning? | Combustion | Fermentation | Corrosion | Distillation
+What separation method is used to make pure water from sea water by boiling? | Distillation | Filtration | Chromatography | Decanting
+What separation method splits ink into its colours on paper? | Chromatography | Distillation | Filtration | Evaporation
+What does SI stand for in “SI units”? | Système International | Standard International | Scientific Index | Standard Imperial
+What is the SI unit of temperature? | Kelvin | Celsius | Fahrenheit | Rankine
+What is the SI unit of mass? | Kilogram | Gram | Pound | Newton
+What is the SI unit of energy? | Joule | Watt | Newton | Calorie
+What is the SI unit of pressure? | Pascal | Bar | Atmosphere | Newton
+What is the SI unit of electric charge? | Coulomb | Volt | Ampere | Farad
+What is the SI unit of power? | Watt | Joule | Volt | Ohm
+What is the unit of potential difference? | Volt | Ampere | Ohm | Watt
+Which law states V = I × R? | Ohm's law | Newton's second law | Boyle's law | Hooke's law
+Which law says force equals mass times acceleration? | Newton's second law | Newton's first law | Newton's third law | Hooke's law
+Which law states that every action has an equal and opposite reaction? | Newton's third law | Newton's first law | Ohm's law | Boyle's law
+What does Hooke's law describe? | Stretching of springs | Gas pressure | Electric current | Falling bodies
+What is acceleration due to gravity on Earth, roughly? | 9.8 m/s² | 3.2 m/s² | 15 m/s² | 1.6 m/s²
+What is the tendency of an object to resist changes in motion called? | Inertia | Momentum | Friction | Torque
+What is mass times velocity? | Momentum | Force | Energy | Power
+What is the speed of light, roughly, in km per second? | 300,000 | 30,000 | 3,000,000 | 150,000
+Which type of electromagnetic wave has the longest wavelength? | Radio waves | Gamma rays | X-rays | Ultraviolet
+Which type of electromagnetic radiation causes sunburn? | Ultraviolet | Infrared | Microwaves | Radio waves
+Which type of radiation does a TV remote usually use? | Infrared | Ultraviolet | Gamma | X-ray
+Which colour of visible light has the longest wavelength? | Red | Violet | Green | Blue
+Which colour of visible light has the shortest wavelength? | Violet | Red | Yellow | Orange
+What are the three primary colours of light? | Red, green, blue | Red, yellow, blue | Cyan, magenta, yellow | Red, green, yellow
+What does a transformer change? | Voltage | Frequency | Resistance | Charge
+What type of current comes from a typical household socket? | Alternating current | Direct current | Static current | Pulsed current
+Who invented the alternating current induction motor? | Nikola Tesla | Thomas Edison | Michael Faraday | George Westinghouse
+Who discovered electromagnetic induction in 1831? | Michael Faraday | James Clerk Maxwell | André-Marie Ampère | Alessandro Volta
+Who invented the first electrical battery, the voltaic pile? | Alessandro Volta | Luigi Galvani | Benjamin Franklin | Michael Faraday
+Who flew a kite in a storm to study electricity? | Benjamin Franklin | Thomas Edison | Nikola Tesla | Michael Faraday
+What does a diode do in a circuit? | Lets current flow one way | Stores charge | Increases voltage | Measures current
+Which component stores electrical charge? | Capacitor | Resistor | Diode | Transistor
+Which scientist is linked with the uncertainty principle? | Werner Heisenberg | Niels Bohr | Erwin Schrödinger | Max Planck
+Which physicist imagined a cat both alive and dead in a box? | Erwin Schrödinger | Werner Heisenberg | Niels Bohr | Paul Dirac
+Who proposed the planetary model of the atom with electron shells in 1913? | Niels Bohr | Ernest Rutherford | J. J. Thomson | Max Planck
+Who discovered the atomic nucleus with his gold foil experiment? | Ernest Rutherford | J. J. Thomson | Niels Bohr | James Chadwick
+Who discovered the neutron in 1932? | James Chadwick | Ernest Rutherford | Enrico Fermi | Niels Bohr
+Who discovered radioactivity in 1896? | Henri Becquerel | Marie Curie | Wilhelm Röntgen | Ernest Rutherford
+Who discovered X-rays in 1895? | Wilhelm Röntgen | Henri Becquerel | Marie Curie | Nikola Tesla
+Which two elements did Marie and Pierre Curie discover? | Polonium and radium | Uranium and thorium | Radon and radium | Polonium and plutonium
+Which scientist is known for the laws of planetary motion? | Johannes Kepler | Tycho Brahe | Galileo Galilei | Nicolaus Copernicus
+Who first used a telescope to see Jupiter's four largest moons? | Galileo Galilei | Johannes Kepler | Isaac Newton | Christiaan Huygens
+Which astronomer showed that the universe is expanding? | Edwin Hubble | Carl Sagan | Fred Hoyle | Arthur Eddington
+Which scientist wrote “A Brief History of Time”? | Stephen Hawking | Carl Sagan | Brian Cox | Richard Feynman
+What is the largest moon in our solar system? | Ganymede | Titan | Callisto | the Moon
+What is the largest moon of Saturn? | Titan | Enceladus | Rhea | Iapetus
+Which planet has a moon called Triton? | Neptune | Uranus | Saturn | Jupiter
+What are the two moons of Mars? | Phobos and Deimos | Io and Europa | Titan and Rhea | Charon and Nix
+What is the tallest known volcano in the solar system? | Olympus Mons | Mauna Kea | Maxwell Montes | Mount Everest
+How long does sunlight take to reach Earth, roughly? | 8 minutes | 8 seconds | 1 hour | 1 day
+What is a light-year a measure of? | Distance | Time | Brightness | Speed
+What is the name of the closest star system to the Sun? | Alpha Centauri | Sirius | Barnard's Star | Vega
+What is the brightest star in the night sky? | Sirius | Polaris | Betelgeuse | Vega
+What type of galaxy is the Milky Way? | Barred spiral | Elliptical | Irregular | Lenticular
+What is the name of the nearest large galaxy to the Milky Way? | Andromeda | Triangulum | Large Magellanic Cloud | Whirlpool
+What is a dying massive star's huge explosion called? | Supernova | Nebula | Pulsar | Quasar
+What is a very dense, rapidly spinning star that sends out beams? | Pulsar | Quasar | Red giant | White dwarf
+What will our Sun become near the end of its life? | Red giant then white dwarf | Black hole | Neutron star | Supernova
+What was the name of the NASA programme that landed people on the Moon? | Apollo | Gemini | Mercury | Skylab
+Which Apollo mission had an explosion and returned safely in 1970? | Apollo 13 | Apollo 11 | Apollo 1 | Apollo 8
+Who was the first woman in space? | Valentina Tereshkova | Sally Ride | Svetlana Savitskaya | Mae Jemison
+Who was the first American woman in space? | Sally Ride | Christa McAuliffe | Mae Jemison | Eileen Collins
+What was the first animal to orbit the Earth? | Laika the dog | Ham the chimp | Belka the dog | Félicette the cat
+Which Mars rover landed in 2021 with a small helicopter called Ingenuity? | Perseverance | Curiosity | Opportunity | Spirit
+Which space telescope launched on Christmas Day 2021? | James Webb Space Telescope | Hubble | Chandra | Kepler
+Which spacecraft is the most distant human-made object? | Voyager 1 | Voyager 2 | Pioneer 10 | New Horizons
+Which spacecraft flew past Pluto in 2015? | New Horizons | Voyager 2 | Cassini | Juno
+Which company built the Falcon 9 rocket? | SpaceX | Blue Origin | Boeing | Rocket Lab
+What is the boundary of space commonly called, at 100 km? | Kármán line | Van Allen belt | Tropopause | Heliopause
+What is the study of fungi called? | Mycology | Botany | Virology | Entomology
+What is the study of insects called? | Entomology | Etymology | Ornithology | Herpetology
+What is the study of birds called? | Ornithology | Entomology | Ichthyology | Oncology
+What is the study of fish called? | Ichthyology | Ornithology | Herpetology | Malacology
+What is the study of reptiles and amphibians called? | Herpetology | Ichthyology | Mammalogy | Ornithology
+What is the study of fossils called? | Palaeontology | Archaeology | Anthropology | Zoology
+What is the study of how living things relate to their environment? | Ecology | Economics | Ethology | Physiology
+What is the study of heredity called? | Genetics | Embryology | Taxonomy | Cytology
+What is the science of classifying living things called? | Taxonomy | Taxidermy | Ecology | Histology

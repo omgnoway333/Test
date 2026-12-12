@@ -1,0 +1,116 @@
+What is the value of pi to five decimal places? | 3.14159 | 3.14156 | 3.14169 | 3.14195
+What is the approximate value of e, the base of natural logarithms? | 2.718 | 3.142 | 1.618 | 2.303
+What is the golden ratio, approximately? | 1.618 | 1.414 | 2.718 | 1.732
+What is the square root of 2, approximately? | 1.414 | 1.732 | 1.618 | 1.25
+What is the sum of the interior angles of a hexagon? | 720° | 540° | 360° | 900°
+What is the next number in the Fibonacci sequence 1, 1, 2, 3, 5, 8, 13…? | 21 | 18 | 20 | 26
+What is 2 to the power of 10? | 1,024 | 1,000 | 512 | 2,048
+What is the smallest perfect number? | 6 | 28 | 1 | 12
+How many faces does a dodecahedron have? | 12 | 20 | 10 | 8
+How many faces does an icosahedron have? | 20 | 12 | 30 | 16
+How many Platonic solids are there? | Five | Four | Six | Seven
+Who proved Fermat's Last Theorem in 1994–95? | Andrew Wiles | Grigori Perelman | Terence Tao | John Nash
+Which mathematician refused the Fields Medal after proving the Poincaré conjecture? | Grigori Perelman | Andrew Wiles | Alexander Grothendieck | Paul Erdős
+Which ancient Greek wrote “Elements”, a geometry textbook? | Euclid | Pythagoras | Archimedes | Aristotle
+Who shouted “Eureka!” on discovering how to measure volume? | Archimedes | Pythagoras | Euclid | Thales
+Which Persian mathematician gave his name to the word “algorithm”? | al-Khwarizmi | Omar Khayyam | Ibn Sina | al-Biruni
+From which language does the word “algebra” come? | Arabic | Greek | Latin | Persian
+Who introduced Hindu–Arabic numerals to Europe in “Liber Abaci” (1202)? | Fibonacci | Leonardo da Vinci | Gerbert of Aurillac | Luca Pacioli
+Who invented logarithms in 1614? | John Napier | Henry Briggs | Isaac Newton | Johannes Kepler
+Which two people independently developed calculus? | Newton and Leibniz | Newton and Hooke | Leibniz and Euler | Descartes and Fermat
+Who gave his name to the coordinate system using x and y axes? | René Descartes | Pierre de Fermat | Blaise Pascal | Leonhard Euler
+Which mathematician's identity links e, i, pi, 1 and 0? | Leonhard Euler | Carl Friedrich Gauss | Bernhard Riemann | Joseph Fourier
+Which unsolved problem concerns the zeros of the zeta function? | Riemann hypothesis | Goldbach conjecture | P versus NP | Collatz conjecture
+What is a number that can only be divided by 1 and itself, greater than 1? | Prime | Composite | Perfect | Square
+What is the only even prime number? | 2 | 4 | 0 | 6
+What is 0! (zero factorial)? | 1 | 0 | Undefined | Infinity
+What is the name for a polygon with 10 sides? | Decagon | Nonagon | Dodecagon | Hendecagon
+What is a nine-sided polygon called? | Nonagon | Octagon | Decagon | Heptagon
+In statistics, what is the middle value of an ordered set called? | Median | Mean | Mode | Range
+In statistics, what is the most frequently occurring value called? | Mode | Median | Mean | Variance
+Which branch of maths studies shapes that keep properties under stretching? | Topology | Geometry | Trigonometry | Number theory
+What is the binary representation of the decimal number 15? | 1111 | 1001 | 1110 | 10000
+What is the hexadecimal FF in decimal? | 255 | 256 | 15 | 240
+Who is often called the “father of computer science”? | Alan Turing | Charles Babbage | John von Neumann | Claude Shannon
+Who is considered the “father of information theory”? | Claude Shannon | Alan Turing | Norbert Wiener | John von Neumann
+What was the name of the first general-purpose electronic computer, completed in 1945? | ENIAC | UNIVAC | Colossus | EDSAC
+Which British code-breaking computer of 1943–44 was the first programmable electronic digital computer? | Colossus | ENIAC | Manchester Baby | EDSAC
+What does “Moore's law” predict? | Transistor counts double about every two years | Internet speed doubles yearly | Computers halve in price yearly | Memory triples every decade
+Who co-founded Intel and gave his name to a famous law? | Gordon Moore | Robert Noyce | Andy Grove | Federico Faggin
+What was the name of the US network that became the internet? | ARPANET | NSFNET | Usenet | Minitel
+Who are known as the “fathers of the internet” for TCP/IP? | Vint Cerf and Bob Kahn | Tim Berners-Lee and Robert Cailliau | Larry Page and Sergey Brin | Ken Thompson and Dennis Ritchie
+At which organisation did Tim Berners-Lee invent the web? | CERN | MIT | Stanford | Bell Labs
+At which lab were the transistor and Unix both developed? | Bell Labs | Xerox PARC | IBM Research | MIT Media Lab
+Which lab developed the graphical user interface that inspired the Macintosh? | Xerox PARC | Bell Labs | SRI International | IBM Research
+Who invented the computer mouse, demonstrated in 1968? | Douglas Engelbart | Steve Jobs | Alan Kay | Ivan Sutherland
+What was the first commercially successful video game, released by Atari in 1972? | Pong | Space Invaders | Pac-Man | Asteroids
+In what year was the first iPhone released? | 2007 | 2005 | 2008 | 2010
+Which company released the first Android phone, the T-Mobile G1? | HTC | Samsung | Motorola | LG
+What year was Google founded? | 1998 | 1995 | 2001 | 2004
+What year was Wikipedia launched? | 2001 | 1998 | 2004 | 2006
+What was the name of the IBM computer that beat Garry Kasparov at chess in 1997? | Deep Blue | Watson | Deep Thought | Big Blue
+Which AI program beat Lee Sedol at Go in 2016? | AlphaGo | Deep Blue | Watson | AlphaZero
+Which company created AlphaGo? | DeepMind | OpenAI | IBM | Meta
+What does “GPT” stand for in language models? | Generative Pre-trained Transformer | General Purpose Text | Global Predictive Tool | Generated Probability Tree
+What is the name for a cryptocurrency's public record of transactions? | Blockchain | Ledgerbase | Hashnet | Cryptochain
+Who is the pseudonymous creator of Bitcoin? | Satoshi Nakamoto | Vitalik Buterin | Hal Finney | Nick Szabo
+What does “QR” stand for in “QR code”? | Quick Response | Quality Record | Quantum Read | Quick Reference
+What does “CAPTCHA” aim to tell apart? | Humans and computers | Spam and email | Viruses and files | Adults and children
+What is “phishing”? | Tricking people into revealing information | Speeding up a network | Mining cryptocurrency | Compressing files
+What does “open source” mean for software? | Its source code is publicly available | It is free of bugs | It runs on any computer | It has no licence
+Which programming language did Apple introduce in 2014? | Swift | Kotlin | Go | Rust
+Which language did Google promote for Android in 2017? | Kotlin | Swift | Rust | Scala
+What is the most popular version control system, created by Linus Torvalds in 2005? | Git | Subversion | Mercurial | CVS
+What does “SaaS” stand for? | Software as a Service | Storage as a System | Security as a Standard | Server and Application Software
+What is the term for a computer program that copies itself to spread across networks? | Worm | Trojan | Rootkit | Keylogger
+What term describes malware that locks files and demands payment? | Ransomware | Spyware | Adware | Bloatware
+Which pioneering programmer helped develop COBOL and popularised the term “bug”? | Grace Hopper | Ada Lovelace | Margaret Hamilton | Katherine Johnson
+Who led the software engineering for the Apollo guidance computer? | Margaret Hamilton | Grace Hopper | Katherine Johnson | Dorothy Vaughan
+Which NASA mathematician's work was shown in “Hidden Figures”? | Katherine Johnson | Grace Hopper | Margaret Hamilton | Ada Lovelace
+Who invented the jet engine in Britain? | Frank Whittle | Barnes Wallis | R. J. Mitchell | Geoffrey de Havilland
+Who designed the Spitfire? | R. J. Mitchell | Frank Whittle | Barnes Wallis | Sydney Camm
+Who designed the “bouncing bomb” used in the Dambusters raid? | Barnes Wallis | Frank Whittle | R. J. Mitchell | Christopher Cockerell
+Who invented the hovercraft? | Christopher Cockerell | Frank Whittle | Barnes Wallis | James Dyson
+Which Scottish engineer improved the steam engine with a separate condenser? | James Watt | Thomas Newcomen | George Stephenson | Richard Trevithick
+Who built the “Rocket” locomotive in 1829? | George and Robert Stephenson | Richard Trevithick | Isambard Kingdom Brunel | James Watt
+Who built the first full-scale working railway steam locomotive, in 1804? | Richard Trevithick | George Stephenson | James Watt | Matthew Murray
+Which engineer built the Great Western Railway and the SS Great Britain? | Isambard Kingdom Brunel | Thomas Telford | George Stephenson | Joseph Bazalgette
+Who built London's Victorian sewer system? | Joseph Bazalgette | Isambard Kingdom Brunel | Thomas Telford | John Rennie
+Who patented the first practical car powered by an internal-combustion engine, in 1886? | Karl Benz | Gottlieb Daimler | Henry Ford | Rudolf Diesel
+Who invented the moving assembly line for cars in 1913? | Henry Ford | Ransom Olds | Karl Benz | William Durant
+Who demonstrated the first working television in 1926? | John Logie Baird | Philo Farnsworth | Vladimir Zworykin | Guglielmo Marconi
+Who sent the first transatlantic radio signal in 1901? | Guglielmo Marconi | Nikola Tesla | Heinrich Hertz | Reginald Fessenden
+Who invented dynamite? | Alfred Nobel | Ascanio Sobrero | Alfred Krupp | Hiram Maxim
+Who invented the printing press with movable type in Europe around 1440? | Johannes Gutenberg | William Caxton | Aldus Manutius | Nicolas Jenson
+Who invented the cotton gin? | Eli Whitney | Richard Arkwright | James Hargreaves | Samuel Crompton
+Who invented the spinning jenny? | James Hargreaves | Richard Arkwright | Samuel Crompton | John Kay
+Who gave his name to the gas burner used in school labs? | Robert Bunsen | Michael Faraday | Humphry Davy | John Dalton
+Who invented the miners' safety lamp in 1815? | Humphry Davy | George Stephenson | Michael Faraday | Robert Bunsen
+Who proposed modern atomic theory in the early 1800s? | John Dalton | Antoine Lavoisier | Robert Boyle | Amedeo Avogadro
+Who is known as the “father of modern chemistry”? | Antoine Lavoisier | Robert Boyle | John Dalton | Joseph Priestley
+Who is credited with discovering oxygen in the 1770s? | Joseph Priestley (and Carl Scheele) | Antoine Lavoisier | Henry Cavendish | Humphry Davy
+Who discovered hydrogen as an element in 1766? | Henry Cavendish | Joseph Priestley | Antoine Lavoisier | Robert Boyle
+Who isolated sodium and potassium using electrolysis in 1807? | Humphry Davy | Michael Faraday | Jöns Berzelius | John Dalton
+Which chemist dreamed of a snake biting its tail, inspiring the benzene ring? | August Kekulé | Friedrich Wöhler | Justus von Liebig | Robert Bunsen
+Who synthesised urea in 1828, challenging vitalism? | Friedrich Wöhler | August Kekulé | Louis Pasteur | Justus von Liebig
+Who discovered the structure of penicillin and vitamin B12 with X-rays? | Dorothy Hodgkin | Rosalind Franklin | Kathleen Lonsdale | Marie Curie
+Who discovered pulsars as a PhD student in 1967? | Jocelyn Bell Burnell | Vera Rubin | Henrietta Leavitt | Cecilia Payne-Gaposchkin
+Whose galaxy rotation measurements gave key evidence for dark matter? | Vera Rubin | Jocelyn Bell Burnell | Henrietta Leavitt | Annie Jump Cannon
+Who discovered that stars are mostly hydrogen and helium, in 1925? | Cecilia Payne-Gaposchkin | Annie Jump Cannon | Henrietta Leavitt | Vera Rubin
+Who wrote “Silent Spring” (1962), launching the environmental movement? | Rachel Carson | Jane Goodall | Dian Fossey | Wangari Maathai
+Who co-discovered natural selection independently of Darwin? | Alfred Russel Wallace | Thomas Huxley | Joseph Hooker | Herbert Spencer
+Who was known as “Darwin's Bulldog”? | Thomas Henry Huxley | Alfred Russel Wallace | Richard Owen | Herbert Spencer
+Who coined the word “dinosaur” in 1842? | Richard Owen | Gideon Mantell | William Buckland | Mary Anning
+Which fossil hunter found ichthyosaurs at Lyme Regis? | Mary Anning | Gideon Mantell | Richard Owen | William Buckland
+Who first saw cells, in cork, and named them in 1665? | Robert Hooke | Antonie van Leeuwenhoek | Robert Brown | Marcello Malpighi
+Who first observed bacteria with his own microscopes? | Antonie van Leeuwenhoek | Robert Hooke | Louis Pasteur | Robert Koch
+Who discovered the bacterium that causes tuberculosis in 1882? | Robert Koch | Louis Pasteur | Joseph Lister | Paul Ehrlich
+Who developed the first effective treatment for syphilis, Salvarsan? | Paul Ehrlich | Robert Koch | Alexander Fleming | Selman Waksman
+Which two scientists discovered insulin in 1921? | Banting and Best | Watson and Crick | Florey and Chain | Salk and Sabin
+Which two scientists turned penicillin into a usable drug? | Howard Florey and Ernst Chain | Banting and Best | Watson and Crick | Koch and Ehrlich
+Who performed the first human heart transplant in 1967? | Christiaan Barnard | Denton Cooley | Magdi Yacoub | Norman Shumway
+Where was Louise Brown, the first “test-tube baby”, born in 1978? | Oldham, England | Boston, USA | Melbourne, Australia | Paris, France
+What does “CRISPR” technology do? | Edits genes | Scans the brain | Sequences proteins | Grows organs
+What does an MRI scanner use to make images? | Strong magnetic fields and radio waves | X-rays | Ultrasound | Gamma rays
+What does an ECG record? | The heart's electrical activity | Brain waves | Muscle strength | Blood oxygen
+What does an EEG record? | The brain's electrical activity | The heart's rhythm | Lung capacity | Eye movement
