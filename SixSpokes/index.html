@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six Spokes trivia</title>
-<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions, where harder answers earn more points and keep your turn going, and every third round is a music round where players name synthesised tunes. Upbeat game-show background music plays throughout, with a mute button. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
+<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions, where harder answers earn more points and keep your turn going, and every third round is a music round where players name synthesised tunes. Upbeat game-show background music plays throughout, with a mute button, or the host can link a Spotify playlist to play instead. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -34,6 +34,8 @@ button:disabled{cursor:default}
 .rdots i.d{background:var(--acc)}
 .ghost{background:transparent;border:1.5px solid var(--line)}
 .ibtn{width:44px;padding:0;display:grid;place-items:center}
+.spot{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}.spot[hidden]{display:none}
+.own{display:grid;gap:8px;margin-top:8px}.own .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.own .row2 input{flex:1 1 220px}.own a{min-height:46px;display:inline-flex;align-items:center}.own a[aria-disabled=true]{opacity:.45;pointer-events:none}.own p{margin:0;font-size:13px}
 .bar button,.rpill{white-space:nowrap}
 @media(max-width:420px){.bar{gap:8px}.rpill{font-size:13px;padding:5px 10px}#newBtn{padding:0 12px}}
 .ibtn[aria-pressed=false]{color:var(--mut)}
@@ -273,6 +275,7 @@ input[type=text]:focus{border-color:var(--acc)}
 <header class="bar">
   <div class="logo"><span id="logoTok"></span><span class="lt">Six <b>Spokes</b></span></div>
   <div id="status"></div>
+  <a class="ghost spot" id="spotBtn" href="#" target="_blank" rel="noopener" hidden>Spotify</a>
   <button class="ghost ibtn" id="musBtn" type="button" aria-label="Background music" title="Background music"></button>
   <button class="ghost" id="newBtn" type="button">New game</button>
 </header>
@@ -590,10 +593,22 @@ const MEL=[
 ].map(b=>b.split(' '));
 const bgm={on:true,playing:false,gain:null,timer:null,next:0,step:0,target:0,noise:null};
 try{bgm.on=localStorage.getItem('sixspokes-music')!=='off'}catch(e){}
+// "My own music": the host plays a Spotify playlist in the Spotify app; the game drops its own background tunes
+const own={on:false,url:''};
+try{Object.assign(own,JSON.parse(localStorage.getItem('sixspokes-own')||'{}'))}catch(e){}
+function ownSave(){try{localStorage.setItem('sixspokes-own',JSON.stringify({on:own.on,url:own.url}))}catch(e){}}
+function spotifyLink(v){
+  v=(v||'').trim();let m=v.match(/^spotify:(playlist|album|artist|track):([A-Za-z0-9]+)$/);
+  if(m)return `https://open.spotify.com/${m[1]}/${m[2]}`;
+  m=v.match(/^(?:https?:\/\/)?open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|artist|track)\/([A-Za-z0-9]+)/);
+  return m?`https://open.spotify.com/${m[1]}/${m[2]}`:'';
+}
+function audioMode(){try{if(navigator.audioSession)navigator.audioSession.type=own.on?'ambient':'playback'}catch(e){}}
+function ownLink(){const a=$('#spotBtn');if(!a)return;const u=own.on&&spotifyLink(own.url);a.hidden=!u;if(u)a.href=u}
 function getAC(){
   try{
     if(!ac){
-      try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+      audioMode();
       ac=new (window.AudioContext||window.webkitAudioContext)();
       ac.onstatechange=()=>{musBtn();if(ac.state==='running')bgmSync()};
     }
@@ -645,7 +660,7 @@ function unlockMedia(){
   if(!media.unlocked){
     media.unlocked=true;
     mPlay(media.fx,SIL);
-    if(!(bgm.on&&S&&S.phase==='play'))mPlay(media.bgm,SIL);
+    if(!(bgm.on&&!own.on&&S&&S.phase==='play'))mPlay(media.bgm,SIL);
   }
 }
 function bgmSyncMedia(on,vol){
@@ -709,10 +724,10 @@ function bgmStop(){
 }
 function bgmSync(){
   if(MEDIA){
-    const st=S.stage||{},on=bgm.on&&S.phase==='play'&&!S.mq&&st.kind!=='tune';
+    const st=S.stage||{},on=bgm.on&&!own.on&&S.phase==='play'&&!S.mq&&st.kind!=='tune';
     bgmSyncMedia(on,(st.t==='q'&&!st.done)?.12:.24);return;
   }
-  const want=bgm.on&&S.phase==='play';
+  const want=bgm.on&&!own.on&&S.phase==='play';
   if(!want){bgmStop();return}
   bgmStart();if(!bgm.playing)return;
   const st=S.stage;
@@ -734,7 +749,7 @@ function fanfare(){
   setTimeout(()=>{try{out.disconnect()}catch(e){}},2600);
 }
 function musBtn(){
-  const b=$('#musBtn');b.setAttribute('aria-pressed',bgm.on);const need=bgm.on&&(MEDIA?media.blocked&&typeof S!=='undefined'&&S&&S.phase==='play':(!ac||ac.state!=='running'));b.classList.toggle('need',need);b.title=need?'Tap anywhere to start the music':bgm.on?'Music on':'Music off';
+  const b=$('#musBtn');b.setAttribute('aria-pressed',bgm.on);const need=bgm.on&&!own.on&&(MEDIA?media.blocked&&typeof S!=='undefined'&&S&&S.phase==='play':(!ac||ac.state!=='running'));b.classList.toggle('need',need);b.title=need?'Tap anywhere to start the music':own.on?(bgm.on?'Game sounds on':'Game sounds off'):bgm.on?'Music on':'Music off';
   b.innerHTML=`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/>${bgm.on?'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9l5 6M21 9l-5 6"/>'}</svg>`;
 }
 
@@ -1138,6 +1153,10 @@ function ranking(){
 }
 
 /* ---------- views ---------- */
+function ownHint(){
+  if(!own.url.trim())return 'In Spotify, tap Share then Copy link on a playlist, and paste it here.';
+  return spotifyLink(own.url)?'Start it playing in Spotify, then come back. Game sound effects play over it. Pause Spotify when the music round plays a tune.':'That doesn\'t look like a Spotify link.';
+}
 function setupHTML(){
   const st=S.setup;
   const rows=st.names.map((n,i)=>`<div class="prow"><span class="seat" style="background:${SEAT[i]}">${i+1}</span>
@@ -1161,6 +1180,12 @@ function setupHTML(){
       <div><div class="lbl">Music round</div><div class="seg">
         <button type="button" data-act="music" data-v="1" aria-pressed="${st.music!==false}">Every third round</button>
         <button type="button" data-act="music" data-v="0" aria-pressed="${st.music===false}">Off</button></div></div>
+      <div><div class="lbl">Background music</div><div class="seg">
+        <button type="button" data-act="own" data-v="0" aria-pressed="${!own.on}">Game tunes</button>
+        <button type="button" data-act="own" data-v="1" aria-pressed="${own.on}">My Spotify playlist</button></div>
+        ${own.on?`<div class="own"><div class="row2"><input type="text" id="ownUrl" value="${esc(own.url)}" placeholder="Paste a Spotify playlist link" aria-label="Spotify playlist link" autocomplete="off" spellcheck="false">
+          <a class="ghost spot" id="ownOpen" target="_blank" rel="noopener" href="${spotifyLink(own.url)||'#'}" aria-disabled="${!spotifyLink(own.url)}">Open in Spotify</a></div>
+          <p class="mut" id="ownMsg">${ownHint()}</p></div>`:''}</div>
       <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span></div>
       <button class="big" type="submit">Start game</button>
     </form>
@@ -1310,7 +1335,7 @@ function stageHTML(){
       ${S.timer&&!st.done?`<div class="track"><div id="tbar" class="${st.left<=5?'low':''}" style="width:${st.left/st.lim*100}%"></div></div>`:''}
       <div class="qbody">
         <p class="qtext">${esc(st.q)}</p>
-        ${music&&st.kind==='tune'?`<div class="tune"><button type="button" class="pbtn" data-act="play">${ico('play')}${st.played?'Replay tune':'Play tune'}</button><div class="eq" id="eq">${'<i></i>'.repeat(7)}</div><span class="hint"><kbd>P</kbd> to replay</span></div>`:''}
+        ${music&&st.kind==='tune'?`<div class="tune"><button type="button" class="pbtn" data-act="play">${ico('play')}${st.played?'Replay tune':'Play tune'}</button><div class="eq" id="eq">${'<i></i>'.repeat(7)}</div><span class="hint">${own.on&&!st.played?'Pause Spotify, then play the tune':'<kbd>P</kbd> to replay'}</span></div>`:''}
         ${st.done||st.mode==='sd'?'':lifeHTML()}
         <div class="opts ${st.crowd?'crowd':''}">${ob}</div>
         ${st.done?'':'<p class="hint rule">House rule: the first answer said out loud is final.</p>'}
@@ -1353,7 +1378,7 @@ function render(){
   if(S.phase==='play'&&S.stage.t==='q'){
     const st=S.stage;
     if(!st.done&&qKey!==st.q){qKey=st.q;document.body.classList.add('still')}
-    if(!st.done){startTimer();if(st.kind==='tune'&&!st.played){st.played=true;playTune(st.ti);const pb=$('[data-act=play]');if(pb)pb.lastChild.textContent='Replay tune'}}
+    if(!st.done){startTimer();if(st.kind==='tune'&&!st.played&&!own.on){st.played=true;playTune(st.ti);const pb=$('[data-act=play]');if(pb)pb.lastChild.textContent='Replay tune'}}
     else $('#contBtn')?.focus({preventScroll:true});
   }
   save();
@@ -1388,6 +1413,7 @@ app.addEventListener('click',e=>{
   else if(act==='max'){S.setup.max=+b.dataset.v;render()}
   else if(act==='timer'){S.setup.timer=b.dataset.v==='1';render()}
   else if(act==='music'){S.setup.music=b.dataset.v==='1';render()}
+  else if(act==='own'){own.on=b.dataset.v==='1';ownSave();audioMode();ownLink();render();bgmSync();musBtn()}
   else if(act==='lv'){const st=S.stage;askQ(st.ci,st.mode,st.victim,b.dataset.v)}
   else if(act==='mstart')askMusic();
   else if(act==='bopen'){bOpen=true;render()}
@@ -1407,7 +1433,9 @@ app.addEventListener('click',e=>{
   else if(act==='setup'){const n=names(),m=S.max,t=S.timer,mu=S.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render()}
 });
 app.addEventListener('input',e=>{
-  const t=e.target;if(t.matches('input[data-i]'))S.setup.names[+t.dataset.i]=t.value;save();
+  const t=e.target;if(t.matches('input[data-i]'))S.setup.names[+t.dataset.i]=t.value;
+  if(t.id==='ownUrl'){own.url=t.value;ownSave();ownLink();const u=spotifyLink(own.url),a=$('#ownOpen');if(a){a.href=u||'#';a.setAttribute('aria-disabled',!u)}const m=$('#ownMsg');if(m)m.textContent=ownHint()}
+  save();
 });
 app.addEventListener('submit',e=>{
   e.preventDefault();
@@ -1420,7 +1448,7 @@ $('#musBtn').addEventListener('click',()=>{
   if(bgm.on)unlockAudio();else if(!S.mq)silentLoop(false);musBtn();bgmSync();
 });
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,true));
-musBtn();
+musBtn();ownLink();
 document.addEventListener('mousemove',()=>document.body.classList.remove('still'));
 $('#newBtn').addEventListener('click',()=>{
   if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
