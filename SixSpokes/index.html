@@ -859,6 +859,7 @@ function land(seg){
   const g=SEGS[seg];
   if(typeof g==='number')return ask(g,'normal');
   if(g==='wild'){S.stage={t:'pick',why:'wild'};return render()}
+  if(cur().stole===S.round){S.stage={t:'spin',again:1};return render()}
   if(victims().length){S.stage={t:'steal'};return render()}
   S.stage={t:'pick',why:'nosteal'};render();
 }
@@ -1155,8 +1156,8 @@ function turnHead(text,tag){
 
 function stageHTML(){
   const st=S.stage,p=cur(),nm=esc(p.name);
-  if(st.t==='spin')return `${turnHead(`${nm}'s turn`,S.turnQ?'Bonus spin':'')}
-    <p class="sub">${S.turnQ?`Right answer! Question ${S.turnQ+1} of up to ${MAXQ} this turn.`:'Spin to choose a category.'}</p>
+  if(st.t==='spin')return `${turnHead(`${nm}'s turn`,st.again?'Steal used':S.turnQ?'Bonus spin':'')}
+    <p class="sub">${st.again?'You’ve already stolen this round, so spin again.':S.turnQ?`Right answer! Question ${S.turnQ+1} of up to ${MAXQ} this turn.`:'Spin to choose a category.'}</p>
     ${wheelBox(S.rot)}
     <button class="big" type="button" id="spinBtn" data-act="spin">Spin</button>
     <p class="hint"><kbd>Space</kbd> to spin · <kbd>1</kbd>–<kbd>4</kbd> to answer</p>`;
@@ -1175,7 +1176,7 @@ function stageHTML(){
       [CATS[0].c,'places','<b>Win spokes:</b> answer correctly in a category to earn its spoke.'],
       [CATS[3].c,'arts',`<b>Choose your risk:</b> Easy (100) ends your turn, Medium (150) earns a bonus spin, Hard (250) lets you pick your next category. Max ${MAXQ} questions a turn; on the last one, Medium earns a free lifeline and Hard a head start next turn.`],
       ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300), Swap question (250) or +15 seconds (150). Each once per question.'],
-      ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke.'],
+      ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke, once per round.'],
       [CATS[5].c,'sport','<b>The final:</b> rivals pick the category. Miss it and you retry next turn.'],
       ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, name a tune and answer a music question, 200 points each.']]:[]),
       ...(S.max?[[CATS[2].c,'past',`<b>Out of time?</b> After ${S.max} rounds${S.players.length>1?', the top two (most spokes, then points) play a best-of-5 showdown':', most spokes wins'}.`]]:[]),
@@ -1319,7 +1320,7 @@ app.addEventListener('click',e=>{
   else if(act==='cont')cont();
   else if(act==='pick')ask(i,'normal');
   else if(act==='final')ask(i,'final');
-  else if(act==='vic'){const v=victims().find(x=>x.i===i);if(v)ask(v.can[Math.random()*v.can.length|0],'steal',i)}
+  else if(act==='vic'){const v=victims().find(x=>x.i===i);if(v){cur().stole=S.round;ask(v.can[Math.random()*v.can.length|0],'steal',i)}}
   else if(act==='rematch')start(names(),S.max,S.timer,S.music);
   else if(act==='setup'){const n=names(),m=S.max,t=S.timer,mu=S.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render()}
 });
