@@ -856,11 +856,22 @@ function start(names,max,timer,music){
   stopTimer();
   S={phase:'play',max,timer,music:music!==false,mq:null,round:1,cur:0,turnQ:0,rot:0,winner:null,gain:null,
     players:names.map(n=>({name:n,chips:[0,0,0,0,0,0],pts:0,streak:0,right:0,asked:0})),
-    decks:newDecks(),tdeck:shuf(TUNES.map((_,i)=>i)),mdeck:shuf(MQ.map((_,i)=>i)),stage:{t:'howto'}};
+    decks:newDecks(),tdeck:tuneDeck(),mdeck:mqDeck(),stage:{t:'howto'}};
   render();
 }
 
-function newDecks(){return CATS.map(c=>({e:shuf(LV[c.id].e),m:shuf(LV[c.id].m),h:shuf(LV[c.id].h)}))}
+// questions seen in earlier games on this device are dealt last, so each new game starts with fresh ones
+let SEEN={};try{SEEN=JSON.parse(localStorage.getItem('sixspokes-seen')||'{}')||{}}catch(e){}
+function hsh(t){let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function markSeen(t){SEEN[hsh(t)]=1;try{localStorage.setItem('sixspokes-seen',JSON.stringify(SEEN))}catch(e){}}
+function fdeck(idx,text){
+  const un=[],se=[];idx.forEach(i=>(SEEN[hsh(text(i))]?se:un).push(i));
+  if(!un.length){se.forEach(i=>delete SEEN[hsh(text(i))]);return shuf(idx)}
+  return [...shuf(se),...shuf(un)];
+}
+function newDecks(){return CATS.map(c=>{const t=i=>Q[c.id][i][0];return{e:fdeck(LV[c.id].e,t),m:fdeck(LV[c.id].m,t),h:fdeck(LV[c.id].h,t)}})}
+const tuneDeck=()=>fdeck(TUNES.map((_,i)=>i),i=>'tune:'+TUNES[i][0]);
+const mqDeck=()=>fdeck(MQ.map((_,i)=>i),i=>MQ[i][0]);
 function mc(q){const order=shuf([0,1,2,3]);return{q:q[0],opts:order.map(k=>q[k+1]),ans:order.indexOf(0),right:q[1]}}
 function draw(ci,lv){
   // never repeat a question in a game: if this level runs dry, borrow from the nearest level; reshuffle only when the whole category is used up
@@ -868,7 +879,8 @@ function draw(ci,lv){
   let k=lv;
   if(!d[k].length)k={e:['m','h'],m:['e','h'],h:['m','e']}[lv].find(x=>d[x].length)||null;
   if(!k){S.decks[ci]=newDecks()[ci];return draw(ci,lv)}
-  return mc(Q[CATS[ci].id][S.decks[ci][k].pop()]);
+  const q=Q[CATS[ci].id][S.decks[ci][k].pop()];markSeen(q[0]);
+  return mc(q);
 }
 
 function ask(ci,mode,victim){
@@ -885,13 +897,13 @@ function askQ(ci,mode,victim,lv){
 function askMusic(){
   let d,extra;
   if(S.mq.n===0){
-    if(!S.tdeck.length)S.tdeck=shuf(TUNES.map((_,i)=>i));
-    const ti=S.tdeck.pop();
+    if(!S.tdeck.length)S.tdeck=tuneDeck();
+    const ti=S.tdeck.pop();markSeen('tune:'+TUNES[ti][0]);
     const wrong=shuf(TUNES.map((x,i)=>i).filter(i=>i!==ti)).slice(0,3).map(i=>TUNES[i][0]);
     d=mc(['Name that tune',TUNES[ti][0],...wrong]);extra={kind:'tune',ti,played:false};
   }else{
-    if(!S.mdeck.length)S.mdeck=shuf(MQ.map((_,i)=>i));
-    d=mc(MQ[S.mdeck.pop()]);extra={kind:'text'};
+    if(!S.mdeck.length)S.mdeck=mqDeck();
+    const mi=S.mdeck.pop();markSeen(MQ[mi][0]);d=mc(MQ[mi]);extra={kind:'text'};
   }
   S.gain=null;
   S.stage={t:'q',mode:'music',...d,...extra,left:extra.kind==='tune'?TLIM:LIM,lim:extra.kind==='tune'?TLIM:LIM,done:false};
