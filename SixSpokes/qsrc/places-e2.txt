@@ -1,0 +1,123 @@
+What is the capital of Afghanistan? | Kabul | Kandahar | Herat | Tashkent
+What is the capital of Bangladesh? | Dhaka | Chittagong | Kolkata | Sylhet
+What is the capital of Nepal? | Kathmandu | Pokhara | Lhasa | Thimphu
+What is the capital of the Maldives? | Malé | Colombo | Addu | Port Louis
+What is the capital of Singapore? | Singapore | Kuala Lumpur | Jakarta | Johor Bahru
+What is the capital of Taiwan? | Taipei | Kaohsiung | Taichung | Tainan
+What is the capital of North Korea? | Pyongyang | Seoul | Kaesong | Wonsan
+What is the capital of Cambodia? | Phnom Penh | Siem Reap | Vientiane | Battambang
+What is the capital of Laos? | Vientiane | Luang Prabang | Phnom Penh | Hanoi
+What is the capital of Syria? | Damascus | Aleppo | Homs | Beirut
+What is the capital of Lebanon? | Beirut | Tripoli | Damascus | Sidon
+What is the capital of Qatar? | Doha | Dubai | Manama | Muscat
+What is the capital of the United Arab Emirates? | Abu Dhabi | Dubai | Sharjah | Ajman
+What is the capital of Oman? | Muscat | Salalah | Doha | Sana'a
+What is the capital of Kuwait? | Kuwait City | Riyadh | Manama | Basra
+What is the capital of Algeria? | Algiers | Oran | Tunis | Constantine
+What is the capital of Tunisia? | Tunis | Sfax | Algiers | Tripoli
+What is the capital of Libya? | Tripoli | Benghazi | Tunis | Misrata
+What is the capital of Sudan? | Khartoum | Omdurman | Juba | Port Sudan
+What is the capital of Uganda? | Kampala | Entebbe | Nairobi | Kigali
+What is the official capital of Tanzania? | Dodoma | Arusha | Zanzibar City | Mwanza
+What is the capital of Zimbabwe? | Harare | Bulawayo | Lusaka | Gaborone
+What is the capital of Zambia? | Lusaka | Ndola | Harare | Lilongwe
+What is the capital of Senegal? | Dakar | Saint-Louis | Bamako | Banjul
+What is the capital of Venezuela? | Caracas | Maracaibo | Bogotá | Valencia
+What is the capital of Ecuador? | Quito | Guayaquil | Cuenca | Lima
+What is the capital of Uruguay? | Montevideo | Punta del Este | Buenos Aires | Asunción
+What is the capital of Paraguay? | Asunción | Montevideo | La Paz | Ciudad del Este
+What is the capital of Costa Rica? | San José | Limón | Managua | Panama City
+What is the capital of Panama? | Panama City | Colón | San José | Bogotá
+What is the capital of Bulgaria? | Sofia | Plovdiv | Varna | Bucharest
+What is the capital of Serbia? | Belgrade | Novi Sad | Zagreb | Sarajevo
+What is the capital of Slovakia? | Bratislava | Košice | Prague | Vienna
+What is the capital of Estonia? | Tallinn | Tartu | Riga | Helsinki
+What is the capital of Latvia? | Riga | Daugavpils | Tallinn | Vilnius
+What is the capital of Lithuania? | Vilnius | Kaunas | Riga | Minsk
+What is the capital of Belarus? | Minsk | Brest | Vilnius | Kyiv
+What is the capital of Albania? | Tirana | Durrës | Skopje | Podgorica
+What is the capital of Malta? | Valletta | Mdina | Sliema | Victoria
+What is the capital of Cyprus? | Nicosia | Limassol | Larnaca | Paphos
+What is the capital of Luxembourg? | Luxembourg City | Esch-sur-Alzette | Brussels | Metz
+What is the capital of Fiji? | Suva | Nadi | Apia | Port Vila
+Which country is home to the city of Rio de Janeiro? | Brazil | Argentina | Portugal | Colombia
+Which country is home to the city of Marseille? | France | Italy | Spain | Belgium
+Which country is home to the city of Naples? | Italy | Spain | Greece | France
+Which country is home to the city of Hamburg? | Germany | Netherlands | Denmark | Austria
+Which country is home to the city of Osaka? | Japan | South Korea | China | Taiwan
+Which country is home to the city of Busan? | South Korea | Japan | China | Vietnam
+Which country is home to the city of Lagos? | Nigeria | Ghana | Portugal | Kenya
+Which country is home to the city of Casablanca? | Morocco | Algeria | Tunisia | Egypt
+Which country is home to the city of Montreal? | Canada | France | United States | Belgium
+Which country is home to the city of Melbourne? | Australia | New Zealand | Canada | South Africa
+Which country is home to the city of Bangkok? | Thailand | Vietnam | Cambodia | Malaysia
+Which country is home to the city of Ho Chi Minh City? | Vietnam | Cambodia | Laos | Thailand
+Which country is home to the port city of Gdańsk? | Poland | Germany | Lithuania | Russia
+Which country is home to the city of Salzburg? | Austria | Germany | Switzerland | Italy
+Which country is home to the city of Antwerp? | Belgium | Netherlands | Luxembourg | France
+Which country is home to the city of Gothenburg? | Sweden | Norway | Denmark | Finland
+Which country is home to the city of St Petersburg? | Russia | Ukraine | Estonia | Finland
+Which country is home to the city of Toronto? | Canada | United States | Australia | Ireland
+Which country is home to the city of Cusco? | Peru | Bolivia | Mexico | Ecuador
+In which city is the Empire State Building? | New York | Chicago | Boston | Philadelphia
+In which city is the Burj Khalifa? | Dubai | Abu Dhabi | Doha | Riyadh
+In which city is the CN Tower? | Toronto | Vancouver | Montreal | Seattle
+In which city is the Space Needle? | Seattle | Portland | Vancouver | San Francisco
+In which city is the Gateway Arch? | St Louis | Chicago | Kansas City | Denver
+In which city is the Little Mermaid statue? | Copenhagen | Oslo | Stockholm | Amsterdam
+In which city is the Atomium? | Brussels | Antwerp | Amsterdam | Paris
+In which city is the Charles Bridge? | Prague | Budapest | Vienna | Kraków
+In which city is the Alhambra palace? | Granada | Seville | Córdoba | Toledo
+In which city is the Blue Mosque? | Istanbul | Ankara | Tehran | Cairo
+In which city are the Petronas Towers? | Kuala Lumpur | Singapore | Jakarta | Bangkok
+In which city is the Forbidden City? | Beijing | Shanghai | Tokyo | Seoul
+In which city is the Tower of London? | London | Windsor | Canterbury | York
+In which Scottish city is the castle on an extinct volcano called Castle Rock? | Edinburgh | Stirling | Glasgow | Inverness
+In which town is the Angel of the North sculpture? | Gateshead | Leeds | Sheffield | Carlisle
+In which city is the Rijksmuseum? | Amsterdam | Rotterdam | The Hague | Utrecht
+In which country is the Matterhorn, shared with Italy? | Switzerland | France | Austria | Germany
+In which country is the Serengeti? | Tanzania | Kenya | South Africa | Botswana
+In which country is Victoria Falls, shared with Zimbabwe? | Zambia | Botswana | Mozambique | Namibia
+In which country is Ayers Rock, also known as Uluru? | Australia | New Zealand | South Africa | United States
+In which country is the island of Bali? | Indonesia | Philippines | Thailand | Malaysia
+In which country is the island of Crete? | Greece | Italy | Turkey | Cyprus
+In which country is the island of Sicily? | Italy | Greece | Malta | Spain
+In which country is the island of Majorca? | Spain | Italy | Greece | Portugal
+In which country is the island of Corsica? | France | Italy | Spain | Greece
+In which country is the island of Tenerife? | Spain | Portugal | Morocco | Italy
+In which country is the island of Phuket? | Thailand | Indonesia | Malaysia | Vietnam
+To which country does Greenland belong? | Denmark | Canada | Norway | Iceland
+Which is the largest of the Canary Islands? | Tenerife | Gran Canaria | Lanzarote | Fuerteventura
+Which country is the most populous in Europe, counting Russia? | Russia | Germany | France | United Kingdom
+Which country has the largest population in South America? | Brazil | Argentina | Colombia | Peru
+What is the largest lake in Africa? | Lake Victoria | Lake Tanganyika | Lake Malawi | Lake Chad
+What is the largest lake in the UK by area? | Lough Neagh | Loch Lomond | Windermere | Loch Ness
+What is the largest lake in England? | Windermere | Ullswater | Coniston Water | Derwentwater
+Which national park in England contains Windermere? | Lake District | Peak District | Yorkshire Dales | Dartmoor
+Which famous ancient wall crosses northern England? | Hadrian's Wall | Offa's Dyke | Antonine Wall | Great Wall
+Which mountain is the highest in Wales? | Snowdon | Cadair Idris | Pen y Fan | Tryfan
+Which mountain is the highest in England? | Scafell Pike | Helvellyn | Skiddaw | Ben Nevis
+Which city is the largest in Scotland? | Glasgow | Edinburgh | Aberdeen | Dundee
+On which river does Newcastle stand? | Tyne | Tees | Wear | Tweed
+On which river does Liverpool stand? | Mersey | Dee | Ribble | Severn
+On which river does Glasgow stand? | Clyde | Forth | Tay | Dee
+What is the name of the channel island famous for its cows, next to Guernsey? | Jersey | Alderney | Sark | Herm
+Which sea is so salty that people float easily in it? | Dead Sea | Red Sea | Caspian Sea | Black Sea
+Which canal links the Mediterranean and the Red Sea? | Suez Canal | Panama Canal | Kiel Canal | Corinth Canal
+Which canal links the Atlantic and Pacific oceans? | Panama Canal | Suez Canal | Erie Canal | Nicaragua Canal
+Which waterfall lies on the US and Canada border? | Niagara Falls | Victoria Falls | Angel Falls | Iguazu Falls
+Which US state is home to Mount Rushmore? | South Dakota | North Dakota | Wyoming | Montana
+Which US state has the city of Miami? | Florida | Georgia | Texas | California
+Which US state has the city of Seattle? | Washington | Oregon | California | Idaho
+Which US state is called the Lone Star State? | Texas | Arizona | Nevada | Oklahoma
+Which US city is home to the Brooklyn Bridge? | New York | Boston | Chicago | Baltimore
+What is the capital of the US state of California? | Sacramento | Los Angeles | San Francisco | San Diego
+What is the capital of the US state of New York? | Albany | New York City | Buffalo | Rochester
+What is the capital of the US state of Texas? | Austin | Houston | Dallas | San Antonio
+Which country is shaped like a long thin strip down the west coast of South America? | Chile | Peru | Argentina | Ecuador
+Which two countries share the longest international border? | Canada and the United States | Russia and China | Argentina and Chile | Russia and Kazakhstan
+Which country is known for the fjords on its west coast and the city of Oslo? | Norway | Sweden | Iceland | Finland
+Which island nation is home to Reggae and Bob Marley? | Jamaica | Barbados | Trinidad and Tobago | Cuba
+Which country is the world's largest archipelago nation? | Indonesia | Philippines | Japan | Greece
+What is the largest city in Turkey? | Istanbul | Ankara | Izmir | Antalya
+What is the largest city in Brazil? | São Paulo | Rio de Janeiro | Brasília | Salvador

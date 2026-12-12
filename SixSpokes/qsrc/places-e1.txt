@@ -1,0 +1,122 @@
+What is the capital of France? | Paris | Lyon | Marseille | Nice
+What is the capital of Italy? | Rome | Milan | Naples | Florence
+What is the capital of Greece? | Athens | Thessaloniki | Sparta | Patras
+What is the capital of Russia? | Moscow | St Petersburg | Kazan | Novosibirsk
+What is the capital of China? | Beijing | Shanghai | Hong Kong | Guangzhou
+What is the capital of India? | New Delhi | Mumbai | Kolkata | Bangalore
+What is the capital of the United States? | Washington, D.C. | New York | Philadelphia | Boston
+What is the capital of Mexico? | Mexico City | Guadalajara | Cancún | Monterrey
+What is the capital of Brazil? | Brasília | Rio de Janeiro | São Paulo | Salvador
+What is the capital of Scotland? | Edinburgh | Glasgow | Aberdeen | Dundee
+What is the capital of Wales? | Cardiff | Swansea | Newport | Bangor
+What is the capital of Northern Ireland? | Belfast | Derry | Armagh | Newry
+What is the capital of Austria? | Vienna | Salzburg | Innsbruck | Graz
+What is the capital of the Netherlands? | Amsterdam | Rotterdam | Utrecht | Eindhoven
+What is the capital of Belgium? | Brussels | Antwerp | Bruges | Ghent
+What is the capital of Denmark? | Copenhagen | Aarhus | Odense | Aalborg
+What is the capital of Sweden? | Stockholm | Gothenburg | Malmö | Uppsala
+What is the capital of Finland? | Helsinki | Turku | Tampere | Oulu
+What is the capital of Poland? | Warsaw | Kraków | Gdańsk | Wrocław
+What is the capital of the Czech Republic? | Prague | Brno | Ostrava | Plzeň
+What is the capital of Croatia? | Zagreb | Split | Dubrovnik | Rijeka
+What is the capital of Romania? | Bucharest | Cluj-Napoca | Timișoara | Iași
+What is the capital of Ukraine? | Kyiv | Lviv | Odesa | Kharkiv
+What is the capital of Saudi Arabia? | Riyadh | Jeddah | Mecca | Dammam
+What is the capital of Iran? | Tehran | Isfahan | Shiraz | Tabriz
+What is the capital of Iraq? | Baghdad | Basra | Mosul | Erbil
+What is the capital of Jordan? | Amman | Petra | Aqaba | Irbid
+What is the capital of Pakistan? | Islamabad | Karachi | Lahore | Peshawar
+What is the capital of Indonesia? | Jakarta | Bali | Surabaya | Bandung
+What is the capital of the Philippines? | Manila | Cebu | Davao | Quezon
+What is the capital of Malaysia? | Kuala Lumpur | Penang | Malacca | Johor Bahru
+What is the capital of South Africa's Western Cape province? | Cape Town | Durban | Port Elizabeth | Bloemfontein
+What is the capital of Ghana? | Accra | Kumasi | Tamale | Takoradi
+What is the capital of Ethiopia? | Addis Ababa | Dire Dawa | Gondar | Mekele
+What is the capital of Morocco? | Rabat | Casablanca | Marrakesh | Fez
+What is the capital of Chile? | Santiago | Valparaíso | Concepción | Antofagasta
+What is the capital of Colombia? | Bogotá | Medellín | Cali | Cartagena
+What is the capital of Cuba? | Havana | Santiago de Cuba | Varadero | Trinidad
+What is the capital of Jamaica? | Kingston | Montego Bay | Ocho Rios | Negril
+In which city is Big Ben? | London | Manchester | Edinburgh | Dublin
+In which city is the Colosseum? | Rome | Athens | Naples | Venice
+In which city is the Sydney Opera House? | Sydney | Melbourne | Brisbane | Perth
+In which city is the Brandenburg Gate? | Berlin | Munich | Vienna | Hamburg
+In which city is the Kremlin's Red Square? | Moscow | St Petersburg | Kyiv | Minsk
+In which city is the Sagrada Família? | Barcelona | Madrid | Seville | Lisbon
+In which city is the Acropolis? | Athens | Rome | Istanbul | Cairo
+In which city is the Leaning Tower? | Pisa | Florence | Bologna | Verona
+In which country is the Taj Mahal? | India | Pakistan | Bangladesh | Nepal
+In which country is Machu Picchu? | Peru | Bolivia | Ecuador | Chile
+In which country is the Great Wall? | China | Mongolia | Japan | Korea
+In which country is Stonehenge? | England | Ireland | Wales | France
+In which country is Mount Fuji? | Japan | China | South Korea | Taiwan
+In which city is the Christ the Redeemer statue? | Rio de Janeiro | São Paulo | Buenos Aires | Lima
+In which city is Times Square? | New York | Chicago | Los Angeles | Boston
+In which city is the Hollywood sign? | Los Angeles | San Diego | Las Vegas | San Francisco
+In which US state is the Grand Canyon? | Arizona | Nevada | Utah | Colorado
+In which city is Buckingham Palace? | London | Windsor | Edinburgh | Oxford
+In which city is the Louvre museum? | Paris | Brussels | Lyon | Geneva
+In which city is the Vatican? | Rome | Milan | Florence | Turin
+Which river flows through London? | Thames | Severn | Trent | Mersey
+Which river flows through Paris? | Seine | Loire | Rhône | Rhine
+Which river flows through Rome? | Tiber | Po | Arno | Adige
+What is the largest country in the world by area? | Russia | Canada | China | United States
+What is the largest US state by area? | Alaska | Texas | California | Montana
+Which is the most populous US state? | California | Texas | Florida | New York
+How many continents are there, in the usual count? | 7 | 5 | 6 | 8
+Which continent is the coldest? | Antarctica | Europe | Asia | North America
+On which continent is Egypt? | Africa | Asia | Europe | Middle East
+On which continent is Argentina? | South America | North America | Africa | Europe
+Which ocean lies between Europe and North America? | Atlantic | Pacific | Indian | Arctic
+Which ocean surrounds the North Pole? | Arctic | Atlantic | Pacific | Southern
+Which country is directly north of the United States? | Canada | Greenland | Russia | Iceland
+Which country is directly south of the United States? | Mexico | Guatemala | Cuba | Panama
+Which country shares the island of Ireland with the UK? | Republic of Ireland | Scotland | Iceland | Isle of Man
+Which country is known as the Land of the Rising Sun? | Japan | China | Thailand | South Korea
+In which country would you find kangaroos in the wild? | Australia | South Africa | Brazil | India
+Which is the largest city in Australia by population? | Sydney | Melbourne | Brisbane | Canberra
+Which is the largest city in Canada by population? | Toronto | Montreal | Vancouver | Ottawa
+Which country has the largest population in the world? | India | China | United States | Indonesia
+What colour is the circle on Japan's flag? | Red | White | Yellow | Blue
+What leaf is on Canada's flag? | Maple | Oak | Fern | Birch
+Which country's flag is red with a white cross? | Switzerland | Sweden | Norway | Finland
+Which country's flag has a star and crescent on red? | Turkey | Egypt | Morocco | Greece
+What is the currency of Japan? | Yen | Yuan | Won | Ringgit
+What is the currency of the United Kingdom? | Pound sterling | Euro | Dollar | Krona
+What currency is used in Germany? | Euro | Mark | Franc | Krone
+What is the currency of India? | Rupee | Rupiah | Taka | Dinar
+What is the currency of Russia? | Rouble | Lira | Zloty | Hryvnia
+Which language is mainly spoken in Brazil? | Portuguese | Spanish | Brazilian | French
+Which language is mainly spoken in Mexico? | Spanish | Portuguese | English | Mayan
+Which language is mainly spoken in Austria? | German | Austrian | Hungarian | Czech
+Which country is home to the city of Venice? | Italy | France | Croatia | Greece
+Which country is home to the city of Munich? | Germany | Austria | Switzerland | Czech Republic
+Which country is home to the city of Porto? | Portugal | Spain | Brazil | Italy
+Which country is home to the city of Istanbul? | Turkey | Greece | Egypt | Iran
+Which country is home to the city of Dubai? | United Arab Emirates | Saudi Arabia | Qatar | Oman
+Which country is home to the city of Shanghai? | China | Japan | Singapore | Taiwan
+Which country is home to the city of Mumbai? | India | Pakistan | Sri Lanka | Bangladesh
+Which country is home to the city of Vancouver? | Canada | United States | Australia | New Zealand
+Which country is home to the city of Auckland? | New Zealand | Australia | Fiji | Samoa
+Which country is home to the city of Johannesburg? | South Africa | Kenya | Zimbabwe | Nigeria
+Which country is home to the city of Seville? | Spain | Portugal | Italy | Mexico
+Which country is home to the city of Geneva? | Switzerland | France | Belgium | Austria
+Which UK city is famous for the Beatles? | Liverpool | Manchester | Leeds | Birmingham
+Which English city has a famous university and the River Cam? | Cambridge | Oxford | Durham | York
+Which Scottish loch is famous for a legendary monster? | Loch Ness | Loch Lomond | Loch Awe | Loch Tay
+What is the highest mountain in the UK? | Ben Nevis | Snowdon | Scafell Pike | Ben Macdui
+What is the longest river in the UK? | Severn | Thames | Trent | Wye
+Which body of water separates England and France? | English Channel | North Sea | Irish Sea | Bay of Biscay
+Which sea lies between Britain and Scandinavia? | North Sea | Baltic Sea | Irish Sea | Norwegian Sea
+Which country is famous for tulips and windmills? | Netherlands | Belgium | Denmark | Germany
+Which city is known as the Big Apple? | New York | Chicago | Boston | Philadelphia
+Which US city is famous for casinos on the Strip? | Las Vegas | Reno | Atlantic City | Miami
+Which US state is nicknamed the Sunshine State? | Florida | California | Hawaii | Arizona
+Which island country lies just south of India? | Sri Lanka | Maldives | Madagascar | Mauritius
+Which country is a large island off the southeast coast of Africa? | Madagascar | Mauritius | Seychelles | Zanzibar
+Which is the largest country in Africa by area? | Algeria | Democratic Republic of the Congo | Sudan | Libya
+Which river is the longest in Africa? | Nile | Congo | Niger | Zambezi
+Which river flows through the Amazon rainforest? | Amazon | Orinoco | Paraná | Rio Grande
+What is the largest hot desert in the world? | Sahara | Arabian | Gobi | Kalahari
+What is the name of the large reef off northeast Australia? | Great Barrier Reef | Coral Sea Reef | Ningaloo Reef | Red Sea Reef
+In which country are the Swiss Alps? | Switzerland | Austria | Italy | France

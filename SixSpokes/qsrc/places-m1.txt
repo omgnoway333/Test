@@ -1,0 +1,123 @@
+What is the capital of Mauritania? | Nouakchott | Nouadhibou | Dakar | Bamako
+What is the capital of Mali? | Bamako | Timbuktu | Niamey | Ouagadougou
+What is the capital of Niger? | Niamey | Agadez | Bamako | N'Djamena
+What is the capital of Chad? | N'Djamena | Moundou | Niamey | Bangui
+What is the capital of Cameroon? | Yaoundé | Douala | Libreville | Abuja
+What is the capital of Angola? | Luanda | Huambo | Maputo | Kinshasa
+What is the capital of Mozambique? | Maputo | Beira | Luanda | Lilongwe
+What is the capital of Malawi? | Lilongwe | Blantyre | Lusaka | Maputo
+What is the capital of Botswana? | Gaborone | Francistown | Windhoek | Pretoria
+What is the capital of Namibia? | Windhoek | Walvis Bay | Gaborone | Luanda
+What is the capital of Rwanda? | Kigali | Butare | Kampala | Bujumbura
+What is the capital of Madagascar? | Antananarivo | Toamasina | Port Louis | Moroni
+What is the capital of the Democratic Republic of the Congo? | Kinshasa | Lubumbashi | Brazzaville | Kisangani
+What is the capital of the Republic of the Congo? | Brazzaville | Pointe-Noire | Kinshasa | Libreville
+What is the capital of Ivory Coast? | Yamoussoukro | Abidjan | Accra | Bouaké
+What is the capital of Somalia? | Mogadishu | Hargeisa | Djibouti | Asmara
+What is the capital of Eritrea? | Asmara | Massawa | Addis Ababa | Djibouti
+What is the capital of Uzbekistan? | Tashkent | Samarkand | Bukhara | Bishkek
+What is the capital of Kyrgyzstan? | Bishkek | Osh | Almaty | Dushanbe
+What is the capital of Tajikistan? | Dushanbe | Khujand | Tashkent | Ashgabat
+What is the capital of Turkmenistan? | Ashgabat | Türkmenabat | Dushanbe | Baku
+What is the capital of Azerbaijan? | Baku | Ganja | Yerevan | Tbilisi
+What is the capital of Armenia? | Yerevan | Gyumri | Baku | Tbilisi
+What is the capital of Moldova? | Chișinău | Tiraspol | Bucharest | Odesa
+What is the capital of North Macedonia? | Skopje | Ohrid | Sofia | Tirana
+What is the capital of Bosnia and Herzegovina? | Sarajevo | Mostar | Banja Luka | Zagreb
+What is the capital of Montenegro? | Podgorica | Kotor | Budva | Tirana
+What is the capital of Kosovo? | Pristina | Prizren | Skopje | Tirana
+What is the capital of Yemen, by its constitution? | Sana'a | Aden | Muscat | Taiz
+What is the capital of Bahrain? | Manama | Riffa | Doha | Kuwait City
+What is the capital of Sri Lanka, home of its parliament? | Sri Jayawardenepura Kotte | Colombo | Kandy | Galle
+What is the capital of Brunei? | Bandar Seri Begawan | Kota Kinabalu | Kuching | Muara
+What is the capital of East Timor? | Dili | Baucau | Kupang | Darwin
+What is the capital of Papua New Guinea? | Port Moresby | Lae | Honiara | Jayapura
+Which city is the seat of Bolivia's government? | La Paz | Sucre | Santa Cruz | Cochabamba
+What is the capital of Guatemala? | Guatemala City | Antigua | San Salvador | Tegucigalpa
+What is the capital of Honduras? | Tegucigalpa | San Pedro Sula | Managua | San Salvador
+What is the capital of El Salvador? | San Salvador | Santa Ana | Guatemala City | Managua
+What is the capital of Nicaragua? | Managua | León | Granada | Tegucigalpa
+What is the capital of the Dominican Republic? | Santo Domingo | Santiago | Punta Cana | Port-au-Prince
+What is the capital of Haiti? | Port-au-Prince | Cap-Haïtien | Santo Domingo | Kingston
+What is the capital of the Bahamas? | Nassau | Freeport | Kingston | Bridgetown
+What is the capital of Barbados? | Bridgetown | Speightstown | Castries | Kingstown
+What is the capital of Trinidad and Tobago? | Port of Spain | San Fernando | Scarborough | Bridgetown
+What is the capital of Guyana? | Georgetown | Paramaribo | Cayenne | Linden
+What is the capital of Suriname? | Paramaribo | Georgetown | Cayenne | Nieuw Nickerie
+What is the capital of Samoa? | Apia | Suva | Nuku'alofa | Pago Pago
+What is the capital of Tonga? | Nuku'alofa | Apia | Suva | Neiafu
+What is the capital of Western Australia? | Perth | Fremantle | Darwin | Adelaide
+What is the capital of the Australian state of Victoria? | Melbourne | Geelong | Ballarat | Sydney
+What is the capital of Queensland? | Brisbane | Gold Coast | Cairns | Townsville
+What is the capital of South Australia? | Adelaide | Darwin | Perth | Alice Springs
+What is the capital of Australia's Northern Territory? | Darwin | Alice Springs | Katherine | Cairns
+What is the capital of the Canadian province of British Columbia? | Victoria | Vancouver | Kelowna | Surrey
+What is the capital of the Canadian province of Quebec? | Quebec City | Montreal | Laval | Gatineau
+What is the capital of the Canadian province of Ontario? | Toronto | Ottawa | Hamilton | London
+What is the capital of the Canadian province of Alberta? | Edmonton | Calgary | Red Deer | Banff
+What is the capital of the US state of Florida? | Tallahassee | Miami | Orlando | Tampa
+What is the capital of the US state of Illinois? | Springfield | Chicago | Peoria | Rockford
+What is the capital of the US state of Pennsylvania? | Harrisburg | Philadelphia | Pittsburgh | Scranton
+What is the capital of the US state of Nevada? | Carson City | Las Vegas | Reno | Henderson
+What is the capital of the US state of Washington? | Olympia | Seattle | Spokane | Tacoma
+What is the capital of the US state of Massachusetts? | Boston | Worcester | Cambridge | Springfield
+What is the capital of the US state of Hawaii? | Honolulu | Hilo | Lahaina | Kailua
+What is the capital of the US state of Alaska? | Juneau | Anchorage | Fairbanks | Sitka
+What is the capital of the US state of Georgia? | Atlanta | Savannah | Augusta | Macon
+What is the capital of the US state of Colorado? | Denver | Boulder | Colorado Springs | Aspen
+What is the capital of the US state of Louisiana? | Baton Rouge | New Orleans | Shreveport | Lafayette
+What is the capital of the US state of Arizona? | Phoenix | Tucson | Flagstaff | Mesa
+What is the capital of the US state of Oregon? | Salem | Portland | Eugene | Bend
+How many US states are there? | 50 | 48 | 51 | 52
+Which two US states are not connected to the other 48? | Alaska and Hawaii | Alaska and Maine | Hawaii and Florida | Alaska and Washington
+Which US state is nicknamed the Big Sky Country? | Montana | Wyoming | Idaho | Colorado
+Which US state is nicknamed the Garden State? | New Jersey | Connecticut | Delaware | Vermont
+Which US state is home to the city of New Orleans? | Louisiana | Mississippi | Alabama | Texas
+Which US state is home to the city of Nashville? | Tennessee | Kentucky | Georgia | Alabama
+Which US state is home to Yellowstone National Park's Old Faithful geyser? | Wyoming | Montana | Idaho | Colorado
+Which US state contains most of the Everglades? | Florida | Louisiana | Georgia | South Carolina
+Which US state has the most people living in it after California? | Texas | Florida | New York | Pennsylvania
+Which Canadian province is mostly French-speaking? | Quebec | Ontario | New Brunswick | Manitoba
+Which is the largest Canadian province by area? | Quebec | Ontario | British Columbia | Alberta
+Which Canadian territory's capital is Whitehorse? | Yukon | Northwest Territories | Nunavut | Alaska
+Which German city is home to the Oktoberfest? | Munich | Berlin | Frankfurt | Cologne
+Which German city is famous for its twin-spired Gothic cathedral on the Rhine? | Cologne | Bonn | Düsseldorf | Mainz
+Which Italian city is known as the fashion capital and home to La Scala? | Milan | Turin | Rome | Florence
+Which Italian city is home to Michelangelo's David? | Florence | Rome | Venice | Milan
+Which Italian city was buried by Mount Vesuvius in AD 79? | Pompeii | Naples | Herculaneum | Sorrento
+Which French city is famous for its film festival on the Riviera? | Cannes | Nice | Monaco | Saint-Tropez
+Which French region is famous for sparkling wine? | Champagne | Burgundy | Bordeaux | Alsace
+Which Spanish city is home to the Guggenheim museum designed by Frank Gehry? | Bilbao | Madrid | Valencia | Barcelona
+Which Spanish city hosts the Running of the Bulls? | Pamplona | Seville | Madrid | Valencia
+Which Portuguese region is famous for its southern beaches? | Algarve | Alentejo | Douro | Minho
+Which Greek island is famous for white houses and blue domes in Oia? | Santorini | Mykonos | Corfu | Rhodes
+Which Croatian walled city was a filming location for King's Landing? | Dubrovnik | Split | Zadar | Pula
+Which Belgian city is famous for its canals and medieval centre? | Bruges | Ghent | Liège | Namur
+Which Dutch city is the seat of the government and the International Court of Justice? | The Hague | Amsterdam | Rotterdam | Utrecht
+Which Irish city is known for its Claddagh rings and western coast? | Galway | Cork | Limerick | Sligo
+Which is the second largest city in the Republic of Ireland? | Cork | Galway | Limerick | Waterford
+Which English city is home to the Roman Baths? | Bath | Chester | York | Colchester
+Which English city has a famous Minster and medieval walls, and was called Eboracum by the Romans? | York | Chester | Lincoln | Durham
+Which English county is nicknamed God's Own County? | Yorkshire | Lancashire | Kent | Devon
+Which English county is known as the Garden of England? | Kent | Surrey | Sussex | Hampshire
+Which county contains Land's End? | Cornwall | Devon | Dorset | Somerset
+Which Scottish islands include Skye and Mull? | Inner Hebrides | Outer Hebrides | Orkney | Shetland
+Which Welsh island is linked to the mainland by the Menai Bridge? | Anglesey | Bardsey | Caldey | Holy Island
+Which city is the capital of the Isle of Man? | Douglas | Ramsey | Peel | Castletown
+Which UK city was European Capital of Culture in 2008? | Liverpool | Glasgow | Belfast | Newcastle
+Which Middle Eastern city is sacred to Judaism, Christianity and Islam? | Jerusalem | Mecca | Damascus | Baghdad
+Which city is the holiest in Islam? | Mecca | Medina | Jerusalem | Karbala
+Which ancient Egyptian site is home to the temples of Karnak? | Luxor | Aswan | Giza | Alexandria
+Which African country has Timbuktu? | Mali | Niger | Mauritania | Burkina Faso
+Which African country is famous for the Okavango Delta? | Botswana | Namibia | Zambia | Angola
+Which African mountain range runs across Morocco, Algeria and Tunisia? | Atlas Mountains | Drakensberg | Ruwenzori | Ethiopian Highlands
+Which country is home to the Masai Mara reserve? | Kenya | Tanzania | Uganda | Rwanda
+Which island off East Africa is famous for spices and Stone Town? | Zanzibar | Madagascar | Mauritius | Pemba
+Which Asian country has the most people after India and China? | Indonesia | Pakistan | Bangladesh | Japan
+Which country is made up of over 7,000 islands, with Manila as capital? | Philippines | Indonesia | Japan | Malaysia
+Which Japanese city was the imperial capital for over a thousand years? | Kyoto | Osaka | Nara | Hiroshima
+Which Chinese city is famous for the Terracotta Army? | Xi'an | Beijing | Nanjing | Chengdu
+Which Indian state is famous for its backwaters and houseboats? | Kerala | Goa | Tamil Nadu | Karnataka
+Which Indian city is known as the Pink City? | Jaipur | Jodhpur | Udaipur | Agra
+Which river is sacred to Hindus and flows through Varanasi? | Ganges | Indus | Brahmaputra | Yamuna
+Which Vietnamese bay is famous for its limestone islands? | Ha Long Bay | Phang Nga Bay | Manila Bay | Cam Ranh Bay
