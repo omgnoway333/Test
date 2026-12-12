@@ -587,7 +587,25 @@ function getAC(){
     return ac;
   }catch(e){return null}
 }
+const APPLE_TOUCH=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.platform||'')&&navigator.maxTouchPoints>1);
+let sil=null;
+function silentLoop(on){
+  if(!APPLE_TOUCH)return;
+  try{
+    if(on){
+      if(!sil){
+        const n=4000,b=new Uint8Array(44+n*2),v=new DataView(b.buffer),w=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+        w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+        v.setUint32(24,8000,true);v.setUint32(28,16000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+        let bin='';b.forEach(x=>bin+=String.fromCharCode(x));
+        sil=new Audio('data:audio/wav;base64,'+btoa(bin));sil.loop=true;sil.setAttribute('playsinline','');sil.preload='auto';
+      }
+      if(sil.paused)sil.play().catch(()=>{});
+    }else if(sil&&!sil.paused)sil.pause();
+  }catch(e){}
+}
 function unlockAudio(){
+  if(bgm.on||(typeof S!=='undefined'&&S&&S.mq))silentLoop(true);
   const c=getAC();if(!c)return;
   if(c.state!=='running'){
     c.resume().catch(()=>{});
@@ -661,7 +679,7 @@ function musBtn(){
 }
 
 function playTune(ti){
-  stopTune();
+  stopTune();silentLoop(true);
   if(!getAC())return;ac.resume().catch(()=>{});
   const [,tempo,notes]=TUNES[ti],spb=60/tempo;
   bus=ac.createGain();bus.gain.value=.9;bus.connect(ac.destination);
@@ -1265,7 +1283,7 @@ app.addEventListener('submit',e=>{
 });
 $('#musBtn').addEventListener('click',()=>{
   bgm.on=!bgm.on;try{localStorage.setItem('sixspokes-music',bgm.on?'on':'off')}catch(e){}
-  if(bgm.on)unlockAudio();musBtn();bgmSync();
+  if(bgm.on)unlockAudio();else if(!S.mq)silentLoop(false);musBtn();bgmSync();
 });
 ['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,true));
 musBtn();
