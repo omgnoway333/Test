@@ -284,7 +284,12 @@ input[type=text]:focus{border-color:var(--acc)}
 
 /* ===== stage look: textures, gloss and game-show lights ===== */
 body{display:flex;flex-direction:column}
-#app{flex:1 0 auto;display:flex;flex-direction:column}
+#app{flex:1 0 auto;display:flex;flex-direction:column;padding:10px 0 calc(var(--floor) + 4px)}
+:root{--floor:clamp(54px,9vh,86px)}
+#bg svg.floor{inset:auto 0 0 0;height:var(--floor)}
+#bg .feet{position:absolute;left:7%;right:7%;bottom:calc(var(--floor) - 30px);height:22px;display:flex;justify-content:space-between;align-items:center}
+#bg .feet i{width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,210,63,.6),0 0 18px 6px rgba(255,210,63,.25)}
+@keyframes fglow{from{opacity:.6}to{opacity:1}}#bg .feet i.bulb{animation:fglow 1.6s ease-in-out infinite alternate}#bg .feet i.b2{animation-delay:.8s}
 #app>*{width:100%;margin-block:auto}
 .play{align-items:center}
 #bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
@@ -926,27 +931,22 @@ function backdrop(){
   let stars='';
   for(let i=0;i<34;i++){const x=120+(i*137.5)%760,y=40+(i*89.3)%420;stars+=`<circle class="tw" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${1+(i%3)*.55}" fill="#fff" style="animation-delay:${(i%7)*.4}s"/>`}
   // footlights along the front of the stage
-  let feet='';for(let i=0;i<15;i++){const t=i/14,x=110+t*780,y=628+Math.pow((t-.5)*2,2)*26;feet+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="url(#fl)"/><circle class="${i%2?'bulb b2':'bulb'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.4" fill="#fff3c4"/>`}
   // curtain swag (left), mirrored for the right
   const cur=`<path d="M-10 -10H104C92 120 74 250 80 360C84 420 98 455 108 480C84 505 56 560 34 640L-10 700Z" fill="url(#fold)"/><path d="M-10 -10H104C92 120 74 250 80 360C84 420 98 455 108 480C84 505 56 560 34 640L-10 700Z" fill="url(#shade)"/>`;
   let scal='';for(let i=0;i<10;i++){const x=i*100;scal+=`<path d="M${x} 58Q${x+50} 118 ${x+100} 58" fill="#4a0e36"/><path d="M${x+4} 66Q${x+50} 116 ${x+96} 66" fill="none" stroke="#ffd23f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`}
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+  let feet='';for(let i=0;i<15;i++)feet+=`<i class="${i%2?'bulb b2':'bulb'}"></i>`;
+  // the stage floor keeps one height at the bottom of the screen; the game sits above it
+  const floor=`<svg class="floor" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2678"/><stop offset=".35" stop-color="#1d1245"/><stop offset="1" stop-color="#0b0620"/></linearGradient><radialGradient id="sheen" cx=".5" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path d="M-40 100L40 20Q500 0 960 20L1040 100Z" fill="url(#floor)"/><ellipse cx="500" cy="50" rx="400" ry="45" fill="url(#sheen)"/><path d="M40 20Q500 0 960 20" fill="none" stroke="#ffd23f" stroke-opacity=".55" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><div class="feet">${feet}</div>`;
+  return `${floor}<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="30" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#3b0a2b"/><stop offset=".45" stop-color="#8a1c5c"/><stop offset=".6" stop-color="#a4286d"/><stop offset="1" stop-color="#3b0a2b"/></linearGradient>
     <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12082a" stop-opacity=".1"/><stop offset=".7" stop-color="#12082a" stop-opacity=".35"/><stop offset="1" stop-color="#12082a" stop-opacity=".75"/></linearGradient>
-    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2678"/><stop offset=".35" stop-color="#1d1245"/><stop offset="1" stop-color="#0b0620"/></linearGradient>
-    <radialGradient id="sheen" cx=".5" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="fl"><stop offset="0" stop-color="#ffd23f" stop-opacity=".55"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient>
     ${gdefs}</defs>
     ${bok}
     <polygon points="140,-20 220,-20 520,${H} 270,${H}" fill="url(#beam)"/>
     <polygon points="780,-20 860,-20 730,${H} 480,${H}" fill="url(#beam)"/>
     <polygon points="470,-20 530,-20 640,${H} 360,${H}" fill="url(#beam)" opacity=".55"/>
     ${hexes}${stars}
-    <path d="M-40 ${H}L60 630Q500 596 940 630L1040 ${H}Z" fill="url(#floor)"/>
-    <ellipse cx="500" cy="664" rx="380" ry="50" fill="url(#sheen)"/>
-    <path d="M60 630Q500 596 940 630" fill="none" stroke="#ffd23f" stroke-opacity=".5" stroke-width="2.5"/>
-    ${feet}
     ${cur}<g transform="translate(1000 0) scale(-1 1)">${cur}</g>
   </svg><svg class="valance" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="val" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0720"/><stop offset="1" stop-color="#6d1549"/></linearGradient></defs><rect x="-10" y="-10" width="1020" height="70" fill="url(#val)"/>${scal}</svg>`;
 }
@@ -1548,7 +1548,8 @@ function render(){
 function fit(){
   const el=$('#app').firstElementChild;if(!el)return;
   el.style.zoom='';
-  const avail=innerHeight-$('.bar').offsetHeight-2;
+  const cs=getComputedStyle($('#app'));
+  const avail=innerHeight-$('.bar').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;
   let z=1;
   for(let i=0;i<4;i++){
     const h=el.getBoundingClientRect().height;
