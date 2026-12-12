@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Six Spokes trivia</title>
-<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions, where harder answers earn more points and keep your turn going, and every third round is a music round where players name synthesised tunes. Upbeat game-show background music plays throughout, with a mute button, or the host can link a Spotify playlist to play instead. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
+<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a game-show category wheel with a gold bulb rim, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Choose Easy, Medium or Hard questions, where harder answers earn more points and keep your turn going, and every third round is a music round where players name synthesised tunes. A playtest log on the setup screen records game length, how games end and rematches. Upbeat game-show background music plays throughout, with a mute button, or the host can link a Spotify playlist to play instead. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -63,6 +63,19 @@ button:disabled{cursor:default}
 .steps li{background:rgba(39,27,77,.85);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:12px 14px;font-size:15px;display:flex;gap:12px;align-items:center}
 .coin{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--dark);box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.4)}
 .coin .ico{width:20px;height:20px}
+.lg{max-width:1240px;margin:auto;padding:clamp(16px,3vh,40px) max(4vw,16px);display:grid;gap:clamp(12px,2vh,20px)}
+.lghead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.lghead h1{font-size:clamp(28px,4vw,44px)}
+.lgbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lgbtns .big{min-height:48px;font-size:16px;padding:0 28px}.lgnote{margin:0}
+.lgfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.lgfig div{background:var(--card);border-radius:18px;padding:14px 16px}
+.lgfig b{display:block;font:900 clamp(26px,3.4vw,40px)/1.05 Unbounded,sans-serif;color:var(--acc)}.lgfig span{color:var(--mut);font-size:14px}
+.lggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}.lggrid section{background:var(--card);border-radius:18px;padding:14px 16px;display:grid;gap:7px;align-content:start}
+.lggrid h2{font-size:15px;margin-bottom:2px}
+.lgbar{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px}.lgbar div{height:10px;background:var(--deep);border-radius:99px;overflow:hidden}
+.lgbar i{display:block;height:100%;border-radius:99px}.lgbar b{text-align:right;font-weight:800}.lgbar small{color:var(--mut);font-weight:600}
+.lgt{width:100%;border-collapse:collapse;font-size:14px}.lgt th{text-align:left;color:var(--mut);font-weight:700;padding:6px 8px;border-bottom:1px solid var(--line)}.lgt td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06)}
+.scroll{overflow-x:auto}
+.lglink{justify-self:center;min-height:40px;font-size:14px}
+@media(max-width:700px){.lgfig{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:26px;padding:clamp(18px,3vw,30px);display:grid;gap:20px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .card h2{font-size:24px}
 .prow{display:grid;grid-template-columns:40px minmax(0,1fr) 44px;gap:10px;align-items:center}
@@ -878,7 +891,7 @@ function start(names,max,timer,music){
   S={phase:'play',max,timer,music:music!==false,mq:null,round:1,cur:0,turnQ:0,rot:0,winner:null,gain:null,
     players:names.map(n=>({name:n,chips:[0,0,0,0,0,0],pts:0,streak:0,right:0,asked:0})),
     decks:newDecks(),tdeck:tuneDeck(),mdeck:mqDeck(),stage:{t:'howto'}};
-  render();
+  logNew();render();
 }
 
 // questions seen in earlier games on this device are dealt last, so each new game starts with fresh ones
@@ -987,6 +1000,7 @@ function answer(i){
   const p=cur(),cat=st.mode==='music'?MUSIC:CATS[st.ci];
   p.asked++;
   st.ok=i===st.ans;
+  logQ(st);
   if(st.mode==='sd'){
     const d=S.sd;(S.cur===d.a?d.ra:d.rb).push(st.ok?1:0);if(st.ok)p.right++;
     sdCheck();
@@ -1067,7 +1081,7 @@ function useLife(k){
   if(!lifeOK(k))return;
   const st=S.stage,p=cur();
   if((p.free||0)>0)p.free--;else p.pts-=LIFE[k].cost;
-  st.used={[k]:1};p.lifeRound=S.round;
+  st.used={[k]:1};p.lifeRound=S.round;if(S.log)S.log.life++;
   const live=[0,1,2,3].filter(i=>!(st.gone&&st.gone.includes(i)));
   if(k==='fifty'){
     const wrong=shuf(live.filter(i=>i!==st.ans));
@@ -1143,6 +1157,7 @@ function turnStart(){
 function end(why){
   stopTimer();stopTune();
   S.phase='over';S.why=why;
+  logEnd(why);
   render();
   fanfare();
   if(!reduced){
@@ -1151,6 +1166,72 @@ function end(why){
     setTimeout(()=>{c.innerHTML=''},6500);
   }
 }
+
+// ---------- playtest log: kept on this device only ----------
+let LOG=[];try{LOG=JSON.parse(localStorage.getItem('sixspokes-log')||'[]')||[]}catch(e){}
+function logSave(){try{localStorage.setItem('sixspokes-log',JSON.stringify(LOG.slice(-200)))}catch(e){}}
+function logNew(){
+  S.log={id:Date.now(),t0:Date.now(),names:S.players.map(p=>p.name),max:S.max,timer:S.timer,music:S.music,own:own.on,
+    cat:CATS.map(()=>[0,0]),lv:{e:[0,0],m:[0,0],h:[0,0]},mus:[0,0],fin:[0,0],steal:[0,0],sd:0,life:0,q:0};
+}
+function logQ(st){
+  const L=S.log;if(!L)return;const ok=st.ok?1:0;L.q++;
+  if(st.mode==='sd'){L.sd++;return}
+  if(st.mode==='music'){L.mus[0]++;L.mus[1]+=ok;return}
+  L.cat[st.ci][0]++;L.cat[st.ci][1]+=ok;
+  if(st.mode==='final'){L.fin[0]++;L.fin[1]+=ok;return}
+  if(st.lv&&L.lv[st.lv]){L.lv[st.lv][0]++;L.lv[st.lv][1]+=ok}
+  if(st.mode==='steal'){L.steal[0]++;L.steal[1]+=ok}
+}
+function logEnd(why){
+  const L=S.log;if(!L||L.done)return;L.done=1;
+  const w=S.winner!=null?S.winner:(why==='rounds'?ranking()[0].i:null);
+  LOG.push({...L,t1:Date.now(),mins:Math.round((Date.now()-L.t0)/6000)/10,why,rounds:S.round,
+    winner:w!=null?S.players[w].name:'',spokes:S.players.map(p=>count(p)),rematch:false});
+  logSave();
+}
+function logRematch(){const L=LOG[LOG.length-1];if(L&&S.log&&L.id===S.log.id){L.rematch=true;logSave()}}
+const WHY={final:'Won on the board',showdown:'Showdown',rounds:'Most spokes',quit:'Quit early'};
+const pc=(a)=>a&&a[0]?Math.round(a[1]/a[0]*100)+'%':'–';
+function logHTML(){
+  const done=LOG.filter(g=>g.why!=='quit'),n=LOG.length;
+  const avg=k=>done.length?Math.round(done.reduce((a,g)=>a+(+g[k]||0),0)/done.length*10)/10:'–';
+  const sum=f=>LOG.reduce((a,g)=>{const v=f(g);return[a[0]+v[0],a[1]+v[1]]},[0,0]);
+  const ends=Object.keys(WHY).map(k=>[k,LOG.filter(g=>g.why===k).length]);
+  const bar=(label,v,max,txt,c)=>`<div class="lgbar"><span>${label}</span><div><i style="width:${max?Math.round(v/max*100):0}%;background:${c||'var(--acc)'}"></i></div><b>${txt}</b></div>`;
+  const reAsk=done.length?Math.round(done.filter(g=>g.rematch).length/done.length*100)+'%':'–';
+  const cats=CATS.map((c,i)=>{const a=sum(g=>g.cat[i]);return bar(esc(c.short),a[0]?a[1]:0,a[0]||1,pc(a)+(a[0]?` <small>of ${a[0]}</small>`:''),c.c)}).join('');
+  const lvs=['e','m','h'].map(k=>{const a=sum(g=>g.lv[k]);return bar(LEVELS[k].name,a[1],a[0]||1,pc(a)+(a[0]?` <small>of ${a[0]}</small>`:''))}).join('');
+  const d=t=>new Date(t).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const rows=LOG.slice(-8).reverse().map(g=>`<tr><td>${d(g.t0)}</td><td>${g.names.length}</td><td>${g.mins} min</td><td>${g.rounds}</td><td>${WHY[g.why]||esc(g.why)}</td><td>${esc(g.winner||'–')}</td><td>${g.rematch?'Yes':'No'}</td></tr>`).join('');
+  return `<div class="lg">
+    <div class="lghead"><h1>Playtest log</h1><div class="lgbtns">
+      <button type="button" class="ghost" data-act="logcopy">Copy as spreadsheet</button>
+      <button type="button" class="ghost" data-act="logclear">${clearArm?'Tap again to delete all':'Clear log'}</button>
+      <button type="button" class="big" data-act="logback">Back</button></div></div>
+    <p class="mut lgnote" id="logMsg">${n?`${n} game${n>1?'s':''} recorded on this device. Nothing leaves the iPad unless you copy it.`:'No games yet. Play a game to the end and it is recorded here automatically.'}</p>
+    ${n?`<div class="lgfig">
+      <div><b>${avg('mins')}</b><span>avg minutes</span></div>
+      <div><b>${avg('rounds')}</b><span>avg rounds</span></div>
+      <div><b>${done.length?Math.round(done.filter(g=>g.why==='final').length/done.length*100)+'%':'–'}</b><span>won on the board</span></div>
+      <div><b>${reAsk}</b><span>asked for a rematch</span></div></div>
+    <div class="lggrid">
+      <section><h2>How games ended</h2>${ends.map(([k,v])=>bar(WHY[k],v,n,v)).join('')}
+        <p class="hint">Final questions right: ${pc(sum(g=>g.fin))} · Steals won: ${pc(sum(g=>g.steal))} · Lifelines per game: ${Math.round(LOG.reduce((a,g)=>a+g.life,0)/n*10)/10}</p></section>
+      <section><h2>Right answers by category</h2>${cats}</section>
+      <section><h2>Right answers by level</h2>${lvs}<p class="hint">Music round: ${pc(sum(g=>g.mus))}</p></section>
+    </div>
+    <div class="scroll"><table class="lgt"><thead><tr><th>Started</th><th>Players</th><th>Length</th><th>Rounds</th><th>Ended</th><th>Winner</th><th>Rematch</th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+  </div>`;
+}
+function logCSV(){
+  const h=['started','players','names','minutes','rounds','max_rounds','ended','winner','rematch','questions','lifelines','finals_tried','finals_right','steals_tried','steals_won','music_asked','music_right',
+    ...['e','m','h'].flatMap(k=>[k+'_asked',k+'_right']),...CATS.flatMap(c=>[c.id+'_asked',c.id+'_right']),'spokes','spotify'];
+  const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  return [h.join(','),...LOG.map(g=>[new Date(g.t0).toLocaleString(),g.names.length,g.names.join(' / '),g.mins,g.rounds,g.max||'none',WHY[g.why]||g.why,g.winner,g.rematch?'yes':'no',g.q,g.life,
+    g.fin[0],g.fin[1],g.steal[0],g.steal[1],g.mus[0],g.mus[1],...['e','m','h'].flatMap(k=>g.lv[k]),...g.cat.flat(),g.spokes.join(' / '),g.own?'yes':'no'].map(q).join(','))].join('\n');
+}
+let clearArm=0;
 
 function ranking(){
   return S.players.map((p,i)=>({p,i})).sort((a,b)=>
@@ -1195,6 +1276,7 @@ function setupHTML(){
           <p class="mut" id="ownMsg">${ownHint()}</p></div>`:''}</div>
       <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span></div>
       <button class="big" type="submit">Start game</button>
+      <button type="button" class="ghost lglink" data-act="log">Playtest log${LOG.length?` · ${LOG.length} game${LOG.length>1?'s':''}`:''}</button>
     </form>
   </div>`;
 }
@@ -1369,7 +1451,7 @@ function overHTML(){
 
 function render(){
   const a=$('#app');
-  if(S.phase==='setup')a.innerHTML=setupHTML();
+  if(S.phase==='setup')a.innerHTML=S.viewLog?logHTML():setupHTML();
   else if(S.phase==='play')a.innerHTML=`<div class="play"><section class="stage">${stageHTML()}</section><aside class="board">${boardHTML()}</aside></div>`;
   else a.innerHTML=overHTML();
   if(S.phase==='play'&&bOpen)a.insertAdjacentHTML('beforeend',boardModal());else bOpen=false;
@@ -1420,6 +1502,10 @@ app.addEventListener('click',e=>{
   else if(act==='max'){S.setup.max=+b.dataset.v;render()}
   else if(act==='timer'){S.setup.timer=b.dataset.v==='1';render()}
   else if(act==='music'){S.setup.music=b.dataset.v==='1';render()}
+  else if(act==='log'){S.viewLog=1;clearArm=0;$('#confetti').innerHTML='';render()}
+  else if(act==='logback'){S.viewLog=0;render()}
+  else if(act==='logclear'){if(!clearArm){clearArm=1;render();setTimeout(()=>{if(clearArm){clearArm=0;if(S.viewLog)render()}},3000)}else{clearArm=0;LOG=[];logSave();render()}}
+  else if(act==='logcopy'){const m=$('#logMsg');const t=logCSV();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(m)m.textContent='Copied. Paste it into Numbers, Excel or Google Sheets.'},()=>{if(m)m.textContent='Copying was blocked here. Try again, or take a screenshot of this page.'})}
   else if(act==='ownDJ'){own.url=DJ_URL;ownSave();ownLink();render()}
   else if(act==='own'){own.on=b.dataset.v==='1';ownSave();audioMode();ownLink();render();bgmSync();musBtn()}
   else if(act==='lv'){const st=S.stage;askQ(st.ci,st.mode,st.victim,b.dataset.v)}
@@ -1437,7 +1523,7 @@ app.addEventListener('click',e=>{
   else if(act==='pick')ask(i,'normal');
   else if(act==='final')ask(i,'final');
   else if(act==='vic'){const v=victims().find(x=>x.i===i);if(v){cur().stole=S.round;ask(v.can[Math.random()*v.can.length|0],'steal',i)}}
-  else if(act==='rematch')start(names(),S.max,S.timer,S.music);
+  else if(act==='rematch'){logRematch();start(names(),S.max,S.timer,S.music)}
   else if(act==='setup'){const n=names(),m=S.max,t=S.timer,mu=S.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render()}
 });
 app.addEventListener('input',e=>{
@@ -1460,6 +1546,7 @@ musBtn();ownLink();
 document.addEventListener('mousemove',()=>document.body.classList.remove('still'));
 $('#newBtn').addEventListener('click',()=>{
   if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
+  if(S.phase==='play')logEnd('quit');
   stopTimer();stopTune();const n=names(),m=S.max??6,t=S.timer??true,mu=S.music??S.setup?.music;S=fresh(n);S.setup.max=m;S.setup.timer=t;S.setup.music=mu;render();
 });
 document.addEventListener('keydown',e=>{
