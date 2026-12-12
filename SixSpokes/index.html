@@ -1028,7 +1028,7 @@ function sdStrip(){
 }
 function lifeOK(k){
   const st=S.stage,p=cur();
-  if(st.t!=='q'||st.done||st.mode==='sd'||(st.used&&st.used[k]))return false;
+  if(st.t!=='q'||st.done||st.mode==='sd'||st.used||p.lifeRound===S.round)return false;
   if(k==='time'&&!S.timer)return false;
   if(k==='swap'&&st.mode==='music')return false;
   return (p.free||0)>0||p.pts>=LIFE[k].cost;
@@ -1036,16 +1036,16 @@ function lifeOK(k){
 function lifeHTML(){
   const st=S.stage,p=cur(),free=p.free||0;
   const ks=Object.keys(LIFE).filter(k=>!(k==='time'&&!S.timer)&&!(k==='swap'&&st.mode==='music'));
-  return `<div class="lifes" role="group" aria-label="Lifelines"><span class="lbl2">Lifelines${free?` · <b>${free} free</b>`:''}</span>${ks.map(k=>{
+  return `<div class="lifes" role="group" aria-label="Lifelines"><span class="lbl2">Lifelines${p.lifeRound===S.round?' · <b>one per round, used</b>':' · one per round'}${free?` · <b>${free} free</b>`:''}</span>${ks.map(k=>{
     const used=st.used&&st.used[k];
-    return `<button type="button" class="life" data-act="life" data-v="${k}" title="${LIFE[k].tip}" ${lifeOK(k)?'':'disabled'}>${LIFE[k].name}<small>${used?'Used':free?'Free':LIFE[k].cost+' pts'}</small></button>`;
+    return `<button type="button" class="life" data-act="life" data-v="${k}" title="${LIFE[k].tip}" ${lifeOK(k)?'':'disabled'}>${LIFE[k].name}<small>${used?'Used':p.lifeRound===S.round?'Next round':free?'Free':LIFE[k].cost+' pts'}</small></button>`;
   }).join('')}</div>`;
 }
 function useLife(k){
   if(!lifeOK(k))return;
   const st=S.stage,p=cur();
   if((p.free||0)>0)p.free--;else p.pts-=LIFE[k].cost;
-  st.used={...(st.used||{}),[k]:1};
+  st.used={[k]:1};p.lifeRound=S.round;
   const live=[0,1,2,3].filter(i=>!(st.gone&&st.gone.includes(i)));
   if(k==='fifty'){
     const wrong=shuf(live.filter(i=>i!==st.ans));
@@ -1253,7 +1253,7 @@ function stageHTML(){
       ['#ffd23f','wild','<b>Goal:</b> fill all six spokes of your hexagon, then answer a final question to win.'],
       [CATS[0].c,'places','<b>Win spokes:</b> answer correctly in a category to earn its spoke.'],
       [CATS[3].c,'arts',`<b>Choose your risk:</b> Easy (100) ends your turn, Medium (150) earns a bonus spin, Hard (250) lets you pick your next category. Max ${MAXQ} questions a turn; on the last one, Medium earns a free lifeline and Hard a head start next turn.`],
-      ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300), Swap question (250) or +30 seconds (150). Each once per question.'],
+      ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300), Swap question (250) or +30 seconds (150). One lifeline per round.'],
       ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke, once per round.'],
       [CATS[5].c,'sport','<b>The final:</b> rivals pick the category. Miss it and you retry next turn.'],
       ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, name a tune and answer a music question, 200 points each.']]:[]),
