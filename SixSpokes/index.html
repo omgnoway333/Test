@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Spokes trivia</title>
+<meta name="claude:search" content="Six Spokes is a pass-and-play trivia party game for one to six players. Spin a colourful category wheel, answer multiple-choice questions against the clock, and collect a coloured spoke for each of six categories to fill your hexagon, then answer a final question to win. Wild and Steal spaces add twists. A round-based quiz board game in the spirit of classic pie-collecting trivia games.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1a1330;--card:#251c45;--deep:#140f27;--line:#3b2f66;--ink:#fff;--mut:#cfc6ee;--slot:#3b2f66;--acc:#ffd23f;--dark:#14102a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(circle at 28% 18%,#33265f 0,transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;background:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{cursor:default;opacity:.6}
+.bar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.logo{font:800 19px Unbounded,sans-serif;display:flex;gap:10px;align-items:center}
+#status{margin-left:auto;color:var(--mut);font-weight:600}
+.ghost{background:transparent;border:1px solid var(--line)}
+.big{background:var(--acc);color:var(--dark);font:800 19px Unbounded,sans-serif;min-height:58px;padding:0 44px;border-radius:999px}
+.big:hover{background:#ffe070}
+.mut{color:var(--mut)}
+
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:1240px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,16px);align-items:center}
+.hero{display:grid;gap:22px;justify-items:start}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{margin:0;max-width:56ch;font-size:17px;color:var(--mut)}
+.hwheel{width:min(380px,78vw);aspect-ratio:1;justify-self:center}
+.hwheel svg{width:100%;height:100%;display:block;animation:turn 40s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:0;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;display:flex;gap:10px;align-items:flex-start}
+.steps i{flex:none;width:12px;height:12px;border-radius:3px;margin-top:6px;transform:rotate(45deg)}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,28px);display:grid;gap:20px}
+.card h2{font-size:22px}
+.prow{display:grid;grid-template-columns:36px minmax(0,1fr) 44px;gap:10px;align-items:center}
+.seat{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--dark)}
+input[type=text]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.x{padding:0;background:transparent;border:1px solid var(--line);font-size:20px;line-height:1}
+.lbl{font-weight:700;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:var(--deep);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--dark);border-color:var(--acc);font-weight:700}
+.players{display:grid;gap:10px}
+
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;max-width:1240px;margin:auto;padding:24px max(4vw,16px) 56px}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.turn{display:grid;gap:6px;justify-items:center}
+.turn h2{font-size:clamp(24px,3.6vw,36px)}
+.turn p{margin:0;color:var(--mut)}
+.wheelbox{position:relative;width:min(460px,86vw);aspect-ratio:1;contain:paint}
+#wheel{width:100%;height:100%;pointer-events:none}
+#wheel.spinning{transition:transform 3.8s cubic-bezier(.12,.7,.14,1)}
+#wheel svg,.wheelbox svg{width:100%;height:100%;display:block}
+.ptr{position:absolute;left:50%;top:0;translate:-50% 0;width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:30px solid #fff;z-index:2}
+.board{display:flex;flex-direction:column;gap:10px}
+.board h3{font-size:15px;color:var(--mut);font-family:Inter,sans-serif;font-weight:700}
+.pl{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:10px 14px;border:2px solid transparent}
+.pl.on{border-color:var(--acc)}
+.pl b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl small{color:var(--mut);font-size:13px}
+.pts{font:800 18px Unbounded,sans-serif;text-align:right}
+.fire{color:var(--acc);font-weight:700}
+.qcard{width:100%;max-width:740px;background:var(--card);border-radius:24px;overflow:hidden;text-align:left}
+.qhead{background:var(--cc);color:var(--dark);padding:14px 22px;display:flex;justify-content:space-between;gap:12px;font-weight:700;flex-wrap:wrap}
+.track{height:8px;background:var(--deep)}
+#tbar{height:100%;background:var(--cc);width:100%}
+.qbody{padding:clamp(18px,3vw,28px);display:grid;gap:20px}
+.qtext{font:700 clamp(20px,2.8vw,27px)/1.3 Inter,sans-serif;margin:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:var(--deep);border:2px solid var(--line);text-align:left;padding:12px 16px;min-height:62px;display:flex;gap:12px;align-items:center;font-size:17px}
+.opt:not(:disabled):hover{border-color:var(--cc)}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--line);font:700 14px Inter,sans-serif}
+.opt.ok{background:#14a467;border-color:#14a467;opacity:1}
+.opt.bad{background:#d8384e;border-color:#d8384e;opacity:1}
+.opt.dim{opacity:.5}
+.res{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.res p{margin:0;font-size:17px}
+.res strong{font-family:Unbounded,sans-serif}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:660px}
+.cat{background:var(--cc);color:var(--dark);font-weight:700;min-height:88px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font-size:17px}
+.cat small{font-weight:600;font-size:13px;opacity:.8}
+.cat:hover{filter:brightness(1.08)}
+.vics{display:grid;gap:10px;width:100%;max-width:520px}
+.vic{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:10px 16px;min-height:72px;border:2px solid var(--line)}
+.vic:hover{border-color:var(--acc)}
+
+/* over */
+.over{max-width:900px;margin:auto;padding:clamp(28px,5vw,64px) max(4vw,16px);display:grid;gap:28px;justify-items:center;text-align:center}
+.over h1{font-size:clamp(34px,6vw,52px)}
+.rank{width:100%;display:grid;gap:10px;text-align:left}
+.rank .pl{grid-template-columns:32px 54px minmax(0,1fr) auto}
+.pos{font:800 18px Unbounded,sans-serif;color:var(--mut)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+#confetti span{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+@media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.board{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.board h3{grid-column:1/-1}.pl{grid-template-columns:40px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.pl .tok{width:40px;height:40px}.pts{font-size:15px}}
+@media(max-width:560px){.lt{display:none}.pl{grid-template-columns:40px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.rank .pl{grid-template-columns:24px 40px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.hwheel svg{animation:none}#wheel.spinning{transition:none}#confetti{display:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="logo"><span id="logoTok"></span><span class="lt">Six Spokes</span></div>
+  <div id="status"></div>
+  <button class="ghost" id="newBtn" type="button">New game</button>
+</header>
+<main id="app"><p style="padding:24px">Loading the wheel…</p></main>
+<div id="confetti"></div>
+<script>
+{
+const CATS=[
+  {id:'places',name:'Places',short:'Places',c:'#4d8bff'},
+  {id:'screen',name:'Screen & Sound',short:'Screen',c:'#ff5c9f'},
+  {id:'past',name:'The Past',short:'Past',c:'#ffb41f'},
+  {id:'arts',name:'Arts & Words',short:'Arts',c:'#a77dff'},
+  {id:'science',name:'Science & Tech',short:'Science',c:'#16c7b4'},
+  {id:'sport',name:'Sport & Games',short:'Sport',c:'#ff7033'}
+];
+// [question, correct, wrong, wrong, wrong]
+const Q={
+places:[
+["What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth"],
+["Which river flows through Cairo?","Nile","Tigris","Euphrates","Jordan"],
+["Mount Kilimanjaro is in which country?","Tanzania","Kenya","Uganda","Ethiopia"],
+["What is the largest ocean on Earth?","Pacific","Atlantic","Indian","Arctic"],
+["Reykjavík is the capital of which country?","Iceland","Norway","Finland","Denmark"],
+["Which desert covers much of northern Africa?","Sahara","Gobi","Kalahari","Atacama"],
+["What is the smallest country in the world by area?","Vatican City","Monaco","San Marino","Liechtenstein"],
+["Which US state is made up entirely of islands?","Hawaii","Alaska","Florida","Rhode Island"],
+["Which mountain range is traditionally seen as the border between Europe and Asia?","Ural Mountains","Alps","Carpathians","Pyrenees"],
+["What is the capital of Canada?","Ottawa","Toronto","Vancouver","Montreal"],
+["The Atacama Desert lies mainly in which country?","Chile","Peru","Argentina","Bolivia"],
+["In which country is the city of Marrakesh?","Morocco","Algeria","Tunisia","Egypt"],
+["Lake Titicaca sits on the border of Peru and which other country?","Bolivia","Chile","Ecuador","Brazil"],
+["What is the longest river in Europe?","Volga","Danube","Rhine","Loire"],
+["What is the capital of New Zealand?","Wellington","Auckland","Christchurch","Queenstown"],
+["In which country is the ancient rock-cut city of Petra?","Jordan","Egypt","Lebanon","Turkey"],
+["Which strait separates Spain from Morocco?","Strait of Gibraltar","Bosporus","Strait of Hormuz","Bering Strait"],
+["What is the world's largest island that is not a continent?","Greenland","New Guinea","Borneo","Madagascar"],
+["Which country has the most time zones, counting overseas territories?","France","Russia","United States","China"],
+["Which city is built on 118 small islands linked by canals and bridges?","Venice","Amsterdam","Bruges","Stockholm"]
+],
+screen:[
+["Which band released the album “Abbey Road”?","The Beatles","The Rolling Stones","Queen","Pink Floyd"],
+["Who directed the 1993 film “Jurassic Park”?","Steven Spielberg","James Cameron","George Lucas","Ridley Scott"],
+["In the 1939 film “The Wizard of Oz”, what are Dorothy's slippers made to look like?","Ruby red","Silver","Emerald green","Gold"],
+["How many strings does a standard guitar have?","Six","Four","Five","Seven"],
+["Which film won the very first Academy Award for Best Picture?","Wings","Sunrise","The Jazz Singer","Metropolis"],
+["What is the coffee shop called in the TV series “Friends”?","Central Perk","The Grind","Java Joe's","Monk's Café"],
+["Who composed the “Moonlight Sonata”?","Ludwig van Beethoven","Wolfgang Amadeus Mozart","Frédéric Chopin","Johann Sebastian Bach"],
+["In which city is the TV series “Breaking Bad” set?","Albuquerque","Phoenix","El Paso","Las Vegas"],
+["Which animated film features the song “Let It Go”?","Frozen","Tangled","Moana","Encanto"],
+["Who played Captain Jack Sparrow in “Pirates of the Caribbean”?","Johnny Depp","Orlando Bloom","Brad Pitt","Jude Law"],
+["Which instrument has 88 keys in its standard modern form?","Piano","Church organ","Harpsichord","Accordion"],
+["What was Pixar's first feature-length film?","Toy Story","A Bug's Life","Monsters, Inc.","Finding Nemo"],
+["Who released the album “Thriller” in 1982?","Michael Jackson","Prince","Stevie Wonder","Lionel Richie"],
+["In “Star Wars”, what is the name of Han Solo's ship?","Millennium Falcon","Star Destroyer","X-wing","Ghost"],
+["What does the musical term “forte” mean?","Loud","Soft","Fast","Slow"],
+["Which TV series features the houses Stark, Lannister and Targaryen?","Game of Thrones","The Witcher","Vikings","The Last Kingdom"],
+["Which Swedish group had a hit with “Dancing Queen”?","ABBA","Roxette","Ace of Base","Europe"],
+["Who composed the music for the original 1977 “Star Wars”?","John Williams","Hans Zimmer","Ennio Morricone","Howard Shore"],
+["Which instrument usually plays the highest part in a string quartet?","Violin","Viola","Cello","Double bass"],
+["In “The Lion King”, what is the name of Simba's father?","Mufasa","Scar","Rafiki","Zazu"]
+],
+past:[
+["In which year did the Berlin Wall fall?","1989","1991","1985","1979"],
+["Who was the first person to walk on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn"],
+["Which civilisation built Machu Picchu?","Inca","Aztec","Maya","Olmec"],
+["In which year did World War II end?","1945","1944","1946","1939"],
+["Who was the first President of the United States?","George Washington","John Adams","Thomas Jefferson","Abraham Lincoln"],
+["In which year was the Magna Carta sealed?","1215","1066","1415","1314"],
+["Which liner sank on its maiden voyage in April 1912?","Titanic","Lusitania","Britannic","Mary Rose"],
+["Genghis Khan founded which empire?","Mongol Empire","Ottoman Empire","Persian Empire","Byzantine Empire"],
+["Who was the British Prime Minister for most of World War II?","Winston Churchill","Neville Chamberlain","Clement Attlee","Anthony Eden"],
+["In which year was the Battle of Hastings?","1066","1215","1415","966"],
+["Whose nearly intact tomb was discovered in Egypt in 1922?","Tutankhamun","Ramesses II","Khufu","Akhenaten"],
+["Which Roman town was buried by the eruption of Mount Vesuvius in AD 79?","Pompeii","Carthage","Ostia","Ravenna"],
+["Who was the first woman to win a Nobel Prize?","Marie Curie","Rosalind Franklin","Ada Lovelace","Florence Nightingale"],
+["Which country gave the Statue of Liberty to the United States?","France","United Kingdom","Spain","Italy"],
+["Which people built the city of Tenochtitlan?","Aztecs","Inca","Maya","Toltecs"],
+["In which year did Nelson Mandela become President of South Africa?","1994","1990","1989","1999"],
+["Which queen ruled England from 1558 to 1603?","Elizabeth I","Mary I","Victoria","Anne"],
+["In which year did the Bolsheviks take power in the Russian Revolution?","1917","1905","1921","1914"],
+["Who was the first Roman emperor?","Augustus","Julius Caesar","Nero","Caligula"],
+["The Cold War was mainly a rivalry between the United States and which state?","Soviet Union","China","Germany","Cuba"]
+],
+arts:[
+["Who painted the “Mona Lisa”?","Leonardo da Vinci","Michelangelo","Raphael","Botticelli"],
+["Who wrote “Pride and Prejudice”?","Jane Austen","Charlotte Brontë","Emily Brontë","Mary Shelley"],
+["Which painter famously cut off part of his own ear in 1888?","Vincent van Gogh","Pablo Picasso","Claude Monet","Paul Gauguin"],
+["In which city is the Louvre museum?","Paris","Rome","Madrid","Vienna"],
+["Who wrote the novel “1984”?","George Orwell","Aldous Huxley","Ray Bradbury","H. G. Wells"],
+["Who carved the marble statue “David” that stands in Florence's Accademia gallery?","Michelangelo","Donatello","Bernini","Rodin"],
+["Which Shakespeare play contains the line “To be, or not to be”?","Hamlet","Macbeth","Othello","King Lear"],
+["Who wrote “One Hundred Years of Solitude”?","Gabriel García Márquez","Isabel Allende","Jorge Luis Borges","Pablo Neruda"],
+["Salvador Dalí is most associated with which art movement?","Surrealism","Cubism","Impressionism","Pop Art"],
+["In the Harry Potter books, what is the name of Harry's owl?","Hedwig","Errol","Crookshanks","Fawkes"],
+["Who painted “Girl with a Pearl Earring”?","Johannes Vermeer","Rembrandt","Peter Paul Rubens","Jan van Eyck"],
+["What is the Japanese art of folding paper called?","Origami","Ikebana","Bonsai","Kintsugi"],
+["Which ancient Greek poet is credited with the “Odyssey”?","Homer","Virgil","Sophocles","Plato"],
+["Which novel opens with the words “Call me Ishmael”?","Moby-Dick","Treasure Island","The Old Man and the Sea","Robinson Crusoe"],
+["Andy Warhol is a leading figure of which art movement?","Pop Art","Expressionism","Minimalism","Art Nouveau"],
+["Which fictional detective lives at 221B Baker Street?","Sherlock Holmes","Hercule Poirot","Miss Marple","Philip Marlowe"],
+["Who wrote “The Great Gatsby”?","F. Scott Fitzgerald","Ernest Hemingway","John Steinbeck","William Faulkner"],
+["What is the traditional syllable pattern of a haiku's three lines?","5-7-5","7-5-7","3-5-3","5-5-7"],
+["Frida Kahlo was an artist from which country?","Mexico","Spain","Argentina","Colombia"],
+["Which author created the land of Narnia?","C. S. Lewis","J. R. R. Tolkien","Roald Dahl","Lewis Carroll"]
+],
+science:[
+["What is the chemical symbol for gold?","Au","Ag","Gd","Go"],
+["Which planet is known as the Red Planet?","Mars","Jupiter","Venus","Mercury"],
+["Which gas do plants take in from the air for photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],
+["How many bones are in a typical adult human body?","206","186","226","256"],
+["What is the hardest natural substance?","Diamond","Quartz","Granite","Topaz"],
+["What does “CPU” stand for?","Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing Utility"],
+["Roughly how fast does light travel in a vacuum?","300,000 km per second","30,000 km per second","3,000,000 km per second","3,000 km per second"],
+["Which is the largest planet in our solar system?","Jupiter","Saturn","Neptune","Uranus"],
+["Which gas makes up most of Earth's atmosphere?","Nitrogen","Oxygen","Argon","Carbon dioxide"],
+["Who developed the theory of general relativity?","Albert Einstein","Isaac Newton","Niels Bohr","Stephen Hawking"],
+["Which part of a cell holds most of its DNA?","Nucleus","Mitochondrion","Ribosome","Cell membrane"],
+["At sea level, water boils at what temperature?","100 °C","90 °C","110 °C","120 °C"],
+["Which element has atomic number 1?","Hydrogen","Helium","Oxygen","Carbon"],
+["In computing, how many bits make one byte?","8","4","16","10"],
+["What is the largest organ of the human body?","Skin","Liver","Brain","Lungs"],
+["What force keeps the planets in orbit around the Sun?","Gravity","Magnetism","Friction","Static electricity"],
+["Which programming language is named after a British comedy group, not a snake?","Python","Ruby","Java","Swift"],
+["Which part of the cell is known for producing most of its energy?","Mitochondria","Nucleus","Golgi apparatus","Ribosomes"],
+["Who described the three laws of motion?","Isaac Newton","Galileo Galilei","Johannes Kepler","Nicolaus Copernicus"],
+["What kind of animal is a Komodo dragon?","Lizard","Snake","Crocodile","Turtle"]
+],
+sport:[
+["How many players does a football (soccer) team have on the pitch?","11","10","9","12"],
+["In which sport would you perform a slam dunk?","Basketball","Volleyball","Handball","Netball"],
+["How often are the Summer Olympic Games normally held?","Every 4 years","Every 2 years","Every 3 years","Every 5 years"],
+["In tennis, what is a score of zero called?","Love","Nil","Duck","Blank"],
+["In golf, what is a score of one stroke under par on a hole called?","Birdie","Eagle","Bogey","Albatross"],
+["How many points is a touchdown worth in American football, before any extra point?","6","7","3","5"],
+["Which country hosted the 2016 Summer Olympics?","Brazil","China","United Kingdom","Japan"],
+["How many squares are on a chessboard?","64","81","49","100"],
+["In ten-pin bowling, what is it called when all pins fall to the first ball?","Strike","Spare","Split","Turkey"],
+["To the nearest kilometre, how long is a marathon?","42 km","40 km","45 km","38 km"],
+["In which sport do teams compete for the Stanley Cup?","Ice hockey","Baseball","American football","Basketball"],
+["What is the standard maximum break in snooker?","147","155","140","180"],
+["How many dice does a player roll each turn in backgammon?","Two","One","Three","Four"],
+["What is the highest score possible with three darts?","180","150","171","200"],
+["Which martial art's name means “the gentle way”?","Judo","Karate","Taekwondo","Aikido"],
+["What colour is the centre of an Olympic archery target?","Gold","Red","Blue","Black"],
+["How many rings are on the Olympic flag?","Five","Four","Six","Seven"],
+["In which sport is the Ryder Cup contested?","Golf","Tennis","Sailing","Polo"],
+["In cricket, how many legal balls make up a standard over?","Six","Five","Eight","Four"],
+["How many cards are in a standard deck, without jokers?","52","54","48","56"]
+]
+};
+const SEGS=[0,1,2,'wild',3,4,5,'steal'];
+const LIM=20, MAXQ=2;
+const SEAT=['#ffd23f','#4d8bff','#ff5c9f','#16c7b4','#ff7033','#a77dff'];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rad=d=>d*Math.PI/180;
+const pt=(r,a)=>[(r*Math.sin(rad(a))).toFixed(2),(-r*Math.cos(rad(a))).toFixed(2)];
+
+let S, tm=null, spinning=false, armed=0;
+
+function fresh(names){return{phase:'setup',setup:{names:names||['Player 1','Player 2'],max:10,timer:true}}}
+
+function hex(chips,size,cls){
+  let s='';
+  for(let i=0;i<6;i++){
+    const a=pt(46,i*60),b=pt(46,i*60+60);
+    s+=`<path d="M0 0L${a}L${b}Z" fill="${chips[i]?CATS[i].c:'var(--slot)'}" stroke="var(--bg)" stroke-width="3" stroke-linejoin="round"/>`;
+  }
+  const n=chips.filter(Boolean).length;
+  return `<svg class="${cls||'tok'}" viewBox="-50 -50 100 100" width="${size}" height="${size}" role="img" aria-label="${n} of 6 spokes">${s}</svg>`;
+}
+
+function wheelSVG(){
+  let s='';
+  SEGS.forEach((g,i)=>{
+    const a0=i*45,a1=a0+45,m=a0+22.5;
+    const [x0,y0]=pt(100,a0),[x1,y1]=pt(100,a1);
+    let fill,txt,col;
+    if(typeof g==='number'){fill=CATS[g].c;txt=CATS[g].short;col='#14102a'}
+    else if(g==='wild'){fill='#ffffff';txt='Wild';col='#14102a'}
+    else{fill='#14102a';txt='Steal';col='#ffffff'}
+    s+=`<path d="M0 0L${x0} ${y0}A100 100 0 0 1 ${x1} ${y1}Z" fill="${fill}" stroke="#1a1330" stroke-width="2"/>`;
+    s+=`<text transform="rotate(${m-90}) translate(62 0)" fill="${col}" font-family="Unbounded,Inter,sans-serif" font-weight="800" font-size="11" text-anchor="middle" dominant-baseline="middle">${txt}</text>`;
+  });
+  let dots='';
+  for(let i=0;i<32;i++){const [x,y]=pt(105,i*11.25+5.6);dots+=`<circle cx="${x}" cy="${y}" r="2.4" fill="${i%2?'#ffd23f':'#fff'}" opacity="${i%2?1:.7}"/>`}
+  let hub='';
+  for(let i=0;i<6;i++){const a=pt(17,i*60),b=pt(17,i*60+60);hub+=`<path d="M0 0L${a}L${b}Z" fill="${CATS[i].c}" stroke="#1a1330" stroke-width="1.5"/>`}
+  return `<svg viewBox="-112 -112 224 224" aria-hidden="true"><circle r="111" fill="#2b2150"/><circle r="101" fill="#1a1330"/>${s}${dots}<circle r="24" fill="#1a1330"/>${hub}</svg>`;
+}
+
+const cur=()=>S.players[S.cur];
+const all=p=>p.chips.every(Boolean);
+const count=p=>p.chips.filter(Boolean).length;
+
+function start(names,max,timer){
+  stopTimer();
+  S={phase:'play',max,timer,round:1,cur:0,turnQ:0,rot:0,winner:null,
+    players:names.map(n=>({name:n,chips:[0,0,0,0,0,0],pts:0,streak:0,right:0,asked:0})),
+    decks:CATS.map(c=>shuf(Q[c.id].map((_,i)=>i))),stage:{t:'spin'}};
+  render();
+}
+
+function draw(ci){
+  if(!S.decks[ci].length)S.decks[ci]=shuf(Q[CATS[ci].id].map((_,i)=>i));
+  const qi=S.decks[ci].pop();
+  const order=shuf([0,1,2,3]);
+  return{qi,order,ans:order.indexOf(0)};
+}
+
+function ask(ci,mode,victim){
+  const d=draw(ci);
+  S.turnQ++;
+  S.stage={t:'q',ci,qi:d.qi,order:d.order,ans:d.ans,mode,victim,left:LIM,done:false};
+  render();
+}
+
+function victims(){
+  const me=cur();
+  return S.players.map((p,i)=>({p,i,can:p.chips.map((c,k)=>c&&!me.chips[k]?k:-1).filter(k=>k>=0)}))
+    .filter(v=>v.i!==S.cur&&v.can.length);
+}
+
+function spin(){
+  if(spinning||S.stage.t!=='spin')return;
+  spinning=true;
+  const seg=Math.random()*8|0;
+  const base=S.rot-(S.rot%360);
+  const jitter=(Math.random()*2-1)*16;
+  const target=base+360*5+((360-(seg*45+22.5))%360)+jitter;
+  S.rot=target;
+  const w=$('#wheel'),b=$('#spinBtn');
+  if(b){b.disabled=true;b.textContent='Spinning…'}
+  if(w){w.classList.add('spinning');w.style.transform=`rotate(${target}deg)`}
+  setTimeout(()=>{spinning=false;S.rot=((target%360)+360)%360;land(seg)},reduced?250:3950);
+}
+
+function land(seg){
+  const g=SEGS[seg];
+  if(typeof g==='number')return ask(g,'normal');
+  if(g==='wild'){S.stage={t:'pick',why:'wild'};return render()}
+  if(victims().length){S.stage={t:'steal'};return render()}
+  S.stage={t:'pick',why:'nosteal'};render();
+}
+
+function stopTimer(){if(tm){clearInterval(tm);tm=null}}
+function startTimer(){
+  stopTimer();
+  const st=S.stage;
+  if(!S.timer||st.t!=='q'||st.done)return;
+  let last=performance.now();
+  tm=setInterval(()=>{
+    const now=performance.now();
+    st.left=Math.max(0,st.left-(now-last)/1000);last=now;
+    const b=$('#tbar'),t=$('#tnum');
+    if(b)b.style.width=(st.left/LIM*100)+'%';
+    if(t)t.textContent=Math.ceil(st.left)+'s';
+    if(st.left<=0)answer(-1);
+  },100);
+}
+
+function answer(i){
+  const st=S.stage;
+  if(st.t!=='q'||st.done)return;
+  stopTimer();
+  st.done=true;st.picked=i;
+  const p=cur(),cat=CATS[st.ci];
+  p.asked++;
+  st.ok=i===st.ans;
+  if(st.ok){
+    p.right++;p.streak++;
+    let pts=100+(S.timer?Math.round(st.left/LIM*50):25),msg;
+    if(st.mode==='steal'){
+      const v=S.players[st.victim];
+      pts+=50;
+      if(v.chips[st.ci]&&!p.chips[st.ci]){v.chips[st.ci]=0;p.chips[st.ci]=1}
+      msg=`You steal ${esc(v.name)}'s ${cat.name} spoke.`;
+    }else if(st.mode==='final'){
+      msg=`That's the final question answered. ${esc(p.name)} takes the game!`;
+    }else if(!p.chips[st.ci]){p.chips[st.ci]=1;msg=`You win the ${cat.name} spoke.`}
+    else msg='You already hold this spoke, so the points are banked.';
+    if(p.streak>=3){pts+=25*(p.streak-2);msg+=` Streak of ${p.streak}!`}
+    p.pts+=pts;st.pts=pts;st.msg=msg;
+  }else{
+    p.streak=0;
+    const right=esc(Q[cat.id][st.qi][1]);
+    st.msg=(i<0?"Time's up.":'Not quite.')+` The answer was ${right}.`+(st.mode==='steal'?' The steal fails.':st.mode==='final'?' Try the final again next turn.':'');
+  }
+  render();
+}
+
+function nextInfo(){
+  const st=S.stage,p=cur();
+  if(st.mode==='final'&&st.ok)return{label:'See results',bonus:false};
+  if(st.ok&&st.mode!=='final'&&S.turnQ<MAXQ&&!all(p))return{label:'Bonus spin',bonus:true};
+  const n=(S.cur+1)%S.players.length;
+  if(n===0&&S.max&&S.round>=S.max)return{label:'Finish game',bonus:false};
+  return{label:S.players.length>1?`Pass to ${esc(S.players[n].name)}`:'Next round',bonus:false};
+}
+
+function cont(){
+  const st=S.stage;
+  if(st.mode==='final'&&st.ok){S.winner=S.cur;return end('final')}
+  if(nextInfo().bonus){S.stage={t:'spin'};return render()}
+  next();
+}
+
+function next(){
+  S.turnQ=0;
+  S.cur=(S.cur+1)%S.players.length;
+  if(S.cur===0){
+    if(S.max&&S.round>=S.max)return end('rounds');
+    S.round++;
+  }
+  S.stage=all(cur())?{t:'final'}:{t:'spin'};
+  render();
+}
+
+function end(why){
+  stopTimer();
+  S.phase='over';S.why=why;
+  render();
+  if(!reduced){
+    const c=$('#confetti');
+    c.innerHTML=Array.from({length:70},()=>`<span style="left:${Math.random()*100}%;background:${CATS[Math.random()*6|0].c};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*0.8}s"></span>`).join('');
+    setTimeout(()=>{c.innerHTML=''},6000);
+  }
+}
+
+function ranking(){
+  return S.players.map((p,i)=>({p,i})).sort((a,b)=>
+    (b.i===S.winner)-(a.i===S.winner)||count(b.p)-count(a.p)||b.p.pts-a.p.pts);
+}
+
+/* ---------- views ---------- */
+function setupHTML(){
+  const st=S.setup;
+  const rows=st.names.map((n,i)=>`<div class="prow"><span class="seat" style="background:${SEAT[i]}">${i+1}</span>
+    <input type="text" id="pname${i}" data-i="${i}" value="${esc(n)}" maxlength="18" aria-label="Player ${i+1} name">
+    <button class="x" type="button" data-act="rm" data-i="${i}" aria-label="Remove player ${i+1}" ${st.names.length<2?'disabled':''}>×</button></div>`).join('');
+  const rb=[[6,'6 rounds'],[10,'10 rounds'],[15,'15 rounds'],[0,'No limit']].map(([v,l])=>`<button type="button" data-act="max" data-v="${v}" aria-pressed="${st.max===v}">${l}</button>`).join('');
+  const steps=[
+    [CATS[0].c,'Spin the wheel to land on a category.'],
+    [CATS[1].c,'Answer before the 20-second clock runs out.'],
+    [CATS[2].c,'A right answer wins that colour’s spoke and one bonus spin.'],
+    ['#fff','Wild lets you choose the category.'],
+    [CATS[4].c,'Steal: answer right to take a spoke from a rival.'],
+    [CATS[5].c,'Fill all six, then your rivals pick your final question.']
+  ].map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('');
+  return `<div class="setup">
+    <section class="hero">
+      <div class="hwheel">${wheelSVG()}</div>
+      <h1>Spin, answer and fill your hexagon</h1>
+      <p>A round-based trivia game for 1 to 6 players on one screen. Six categories, ${Object.values(Q).reduce((a,b)=>a+b.length,0)} questions, one winner.</p>
+      <ul class="steps">${steps}</ul>
+    </section>
+    <form class="card" id="setupForm">
+      <h2>Who's playing?</h2>
+      <div class="players">${rows}</div>
+      ${st.names.length<6?'<button type="button" class="ghost" data-act="add">Add player</button>':''}
+      <div><div class="lbl">Game length</div><div class="seg">${rb}</div></div>
+      <div><div class="lbl">Answer clock</div><div class="seg">
+        <button type="button" data-act="timer" data-v="1" aria-pressed="${st.timer}">20 seconds</button>
+        <button type="button" data-act="timer" data-v="0" aria-pressed="${!st.timer}">Relaxed</button></div></div>
+      <button class="big" type="submit">Start game</button>
+    </form>
+  </div>`;
+}
+
+function boardHTML(){
+  return `<h3>Scoreboard</h3>`+S.players.map((p,i)=>`<div class="pl ${i===S.cur?'on':''}">
+    ${hex(p.chips,54)}
+    <div><b>${esc(p.name)}</b><small>${count(p)} of 6 spokes${p.streak>=2?` · <span class="fire">${p.streak} in a row</span>`:''}</small></div>
+    <div class="pts">${p.pts}</div></div>`).join('');
+}
+
+function catButtons(act){
+  const p=cur();
+  return `<div class="cats">${CATS.map((c,i)=>`<button type="button" class="cat" style="--cc:${c.c}" data-act="${act}" data-i="${i}">${c.name}<small>${act==='final'?'Final':p.chips[i]?'Held':'Needed'}</small></button>`).join('')}</div>`;
+}
+
+function stageHTML(){
+  const st=S.stage,p=cur(),nm=esc(p.name);
+  if(st.t==='spin')return `<div class="turn">${hex(p.chips,44)}<h2>${nm}, your turn</h2>
+      <p>${S.turnQ?'Bonus spin. Keep it going.':'Spin to choose a category.'}</p></div>
+    <div class="wheelbox"><div class="ptr"></div><div id="wheel" style="transform:rotate(${S.rot}deg)">${wheelSVG()}</div></div>
+    <button class="big" type="button" id="spinBtn" data-act="spin">Spin</button>
+    <p class="mut" style="margin:0;font-size:14px">Space to spin · 1–4 to answer</p>`;
+  if(st.t==='pick')return `<div class="turn"><h2>${st.why==='wild'?'Wild!':'Nobody to steal from'}</h2>
+      <p>${nm}, choose any category.</p></div>${catButtons('pick')}`;
+  if(st.t==='final'){
+    const solo=S.players.length===1;
+    return `<div class="turn">${hex(p.chips,96)}<h2>${nm} has all six</h2>
+      <p>${solo?'Choose the category for your final question.':`Everyone else: pick the category for ${nm}'s final question. Answer it right to win.`}</p></div>${catButtons('final')}`;
+  }
+  if(st.t==='steal')return `<div class="turn"><h2>Steal!</h2><p>${nm}, pick a rival. Answer right to take one of their spokes you don't have.</p></div>
+    <div class="vics">${victims().map(v=>`<button type="button" class="vic" data-act="vic" data-i="${v.i}">${hex(v.p.chips,54)}<span><b>${esc(v.p.name)}</b><br><small class="mut">Could lose: ${v.can.map(k=>CATS[k].name).join(', ')}</small></span><span class="pts">${v.p.pts}</span></button>`).join('')}</div>`;
+  if(st.t==='q'){
+    const c=CATS[st.ci],q=Q[c.id][st.qi],opts=st.order.map(k=>q[k+1]);
+    const tag=st.mode==='steal'?`Steal from ${esc(S.players[st.victim].name)}`:st.mode==='final'?'Final question':p.chips[st.ci]?'Spoke held · points only':'Spoke up for grabs';
+    const ob=opts.map((o,i)=>{
+      let cls='opt';
+      if(st.done)cls+=i===st.ans?' ok':i===st.picked?' bad':' dim';
+      return `<button type="button" class="${cls}" data-act="ans" data-i="${i}" ${st.done?'disabled':''}><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`;
+    }).join('');
+    const ni=st.done?nextInfo():null;
+    return `<div class="turn"><h2>${nm}</h2></div>
+    <article class="qcard" style="--cc:${c.c}">
+      <div class="qhead"><span>${c.name}</span><span>${tag}${S.timer&&!st.done?` · <span id="tnum">${Math.ceil(st.left)}s</span>`:''}</span></div>
+      ${S.timer&&!st.done?`<div class="track"><div id="tbar" style="width:${st.left/LIM*100}%"></div></div>`:''}
+      <div class="qbody">
+        <p class="qtext">${esc(q[0])}</p>
+        <div class="opts">${ob}</div>
+        ${st.done?`<div class="res"><p>${st.ok?`<strong>+${st.pts}</strong> `:''}${st.msg}</p><button class="big" type="button" id="contBtn" data-act="cont">${ni.label}</button></div>`:''}
+      </div>
+    </article>`;
+  }
+  return '';
+}
+
+function overHTML(){
+  const r=ranking(),w=r[0].p;
+  const reason=S.why==='final'?'Filled the hexagon and answered the final question.':`Most spokes after ${S.max} rounds${r[1]&&count(r[1].p)===count(w)?', ahead on points':''}.`;
+  return `<div class="over">
+    ${hex(w.chips,140)}
+    <h1>${esc(w.name)} wins</h1>
+    <p class="mut" style="margin:0;font-size:18px">${reason}</p>
+    <div class="rank">${r.map((x,k)=>`<div class="pl"><span class="pos">${k+1}</span>${hex(x.p.chips,54)}
+      <div><b>${esc(x.p.name)}</b><small>${count(x.p)} spokes · ${x.p.asked?Math.round(x.p.right/x.p.asked*100):0}% right (${x.p.right} of ${x.p.asked})</small></div>
+      <div class="pts">${x.p.pts}</div></div>`).join('')}</div>
+    <div class="row"><button class="big" type="button" data-act="rematch">Rematch</button><button class="ghost" type="button" data-act="setup">Change players</button></div>
+  </div>`;
+}
+
+function render(){
+  const a=$('#app');
+  if(S.phase==='setup')a.innerHTML=setupHTML();
+  else if(S.phase==='play')a.innerHTML=`<div class="play"><section class="stage">${stageHTML()}</section><aside class="board">${boardHTML()}</aside></div>`;
+  else a.innerHTML=overHTML();
+  $('#status').textContent=S.phase==='play'?`Round ${S.round}${S.max?` of ${S.max}`:''}`:'';
+  $('#newBtn').style.visibility=S.phase==='setup'?'hidden':'visible';
+  $('#newBtn').textContent='New game';armed=0;
+  if(S.phase==='play'&&S.stage.t==='q'){if(!S.stage.done)startTimer();else $('#contBtn')?.focus()}
+  save();
+}
+
+function save(){try{localStorage.setItem('sixspokes',JSON.stringify(S))}catch(e){}}
+function names(){return S.players?S.players.map(p=>p.name):S.setup.names}
+
+/* ---------- events ---------- */
+const app=$('#app');
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const act=b.dataset.act,i=+b.dataset.i;
+  if(act==='add'){S.setup.names.push(`Player ${S.setup.names.length+1}`);render();$(`#pname${S.setup.names.length-1}`)?.select()}
+  else if(act==='rm'){S.setup.names.splice(i,1);render()}
+  else if(act==='max'){S.setup.max=+b.dataset.v;render()}
+  else if(act==='timer'){S.setup.timer=b.dataset.v==='1';render()}
+  else if(act==='spin')spin();
+  else if(act==='ans')answer(i);
+  else if(act==='cont')cont();
+  else if(act==='pick')ask(i,'normal');
+  else if(act==='final')ask(i,'final');
+  else if(act==='vic'){const v=victims().find(x=>x.i===i);if(v)ask(v.can[Math.random()*v.can.length|0],'steal',i)}
+  else if(act==='rematch')start(names(),S.max,S.timer);
+  else if(act==='setup'){const n=names(),m=S.max,t=S.timer;S=fresh(n);S.setup.max=m;S.setup.timer=t;render()}
+});
+app.addEventListener('input',e=>{
+  const t=e.target;if(t.matches('input[data-i]'))S.setup.names[+t.dataset.i]=t.value;save();
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();
+  const st=S.setup;
+  const n=st.names.map((x,i)=>x.trim()||`Player ${i+1}`);
+  start(n,st.max,st.timer);
+});
+$('#newBtn').addEventListener('click',()=>{
+  if(S.phase==='play'&&!armed){armed=1;$('#newBtn').textContent='Quit this game?';setTimeout(()=>{if(armed){armed=0;$('#newBtn').textContent='New game'}},3000);return}
+  stopTimer();const n=names(),m=S.max??10,t=S.timer??true;S=fresh(n);S.setup.max=m;S.setup.timer=t;render();
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input')||S.phase!=='play')return;
+  const st=S.stage;
+  if(st.t==='spin'&&(e.key===' '||e.key==='Enter')){e.preventDefault();spin()}
+  else if(st.t==='q'&&!st.done&&/^[1-4]$/.test(e.key))answer(+e.key-1);
+});
+
+$('#logoTok').innerHTML=hex([1,1,1,1,1,1],28);
+
+function boot(data){
+  let d=data&&data.phase?data:null;
+  if(!d){try{d=JSON.parse(localStorage.getItem('sixspokes')||'null')}catch(e){}}
+  S=d&&d.phase?d:fresh();
+  if(S.phase==='play'&&S.stage.t==='q'&&!S.stage.done&&S.timer)S.stage.left=Math.max(S.stage.left,5);
+  render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
