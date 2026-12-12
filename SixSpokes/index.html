@@ -35,7 +35,7 @@ button:disabled{cursor:default}
 .ghost{background:transparent;border:1.5px solid var(--line)}
 .ibtn{width:44px;padding:0;display:grid;place-items:center}
 .spot{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:700}.spot[hidden]{display:none}
-.own{display:grid;gap:8px;margin-top:8px}.own .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.own .row2 input{flex:1 1 220px}.own a{min-height:46px;display:inline-flex;align-items:center}.own a[aria-disabled=true]{opacity:.45;pointer-events:none}.own p{margin:0;font-size:13px}
+.own{display:grid;gap:8px;margin-top:8px}.own .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.own .row2 input{flex:1 1 100%}.own .row2 .ghost{min-height:46px}.own a{min-height:46px;display:inline-flex;align-items:center}.own a[aria-disabled=true]{opacity:.45;pointer-events:none}.own p{margin:0;font-size:13px}
 .bar button,.rpill{white-space:nowrap}
 @media(max-width:420px){.bar{gap:8px}.rpill{font-size:13px;padding:5px 10px}#newBtn{padding:0 12px}}
 .ibtn[aria-pressed=false]{color:var(--mut)}
@@ -596,6 +596,7 @@ try{bgm.on=localStorage.getItem('sixspokes-music')!=='off'}catch(e){}
 // "My own music": the host plays a Spotify playlist in the Spotify app; the game drops its own background tunes
 const own={on:false,url:''};
 try{Object.assign(own,JSON.parse(localStorage.getItem('sixspokes-own')||'{}'))}catch(e){}
+const DJ_URL='https://open.spotify.com/playlist/37i9dQZF1EYkqdzj48dyYq'; // Spotify's DJ (Premium)
 function ownSave(){try{localStorage.setItem('sixspokes-own',JSON.stringify({on:own.on,url:own.url}))}catch(e){}}
 function spotifyLink(v){
   v=(v||'').trim();let m=v.match(/^spotify:(playlist|album|artist|track):([A-Za-z0-9]+)$/);
@@ -1155,6 +1156,7 @@ function ranking(){
 /* ---------- views ---------- */
 function ownHint(){
   if(!own.url.trim())return 'In Spotify, tap Share then Copy link on a playlist, and paste it here.';
+  if(spotifyLink(own.url)===DJ_URL)return 'Spotify DJ needs Premium. Tap Open in Spotify, press play, then come back. Pause it when the music round plays a tune.';
   return spotifyLink(own.url)?'Start it playing in Spotify, then come back. Game sound effects play over it. Pause Spotify when the music round plays a tune.':'That doesn\'t look like a Spotify link.';
 }
 function setupHTML(){
@@ -1184,6 +1186,7 @@ function setupHTML(){
         <button type="button" data-act="own" data-v="0" aria-pressed="${!own.on}">Game tunes</button>
         <button type="button" data-act="own" data-v="1" aria-pressed="${own.on}">My Spotify playlist</button></div>
         ${own.on?`<div class="own"><div class="row2"><input type="text" id="ownUrl" value="${esc(own.url)}" placeholder="Paste a Spotify playlist link" aria-label="Spotify playlist link" autocomplete="off" spellcheck="false">
+          <button type="button" class="ghost" data-act="ownDJ">Use Spotify DJ</button>
           <a class="ghost spot" id="ownOpen" target="_blank" rel="noopener" href="${spotifyLink(own.url)||'#'}" aria-disabled="${!spotifyLink(own.url)}">Open in Spotify</a></div>
           <p class="mut" id="ownMsg">${ownHint()}</p></div>`:''}</div>
       <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span></div>
@@ -1413,6 +1416,7 @@ app.addEventListener('click',e=>{
   else if(act==='max'){S.setup.max=+b.dataset.v;render()}
   else if(act==='timer'){S.setup.timer=b.dataset.v==='1';render()}
   else if(act==='music'){S.setup.music=b.dataset.v==='1';render()}
+  else if(act==='ownDJ'){own.url=DJ_URL;ownSave();ownLink();render()}
   else if(act==='own'){own.on=b.dataset.v==='1';ownSave();audioMode();ownLink();render();bgmSync();musBtn()}
   else if(act==='lv'){const st=S.stage;askQ(st.ci,st.mode,st.victim,b.dataset.v)}
   else if(act==='mstart')askMusic();
