@@ -47,6 +47,8 @@ button:disabled{cursor:default}
 .big:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--acc2),0 6px 14px rgba(0,0,0,.35)}
 .big:disabled{opacity:.75}
 .mut{color:var(--mut)}
+.ico .it{fill:currentColor;fill-opacity:.25;stroke:none}.ico .is{fill:currentColor;stroke:none}
+.cat .ico.cb{width:28px;height:28px;padding:9px;box-sizing:content-box;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#e9e3fb);color:#140d2c;box-shadow:0 3px 0 rgba(0,0,0,.2),inset 0 -2px 0 rgba(0,0,0,.08)}.cat .ico.cb .it{fill:var(--cc);fill-opacity:1}
 .ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* setup */
@@ -95,6 +97,7 @@ input[type=text]:focus{border-color:var(--acc)}
 .wheelbox::after{content:"";position:absolute;left:12%;right:12%;bottom:-7%;height:9%;border-radius:50%;background:rgba(5,2,15,.55);z-index:-1}
 #wheel{position:absolute;inset:0;pointer-events:none}
 #wheel.spinning{transition:transform 3.8s cubic-bezier(.12,.7,.14,1)}
+#wheel .wl{transition:transform .5s cubic-bezier(.3,1.35,.5,1)}
 .wheelbox svg{width:100%;height:100%;display:block}
 .over-svg{position:absolute;inset:0;pointer-events:none}
 .ptr{transform-box:fill-box;transform-origin:50% 15%}
@@ -286,10 +289,17 @@ input[type=text]:focus{border-color:var(--acc)}
 body{display:flex;flex-direction:column}
 #app{flex:1 0 auto;display:flex;flex-direction:column;padding:10px 0 calc(var(--floor) + 4px)}
 :root{--floor:clamp(44px,8vh,86px)}
+/* a bigger board so everyone's spokes are easy to count */
+@media(min-width:861px){.play{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,460px);max-width:1360px}.pl{grid-template-columns:54px minmax(0,1fr) auto}.pl .tok{width:54px;height:54px}.board.many .pl{grid-template-columns:40px minmax(0,1fr)}}
+html,body{overscroll-behavior:none}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.stest .lglink{margin-left:auto}
+.own .row2 input{flex:1 1 220px}
+@media(max-width:860px) and (max-height:820px){.hero p{display:none}.hero h1{font-size:clamp(22px,4vw,30px)}}
 /* wide screens: two columns of players at setup, and a two-column scoreboard for 4 to 6 players, so nothing needs scrolling */
 @media(min-width:861px){.setup{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.players{grid-template-columns:repeat(2,minmax(0,1fr))}
 .board.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.board.many>:not(.pl){grid-column:1/-1}
-.board.many .pl{grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board.many .pl .tok{width:34px;height:34px}.board.many .pl>div>small{display:none}.board.many .pl .pts{grid-column:2;text-align:left;font-size:15px}.board.many .pl .pts small{display:inline;margin-left:3px}}
+.board.many .pl{grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board.many .pl .tok{width:40px;height:40px}.board.many .pl>div>small{display:none}.board.many .pl .pts{grid-column:2;text-align:left;font-size:15px}.board.many .pl .pts small{display:inline;margin-left:3px}}
 #bg svg.floor{inset:auto 0 0 0;height:var(--floor)}
 #bg .feet{position:absolute;left:7%;right:7%;bottom:calc(var(--floor) - 30px);height:22px;display:flex;justify-content:space-between;align-items:center}
 #bg .feet i{width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,210,63,.6),0 0 18px 6px rgba(255,210,63,.25)}
@@ -365,7 +375,18 @@ wild:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.
 steal:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
 play:'<path d="M7 4l13 8-13 8z"/>'
 };
-const ico=(k,cls)=>`<svg class="ico ${cls||''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+// filled parts drawn under each wheel icon's outline: [tint shapes, solid shapes]
+const WFILL={
+  places:['<circle cx="12" cy="12" r="9"/>',''],
+  screen:['','<circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path d="M9 5l11-2v3L9 8z"/>'],
+  past:['<path d="M8.4 20.6c.5-3.1 3.6-4.6 3.6-4.6s3.1 1.5 3.6 4.6zM9.6 6.4h4.8c-.7 1.9-2.4 2.8-2.4 2.8s-1.7-.9-2.4-2.8z"/>',''],
+  arts:['<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.9 0-1.2-1-1.6-1-2.6 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/>','<circle cx="7.5" cy="11" r="1.5"/><circle cx="10" cy="7" r="1.5"/><circle cx="15" cy="7.5" r="1.5"/>'],
+  science:['<circle cx="12" cy="12" r="5"/>','<circle cx="12" cy="12" r="2"/>'],
+  sport:['<path d="M8 4h8v5a4 4 0 0 1-8 0z"/>','<path d="M9 17h6v4H9z"/>'],
+  wild:['<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4l-5.3 3 1.2-6-4.5-4.1 6-.7z"/>',''],
+  steal:['','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>']
+};
+const ico=(k,cls)=>{const f=WFILL[k]||['',''];return `<svg class="ico ${cls||''}" viewBox="0 0 24 24" aria-hidden="true"><g class="it">${f[0]}</g><g class="is">${f[1]}</g>${ICONS[k]}</svg>`};
 const CATS=[
   {id:'places',name:'Places',short:'Places',c:'#4d8bff'},
   {id:'screen',name:'Screen & Sound',short:'Screen',c:'#ff5c9f'},
@@ -634,7 +655,7 @@ const HARD={"places": [["What is the capital of Kazakhstan?", "Astana", "Almaty"
 const TUNES=[["Ode to Joy", 150, "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4*1.5 D4*.5 D4*2"], ["Twinkle, Twinkle, Little Star", 130, "C4 C4 G4 G4 A4 A4 G4*2 F4 F4 E4 E4 D4 D4 C4*2"], ["Mary Had a Little Lamb", 140, "E4 D4 C4 D4 E4 E4 E4*2 D4 D4 D4*2 E4 G4 G4*2"], ["Frère Jacques", 140, "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4*2 E4 F4 G4*2"], ["Für Elise", 120, "E5*.5 D#5*.5 E5*.5 D#5*.5 E5*.5 B4*.5 D5*.5 C5*.5 A4*1.5 C4*.5 E4*.5 A4*.5 B4*1.5 E4*.5 G#4*.5 B4*.5 C5*1.5"], ["Happy Birthday", 120, "G4*.75 G4*.25 A4 G4 C5 B4*2 G4*.75 G4*.25 A4 G4 D5 C5*2"], ["Jingle Bells", 160, "E4 E4 E4*2 E4 E4 E4*2 E4 G4 C4*1.5 D4*.5 E4*4"], ["Row, Row, Row Your Boat", 140, "C4*1.5 C4*1.5 C4 D4*.5 E4*1.5 E4 D4*.5 E4 F4*.5 G4*3"], ["London Bridge Is Falling Down", 140, "G4*1.5 A4*.5 G4 F4 E4 F4 G4*2 D4 E4 F4*2 E4 F4 G4*2"], ["In the Hall of the Mountain King", 150, "B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4 F4*.5 C#4*.5 F4 E4*.5 C4*.5 E4 B3*.5 C#4*.5 D4*.5 E4*.5 F#4*.5 D4*.5 F#4*.5 B4*.5 A4*.5 F#4*.5 D4*.5 F#4*.5 A4*2"], ["Brahms' Lullaby", 120, "E4*.5 E4*.5 G4*2 E4*.5 E4*.5 G4*2 E4*.5 G4*.5 C5 B4*1.5 A4*.5 A4 G4*2"], ["William Tell Overture", 110, "G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 D5*.5 E5*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 G4*.5 G4*.25 G4*.25 C5*.5 E5*.5 D5*.5 B4*.5 G4"], ["Can-can", 150, "C4*2 D4*.5 F4*.5 E4*.5 D4*.5 G4 G4 G4*.5 A4*.5 E4*.5 F4*.5 D4 D4 D4*.5 F4*.5 E4*.5 D4*.5 C4*.5 C5*.5 B4*.5 A4*.5 G4*.5 F4*.5 E4*.5 D4*.5"], ["Bridal Chorus (“Here Comes the Bride”)", 80, "C4 F4*.75 F4*.25 F4*2 C4 G4*.75 E4*.25 F4*2 C4 F4*.75 Bb4*.25 Bb4 A4*.75 G4*.25 F4*.75 E4*.25 F4*.75 G4*.25 F4*2"], ["Greensleeves", 170, "A4 C5*2 D5 E5*1.5 F5*.5 E5 D5*2 B4 G4*1.5 A4*.5 B4 C5*2 A4 A4*1.5 G#4*.5 A4 B4*2 G#4 E4*2"], ["Amazing Grace", 110, "D4 G4*2 B4*.5 G4*.5 B4*2 A4 G4*2 E4 D4*2 D4 G4*2 B4*.5 G4*.5 B4*2 A4 D5*3"], ["Auld Lang Syne", 110, "C4 F4*1.5 E4*.5 F4 A4 G4*1.5 F4*.5 G4 A4 F4*1.5 F4*.5 A4 C5 D5*3"], ["When the Saints Go Marching In", 170, "C4 E4 F4 G4*4 C4 E4 F4 G4*4 C4 E4 F4 G4*2 E4*2 C4*2 E4*2 D4*3"], ["Old MacDonald Had a Farm", 150, "G4 G4 G4 D4 E4 E4 D4*2 B4 B4 A4 A4 G4*3"], ["Eine kleine Nachtmusik", 130, "G4 R*.5 D4*.5 G4 R*.5 D4*.5 G4*.5 D4*.5 G4*.5 B4*.5 D5*2 C5 R*.5 A4*.5 C5 R*.5 A4*.5 C5*.5 A4*.5 F#4*.5 A4*.5 D4*2"], ["Yankee Doodle", 150, "C4 C4 D4 E4 C4 E4 D4 G3 C4 C4 D4 E4 C4*2 B3*2"], ["Deck the Halls", 140, "G4*1.5 F4*.5 E4 D4 C4 D4 E4 C4 D4*.5 E4*.5 F4*.5 D4*.5 E4*1.5 D4*.5 C4 B3 C4*2"], ["Silent Night", 100, "G4*1.5 A4*.5 G4 E4*3 G4*1.5 A4*.5 G4 E4*3 D5*2 D5 B4*3 C5*2 C5 G4*3"], ["Pachelbel's Canon", 72, "F#5 E5 D5 C#5 B4 A4 B4 C#5 D5 C#5 B4 A4 G4 F#4 G4 E4"]];
 const MQ=[["How many musicians play in a quartet?", "Four", "Three", "Five", "Six"], ["Which instrument family does the clarinet belong to?", "Woodwind", "Brass", "Strings", "Percussion"], ["Which pop star's fans are known as “Swifties”?", "Taylor Swift", "Billie Eilish", "Ariana Grande", "Katy Perry"], ["Who sang “No Woman, No Cry” with the Wailers?", "Bob Marley", "Peter Tosh", "Jimmy Cliff", "Toots Hibbert"], ["What is the musical term for gradually getting louder?", "Crescendo", "Diminuendo", "Staccato", "Legato"], ["Who is known as “the Queen of Soul”?", "Aretha Franklin", "Diana Ross", "Tina Turner", "Etta James"], ["Which instrument was Jimi Hendrix famous for playing?", "Electric guitar", "Drums", "Bass guitar", "Keyboards"], ["Which composer died aged 35, leaving more than 600 works?", "Wolfgang Amadeus Mozart", "Joseph Haydn", "Franz Schubert", "Johann Strauss II"], ["Which band released “Wonderwall” in 1995?", "Oasis", "Blur", "Pulp", "Radiohead"], ["Which instrument is Yo-Yo Ma famous for playing?", "Cello", "Violin", "Piano", "Viola"], ["Which rapper's real name is Marshall Mathers?", "Eminem", "Dr. Dre", "Jay-Z", "50 Cent"], ["What is a chord of three notes stacked in thirds called?", "Triad", "Octave", "Scale", "Interval"], ["Which Icelandic singer released the album “Homogenic”?", "Björk", "Adele", "Enya", "Sinéad O'Connor"], ["Which large orchestral instrument has 47 strings in its concert form?", "Harp", "Lute", "Sitar", "Zither"], ["Which Queen song begins “Is this the real life?”?", "Bohemian Rhapsody", "We Will Rock You", "Somebody to Love", "Don't Stop Me Now"], ["Who composed the ballet “The Nutcracker”?", "Pyotr Ilyich Tchaikovsky", "Igor Stravinsky", "Sergei Prokofiev", "Sergei Rachmaninoff"], ["What device clicks out a steady beat for musicians to practise with?", "Metronome", "Tuning fork", "Capo", "Pitch pipe"],["Which keyboard instrument has pipes and pedals and is often found in churches?", "Organ", "Harpsichord", "Accordion", "Celesta"], ["What is the highest standard female singing voice?", "Soprano", "Alto", "Mezzo-soprano", "Contralto"], ["Which band released “Hey Jude”?", "The Beatles", "The Rolling Stones", "The Kinks", "The Who"], ["Which singer is nicknamed “the Material Girl”?", "Madonna", "Cyndi Lauper", "Kylie Minogue", "Cher"], ["What does the musical tempo marking “largo” mean?", "Slow and broad", "Very fast", "Moderately fast", "Lively"], ["The didgeridoo comes from which country?", "Australia", "New Zealand", "South Africa", "Brazil"], ["Who composed the “Brandenburg Concertos”?", "Johann Sebastian Bach", "George Frideric Handel", "Antonio Vivaldi", "Georg Philipp Telemann"], ["Which Jamaican genre, with a fast upbeat rhythm, came before reggae?", "Ska", "Dub", "Calypso", "Soca"], ["What are the large drums a timpanist plays also called?", "Kettledrums", "Bongos", "Tom-toms", "Snare drums"], ["Who is the lead singer of the Rolling Stones?", "Mick Jagger", "Keith Richards", "Roger Daltrey", "Robert Plant"], ["Which musical is about a barber taking revenge in Victorian London?", "Sweeney Todd", "Oliver!", "Les Misérables", "Cats"], ["How many semitones are in an octave?", "Twelve", "Eight", "Seven", "Ten"], ["Which passionate song-and-dance style comes from Andalusia in Spain?", "Flamenco", "Fado", "Tango", "Bossa nova"]];
 const LEVELS={e:{name:'Easy',pts:100,perk:'Turn ends',last:'Turn ends'},m:{name:'Medium',pts:150,perk:'+ bonus spin',last:'+ free lifeline'},h:{name:'Hard',pts:250,perk:'+ pick next category',last:'+ head start next turn'}};
-const LIFE={fifty:{name:'50:50',cost:400,tip:'Remove two wrong answers'},crowd:{name:'Ask the crowd',cost:300,tip:'See how a studio audience would vote'},swap:{name:'Swap question',cost:250,tip:'Get a different question, same category and level'},time:{name:'+15 seconds',cost:150,tip:'Add 15 seconds to the clock'}};
+const LIFE={fifty:{name:'50:50',cost:400,tip:'Remove two wrong answers'},crowd:{name:'Ask the crowd',cost:300,tip:'See how a studio audience would vote. The crowd is not always right'},swap:{name:'Swap question',cost:250,tip:'Get a different question, same category and level'},time:{name:'+15 seconds',cost:150,tip:'Add 15 seconds to the clock'}};
 const MUSIC={id:'screen',name:'Music round',c:'#ffd23f'};
 const EXTRA={"places": {"e": [["What is the capital of Japan?", "Tokyo", "Kyoto", "Osaka", "Yokohama"], ["What is the capital of Spain?", "Madrid", "Barcelona", "Seville", "Valencia"], ["In which city is the Eiffel Tower?", "Paris", "Lyon", "Brussels", "Marseille"], ["What is the largest continent by area?", "Asia", "Africa", "North America", "Europe"], ["Most of the Amazon rainforest lies in which country?", "Brazil", "Peru", "Colombia", "Venezuela"], ["What is the capital of Germany?", "Berlin", "Munich", "Frankfurt", "Hamburg"], ["Which ocean lies between Africa and Australia?", "Indian Ocean", "Atlantic Ocean", "Pacific Ocean", "Arctic Ocean"], ["In which country are the pyramids of Giza?", "Egypt", "Sudan", "Mexico", "Iraq"], ["What is the capital of Ireland?", "Dublin", "Cork", "Belfast", "Galway"], ["In which city is the Statue of Liberty?", "New York", "Boston", "Philadelphia", "Washington, D.C."]], "m": [["What is the capital of Portugal?", "Lisbon", "Porto", "Coimbra", "Faro"], ["Which river flows through Baghdad?", "Tigris", "Euphrates", "Jordan", "Nile"], ["What is the capital of Switzerland?", "Bern", "Zurich", "Geneva", "Basel"], ["What is the capital of Thailand?", "Bangkok", "Chiang Mai", "Phuket", "Vientiane"], ["Table Mountain overlooks which city?", "Cape Town", "Durban", "Johannesburg", "Nairobi"], ["What is the capital of Norway?", "Oslo", "Bergen", "Stockholm", "Trondheim"], ["Which is the largest of North America's Great Lakes by area?", "Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie"], ["The Dolomites mountain range is in which country?", "Italy", "Austria", "Switzerland", "Slovenia"], ["What is the capital of Peru?", "Lima", "Cusco", "Quito", "Bogotá"], ["What is the capital of Hungary?", "Budapest", "Vienna", "Prague", "Bucharest"]], "h": [["What is the capital of Mongolia?", "Ulaanbaatar", "Bishkek", "Dushanbe", "Ashgabat"], ["What is the capital of Myanmar?", "Naypyidaw", "Yangon", "Mandalay", "Bangkok"], ["Lake Victoria is shared by Uganda, Kenya and which other country?", "Tanzania", "Rwanda", "Burundi", "Ethiopia"], ["What is the capital of the Australian state of Tasmania?", "Hobart", "Launceston", "Darwin", "Adelaide"], ["Which strait separates Asia from North America?", "Bering Strait", "Strait of Hormuz", "Strait of Malacca", "Bass Strait"], ["What is the capital of Nigeria?", "Abuja", "Lagos", "Kano", "Ibadan"], ["Which river forms much of the border between the United States and Mexico?", "Rio Grande", "Colorado", "Mississippi", "Pecos"], ["The temple city of Angkor is in which country?", "Cambodia", "Thailand", "Laos", "Vietnam"], ["What is the capital of Slovenia?", "Ljubljana", "Bratislava", "Zagreb", "Skopje"], ["Which city is named in Bolivia's constitution as its capital?", "Sucre", "La Paz", "Santa Cruz", "Cochabamba"]]}, "screen": {"e": [["Which animated film follows a clownfish searching for his son?", "Finding Nemo", "Shark Tale", "Moana", "Luca"], ["Which wizard does Ian McKellen play in “The Lord of the Rings” films?", "Gandalf", "Saruman", "Dumbledore", "Merlin"], ["Which superhero's secret identity is Bruce Wayne?", "Batman", "Superman", "Iron Man", "Spider-Man"], ["What colour is Shrek?", "Green", "Blue", "Brown", "Purple"], ["What is the name of the space ranger toy in “Toy Story”?", "Buzz Lightyear", "Zurg", "Rex", "Captain Nova"], ["Which singer had a hit with “Rolling in the Deep”?", "Adele", "Amy Winehouse", "Duffy", "Florence Welch"], ["In which TV series do the staff of Dunder Mifflin appear?", "The Office", "Parks and Recreation", "Brooklyn Nine-Nine", "Scrubs"], ["Which Disney film features the song “Hakuna Matata”?", "The Lion King", "Aladdin", "Tarzan", "The Jungle Book"], ["Who played Hermione Granger in the Harry Potter films?", "Emma Watson", "Emma Stone", "Keira Knightley", "Natalie Portman"], ["Chris Martin is the lead singer of which band?", "Coldplay", "Keane", "Travis", "Snow Patrol"]], "m": [["Who directed “Pulp Fiction”?", "Quentin Tarantino", "Martin Scorsese", "Guy Ritchie", "Robert Rodriguez"], ["Which film features the line “Here's looking at you, kid”?", "Casablanca", "Gone with the Wind", "Citizen Kane", "The Maltese Falcon"], ["Which actor played James Bond in the most official Eon films?", "Roger Moore", "Sean Connery", "Daniel Craig", "Pierce Brosnan"], ["Which Beatle released the solo song “Imagine”?", "John Lennon", "Paul McCartney", "George Harrison", "Ringo Starr"], ["In “Friends”, what is the name of Ross's pet monkey?", "Marcel", "Bobo", "George", "Bubbles"], ["Who composed “Ride of the Valkyries”?", "Richard Wagner", "Gustav Mahler", "Richard Strauss", "Johannes Brahms"], ["Which was the first non-English-language film to win the Academy Award for Best Picture?", "Parasite", "Roma", "Amélie", "Crouching Tiger, Hidden Dragon"], ["Who released “Like a Rolling Stone” in 1965?", "Bob Dylan", "The Rolling Stones", "Bruce Springsteen", "Neil Young"], ["What is the name of the computer in “2001: A Space Odyssey”?", "HAL 9000", "Skynet", "Mother", "Joshua"], ["What is the family surname in “The Godfather”?", "Corleone", "Soprano", "Gambino", "Tattaglia"]], "h": [["Who directed the animated film “Spirited Away”?", "Hayao Miyazaki", "Isao Takahata", "Mamoru Hosoda", "Makoto Shinkai"], ["Who composed the score for “The Good, the Bad and the Ugly”?", "Ennio Morricone", "Bernard Herrmann", "Nino Rota", "Hans Zimmer"], ["Which actor has won the most Academy Awards for acting?", "Katharine Hepburn", "Meryl Streep", "Jack Nicholson", "Daniel Day-Lewis"], ["Which 1927 film was the first feature with synchronised spoken dialogue?", "The Jazz Singer", "Metropolis", "The General", "Sunrise"], ["Which band released “The Dark Side of the Moon” in 1973?", "Pink Floyd", "Led Zeppelin", "Genesis", "Yes"], ["Who composed the ballet “The Rite of Spring”?", "Igor Stravinsky", "Claude Debussy", "Maurice Ravel", "Sergei Prokofiev"], ["In “Blade Runner” (1982), what are the bioengineered humans called?", "Replicants", "Synths", "Cylons", "Hosts"], ["Which HBO series is set among police and drug dealers in Baltimore?", "The Wire", "The Sopranos", "Oz", "Boardwalk Empire"], ["Who directed and starred in “Citizen Kane”?", "Orson Welles", "John Ford", "Howard Hawks", "Billy Wilder"], ["Which singer was born Reginald Dwight?", "Elton John", "Freddie Mercury", "David Bowie", "Rod Stewart"]]}, "past": {"e": [["The Vikings came mainly from which region?", "Scandinavia", "Iberia", "The Balkans", "North Africa"], ["Which ancient people built the pyramids of Giza?", "Ancient Egyptians", "Romans", "Greeks", "Persians"], ["Which British monarch reigned for over 70 years, until 2022?", "Elizabeth II", "Victoria", "George VI", "Anne"], ["What were the fortified homes of medieval lords usually called?", "Castles", "Temples", "Pagodas", "Villas"], ["In which country were the ancient Olympic Games held?", "Greece", "Italy", "Egypt", "Turkey"], ["Which war was fought between the northern and southern United States from 1861 to 1865?", "The American Civil War", "The War of 1812", "The Revolutionary War", "The Mexican–American War"], ["Which French heroine was burned at the stake in 1431?", "Joan of Arc", "Marie Antoinette", "Catherine de' Medici", "Eleanor of Aquitaine"], ["In which country did the Industrial Revolution begin?", "Britain", "Germany", "United States", "France"], ["Who led Nazi Germany?", "Adolf Hitler", "Otto von Bismarck", "Kaiser Wilhelm II", "Erwin Rommel"], ["Which famous female pharaoh-era queen's bust is in Berlin's Neues Museum?", "Nefertiti", "Cleopatra", "Hatshepsut", "Boudicca"]], "m": [["Who led the first expedition to reach the South Pole, in 1911?", "Roald Amundsen", "Robert Falcon Scott", "Ernest Shackleton", "Edmund Hillary"], ["On which ship did Charles Darwin sail around the world?", "HMS Beagle", "HMS Endeavour", "HMS Victory", "HMS Bounty"], ["Which English king had six wives?", "Henry VIII", "Henry VII", "Edward VI", "Richard III"], ["In which year did humans first land on the Moon?", "1969", "1967", "1971", "1965"], ["Suleiman the Magnificent ruled which empire?", "Ottoman Empire", "Persian Empire", "Mughal Empire", "Byzantine Empire"], ["Which Carthaginian general crossed the Alps with war elephants?", "Hannibal", "Hamilcar", "Scipio", "Hasdrubal"], ["What is the name for Europe's cultural “rebirth” from the 14th to 17th centuries?", "The Renaissance", "The Enlightenment", "The Reformation", "The Dark Ages"], ["Who wrote the Ninety-five Theses in 1517?", "Martin Luther", "John Calvin", "Thomas Cromwell", "Erasmus"], ["Which two Japanese cities were hit by atomic bombs in 1945?", "Hiroshima and Nagasaki", "Tokyo and Osaka", "Kyoto and Kobe", "Hiroshima and Tokyo"], ["Which US president was assassinated in Dallas in 1963?", "John F. Kennedy", "Lyndon B. Johnson", "Richard Nixon", "Dwight D. Eisenhower"]], "h": [["Cleopatra VII belonged to which ruling dynasty?", "Ptolemaic", "Julio-Claudian", "Achaemenid", "Seleucid"], ["At which 1415 battle did Henry V defeat the French?", "Agincourt", "Crécy", "Poitiers", "Bosworth"], ["Who was crowned Emperor of the Romans by the Pope on Christmas Day 800?", "Charlemagne", "Otto I", "Frederick Barbarossa", "Louis the Pious"], ["The Peace of Westphalia (1648) ended which war?", "Thirty Years' War", "Hundred Years' War", "Seven Years' War", "War of the Spanish Succession"], ["Who was the Aztec ruler when Spanish forces arrived in 1519?", "Moctezuma II", "Cuauhtémoc", "Atahualpa", "Pachacuti"], ["Which Persian ceremonial capital was burned by Alexander the Great in 330 BC?", "Persepolis", "Babylon", "Nineveh", "Susa"], ["In which year did the Wall Street Crash begin?", "1929", "1919", "1933", "1939"], ["Who was the first woman to fly solo across the Atlantic?", "Amelia Earhart", "Amy Johnson", "Bessie Coleman", "Harriet Quimby"], ["Which Byzantine emperor built the Hagia Sophia that stands today?", "Justinian I", "Constantine I", "Theodosius II", "Basil II"], ["Which Indian emperor embraced Buddhism after the Kalinga War?", "Ashoka", "Akbar", "Chandragupta Maurya", "Shah Jahan"]]}, "arts": {"e": [["Who wrote the Harry Potter books?", "J. K. Rowling", "Roald Dahl", "Philip Pullman", "Enid Blyton"], ["What colour do you get by mixing blue and yellow paint?", "Green", "Purple", "Orange", "Brown"], ["Who wrote “Alice's Adventures in Wonderland”?", "Lewis Carroll", "Beatrix Potter", "A. A. Milne", "Kenneth Grahame"], ["Which author created Winnie-the-Pooh?", "A. A. Milne", "Lewis Carroll", "Rudyard Kipling", "Beatrix Potter"], ["Which Shakespeare play features three witches and a Scottish king?", "Macbeth", "Hamlet", "Othello", "King Lear"], ["What are the traditional three primary colours in painting?", "Red, yellow and blue", "Red, green and blue", "Orange, green and purple", "Black, white and grey"], ["Who wrote “The Jungle Book”?", "Rudyard Kipling", "Jack London", "Robert Louis Stevenson", "H. G. Wells"], ["Who wrote the fairy tale “The Little Mermaid”?", "Hans Christian Andersen", "The Brothers Grimm", "Charles Perrault", "Aesop"], ["Which bear from Peru lives with the Brown family in London?", "Paddington", "Rupert", "Baloo", "Pooh"], ["Who wrote “Treasure Island”?", "Robert Louis Stevenson", "Daniel Defoe", "Jules Verne", "Walter Scott"]], "m": [["Who wrote “Jane Eyre”?", "Charlotte Brontë", "Emily Brontë", "Anne Brontë", "George Eliot"], ["Who painted the ceiling of the Sistine Chapel?", "Michelangelo", "Raphael", "Leonardo da Vinci", "Titian"], ["Who wrote “Crime and Punishment”?", "Fyodor Dostoevsky", "Leo Tolstoy", "Anton Chekhov", "Ivan Turgenev"], ["Who wrote “The Catcher in the Rye”?", "J. D. Salinger", "John Steinbeck", "Jack Kerouac", "Ernest Hemingway"], ["Who wrote “Brave New World”?", "Aldous Huxley", "George Orwell", "Ray Bradbury", "H. G. Wells"], ["Who painted the “Water Lilies” series?", "Claude Monet", "Édouard Manet", "Pierre-Auguste Renoir", "Edgar Degas"], ["Who wrote “Of Mice and Men”?", "John Steinbeck", "William Faulkner", "Ernest Hemingway", "Mark Twain"], ["Jackson Pollock is associated with which art movement?", "Abstract Expressionism", "Surrealism", "Cubism", "Pop Art"], ["Who wrote “Wuthering Heights”?", "Emily Brontë", "Charlotte Brontë", "Anne Brontë", "Jane Austen"], ["Which Renaissance artist painted “The School of Athens”?", "Raphael", "Michelangelo", "Donatello", "Sandro Botticelli"]], "h": [["Who wrote “Middlemarch”?", "George Eliot", "Elizabeth Gaskell", "Thomas Hardy", "Anthony Trollope"], ["Who painted “Las Meninas”?", "Diego Velázquez", "El Greco", "Francisco Goya", "Bartolomé Murillo"], ["Who wrote “The Master and Margarita”?", "Mikhail Bulgakov", "Boris Pasternak", "Vladimir Nabokov", "Ivan Turgenev"], ["Which artist painted “Nighthawks” (1942)?", "Edward Hopper", "Grant Wood", "Andrew Wyeth", "Norman Rockwell"], ["Who wrote “Madame Bovary”?", "Gustave Flaubert", "Honoré de Balzac", "Stendhal", "Guy de Maupassant"], ["Which sculptor created “The Thinker”?", "Auguste Rodin", "Camille Claudel", "Antonio Canova", "Constantin Brâncuși"], ["In which language did Dante write “The Divine Comedy”?", "Italian", "Latin", "French", "Occitan"], ["Who wrote the novel “Ulysses” (1922)?", "James Joyce", "Samuel Beckett", "Oscar Wilde", "Virginia Woolf"], ["René Magritte was an artist from which country?", "Belgium", "France", "Netherlands", "Spain"], ["Who wrote the epic poem “Paradise Lost”?", "John Milton", "John Donne", "Edmund Spenser", "Geoffrey Chaucer"]]}, "science": {"e": [["What is the chemical formula for water?", "H₂O", "CO₂", "O₂", "H₂O₂"], ["Which planet is closest to the Sun?", "Mercury", "Venus", "Mars", "Earth"], ["How many legs does a spider have?", "Eight", "Six", "Ten", "Four"], ["What sweet food do bees make from nectar?", "Honey", "Jam", "Syrup", "Treacle"], ["What is the centre of an atom called?", "Nucleus", "Electron shell", "Quark", "Neutrino"], ["At what temperature does water freeze in Celsius?", "0 °C", "32 °C", "100 °C", "−10 °C"], ["Which organ pumps blood around the body?", "Heart", "Lungs", "Liver", "Kidneys"], ["What is the name of our galaxy?", "The Milky Way", "Andromeda", "Sombrero", "Whirlpool"], ["Solar panels turn energy from what into electricity?", "Sunlight", "Wind", "Running water", "Heat from the ground"], ["What does a thermometer measure?", "Temperature", "Pressure", "Humidity", "Wind speed"]], "m": [["What is the chemical symbol for iron?", "Fe", "Ir", "In", "I"], ["Which organ produces insulin?", "Pancreas", "Liver", "Kidney", "Spleen"], ["Roughly how fast does sound travel in air at 20 °C?", "343 metres per second", "120 metres per second", "1,000 metres per second", "3,000 metres per second"], ["Which planet is famous for its Great Red Spot?", "Jupiter", "Saturn", "Neptune", "Mars"], ["What is the main gas in natural gas?", "Methane", "Propane", "Butane", "Ethane"], ["What is the smallest unit of life?", "The cell", "The atom", "The molecule", "The organ"], ["In computing, what does “RAM” stand for?", "Random Access Memory", "Read Access Memory", "Rapid Action Memory", "Run Allocation Module"], ["Which blood vessels carry blood away from the heart?", "Arteries", "Veins", "Capillaries", "Venules"], ["Which element has the chemical symbol K?", "Potassium", "Krypton", "Calcium", "Phosphorus"], ["What is the SI unit of electric current?", "Ampere", "Volt", "Ohm", "Watt"]], "h": [["What is the most abundant element in the universe?", "Hydrogen", "Helium", "Oxygen", "Carbon"], ["Who discovered the electron in 1897?", "J. J. Thomson", "Ernest Rutherford", "Niels Bohr", "James Chadwick"], ["What is a substance that speeds up a reaction without being used up called?", "Catalyst", "Reagent", "Solvent", "Isotope"], ["Which planet spins on its side, with an axial tilt of about 98°?", "Uranus", "Neptune", "Venus", "Saturn"], ["What is Avogadro's number, to three significant figures?", "6.02 × 10²³", "3.00 × 10⁸", "6.67 × 10⁻¹¹", "1.60 × 10⁻¹⁹"], ["Which gland is often called the “master gland”?", "Pituitary", "Thyroid", "Adrenal", "Pineal"], ["Who published the first widely recognised periodic table, in 1869?", "Dmitri Mendeleev", "John Dalton", "Antoine Lavoisier", "Robert Boyle"], ["What is the longest bone in the human body?", "Femur", "Tibia", "Humerus", "Fibula"], ["Which protein carries oxygen in red blood cells?", "Haemoglobin", "Insulin", "Keratin", "Collagen"], ["Which particle's discovery was announced at CERN in 2012?", "Higgs boson", "Neutrino", "Positron", "Top quark"]]}, "sport": {"e": [["In which sport do players hit a puck?", "Ice hockey", "Curling", "Lacrosse", "Polo"], ["What colour card does a football referee show to send a player off?", "Red", "Yellow", "Blue", "Green"], ["In which game do players use a cue to pot coloured balls?", "Snooker", "Darts", "Croquet", "Bowls"], ["How many faces does a standard die have?", "Six", "Four", "Eight", "Twelve"], ["In which sport would you see a scrum?", "Rugby", "American football", "Lacrosse", "Water polo"], ["What shape is a rugby ball?", "Oval", "Round", "Hexagonal", "Square"], ["Which country is the home of sumo wrestling?", "Japan", "China", "South Korea", "Mongolia"], ["How long is one lap of a standard outdoor athletics track, in the inside lane?", "400 metres", "200 metres", "800 metres", "100 metres"], ["Which chess piece can jump over other pieces?", "Knight", "Bishop", "Rook", "Queen"], ["Usain Bolt is famous for which event?", "Sprinting", "Swimming", "Long jump", "Cycling"]], "m": [["How many players per team are on court in netball?", "Seven", "Five", "Six", "Nine"], ["Which country has won the most men's FIFA World Cups?", "Brazil", "Germany", "Italy", "Argentina"], ["In golf, what is a score of two under par on a hole called?", "Eagle", "Albatross", "Birdie", "Bogey"], ["How many minutes does a standard football match last, not counting stoppage time?", "90", "80", "100", "120"], ["Which man has won the most Wimbledon singles titles?", "Roger Federer", "Novak Djokovic", "Pete Sampras", "Björn Borg"], ["In which sport would you perform a triple axel?", "Figure skating", "Gymnastics", "Diving", "Snowboarding"], ["How many players are on a polo team on the field?", "Four", "Five", "Six", "Three"], ["What trophy goes to the winner of the Super Bowl?", "Vince Lombardi Trophy", "Larry O'Brien Trophy", "Stanley Cup", "Commissioner's Trophy"], ["In which board game do players buy streets and build houses and hotels?", "Monopoly", "Cluedo", "Risk", "The Game of Life"], ["How many events are in a men's Olympic decathlon?", "Ten", "Seven", "Five", "Twelve"]], "h": [["Which country won the 2019 Rugby World Cup?", "South Africa", "England", "New Zealand", "Wales"], ["Who has won the most Olympic medals of all time?", "Michael Phelps", "Larisa Latynina", "Usain Bolt", "Carl Lewis"], ["Which city hosted the 1964 Summer Olympics, the first held in Asia?", "Tokyo", "Seoul", "Beijing", "Manila"], ["Which golfer holds the men's record of 18 major championships?", "Jack Nicklaus", "Tiger Woods", "Arnold Palmer", "Gary Player"], ["In snooker, how many points is the black ball worth?", "Seven", "Six", "Five", "Eight"], ["What is the most clubs a golfer may carry in a round under the Rules of Golf?", "14", "12", "16", "10"], ["Which country hosted the first Winter Olympics, in 1924?", "France", "Switzerland", "Norway", "Austria"], ["In chess, what is it called when a pawn reaches the far rank and becomes another piece?", "Promotion", "Castling", "En passant", "Fianchetto"], ["Which country has won the most men's Cricket World Cups?", "Australia", "India", "West Indies", "England"], ["Over what distance is the men's Olympic sprint hurdles race run?", "110 metres", "100 metres", "120 metres", "200 metres"]]}};
 const LV={};
@@ -878,27 +899,41 @@ function hex(chips,size,gain){
   return `<svg class="tok" viewBox="-52 -52 104 104" width="${size}" height="${size}" role="img" aria-label="${n} of 6 spokes"><polygon points="${rim}" fill="var(--dark)" stroke="${full?'#ffd23f':'rgba(255,255,255,.22)'}" stroke-width="4" stroke-linejoin="round"/>${s}<path d="M-30 -26L0 -44L30 -26" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.5" stroke-linecap="round"/></svg>`;
 }
 
-function wheelSVG(){
-  let s='';
+// a label reads upside down when, after the wheel's turn, it sits in the lower half
+const upside=(m,rot)=>{const a=((m+rot)%360+360)%360;return a>90&&a<270};
+function orientLabels(rot){document.querySelectorAll('#wheel .wl').forEach(t=>{t.style.transform=`rotate(${upside(+t.dataset.m,rot)?180:0}deg)`})}
+function wheelSVG(rot=0){
+  let s='',defs='';
   SEGS.forEach((g,i)=>{
     const a0=i*45,a1=a0+45,m=a0+22.5;
     const [x0,y0]=pt(99,a0),[x1,y1]=pt(99,a1);
-    let fill,txt,col,k;
-    if(typeof g==='number'){fill=CATS[g].c;txt=CATS[g].short;col='#140d2c';k=CATS[g].id}
-    else if(g==='wild'){fill='#ffffff';txt='Wild';col='#140d2c';k='wild'}
-    else{fill='#140d2c';txt='Steal';col='#ffd23f';k='steal'}
-    const flip=m>90&&m<270?180:0;
-    s+=`<path d="M0 0L${x0} ${y0}A99 99 0 0 1 ${x1} ${y1}Z" fill="${fill}"/>`;
-    s+=`<path d="M0 0L${x0} ${y0}A99 99 0 0 1 ${x1} ${y1}Z" fill="url(#segsh)"/>`;
-    s+=`<g transform="rotate(${m}) translate(0 -50) scale(.95) translate(-12 -12)" fill="none" stroke="${col}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g>`;
-    s+=`<text transform="rotate(${m}) translate(0 -77) rotate(${flip})" fill="${col}" font-family="Unbounded,Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" dominant-baseline="middle">${txt}</text>`;
-    const [lx,ly]=pt(99,a0);
-    s+=`<line x1="0" y1="0" x2="${lx}" y2="${ly}" stroke="#140d2c" stroke-width="2.5"/>`;
+    // per segment: base colour, label style, and the badge that holds the icon
+    let fill,txt,k,lab,med,tint,ink;
+    if(typeof g==='number'){fill=CATS[g].c;txt=CATS[g].short;k=CATS[g].id;lab='fill="#fff" stroke="#140d2c" stroke-width="2.8"';med='#fff';tint=CATS[g].c;ink='#140d2c'}
+    else if(g==='wild'){fill='#f4f1ff';txt='Wild';k='wild';lab='fill="#140d2c"';med='#140d2c';tint='#ffd23f';ink='#ffd23f'}
+    else{fill='#1d1340';txt='Steal';k='steal';lab='fill="#ffd23f"';med='#ffd23f';tint='#fff';ink='#140d2c'}
+    defs+=`<radialGradient id="sg${i}" cx="0" cy="0" r="99" gradientUnits="userSpaceOnUse"><stop offset=".18" stop-color="${shade(fill,-.38)}"/><stop offset=".7" stop-color="${fill}"/><stop offset="1" stop-color="${shade(fill,.22)}"/></radialGradient>`;
+    const seg=`M0 0L${x0} ${y0}A99 99 0 0 1 ${x1} ${y1}Z`;
+    s+=`<path d="${seg}" fill="url(#sg${i})"/>`;
+    // fine rays for texture
+    for(let r=-15;r<=15;r+=7.5){const [rx,ry]=pt(97,m+r),[qx,qy]=pt(30,m+r);s+=`<line x1="${qx}" y1="${qy}" x2="${rx}" y2="${ry}" stroke="#fff" stroke-opacity=".07" stroke-width="2.4"/>`}
+    // icon badge
+    const [f1,f2]=WFILL[k]||['',''];
+    s+=`<g transform="rotate(${m}) translate(0 -51)"><g class="wbadge"><circle r="15.5" fill="#000" opacity=".22" cy="1.6"/><circle r="14.5" fill="${med}"/><circle r="14.5" fill="url(#badgegl)"/><circle r="12.6" fill="none" stroke="${ink}" stroke-opacity=".18" stroke-width="1"/>
+      <g transform="scale(.78) translate(-12 -12)"><g fill="${tint}" stroke="none">${f1}</g><g fill="${ink}" stroke="none">${f2}</g><g fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</g></g></g></g>`;
+    s+=`<g transform="rotate(${m}) translate(0 -79)"><text class="wl" data-m="${m}" style="transform:rotate(${upside(m,rot)?180:0}deg)" ${lab} paint-order="stroke" stroke-linejoin="round" font-family="Unbounded,Inter,sans-serif" font-weight="800" font-size="10" text-anchor="middle" dominant-baseline="middle">${txt}</text></g>`;
   });
-  return `<svg viewBox="-112 -112 224 224" aria-hidden="true"><defs>
-    <radialGradient id="segsh" cx="0" cy="0" r="99" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#000" stop-opacity=".22"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
-    </defs>${s}</svg>`;
+  // gold dividers with pegs at the rim
+  let div='';
+  SEGS.forEach((_,i)=>{const [lx,ly]=pt(99,i*45),[hx,hy]=pt(22,i*45),[px,py]=pt(92,i*45);
+    div+=`<line x1="${hx}" y1="${hy}" x2="${lx}" y2="${ly}" stroke="#140d2c" stroke-width="4.6"/><line x1="${hx}" y1="${hy}" x2="${lx}" y2="${ly}" stroke="#ffcf45" stroke-width="2"/><circle cx="${px}" cy="${py}" r="3.4" fill="url(#wgold)" stroke="#6b4300" stroke-width=".8"/><circle cx="${px-.9}" cy="${py-.9}" r="1" fill="#fff" opacity=".8"/>`});
+  return `<svg viewBox="-112 -112 224 224" aria-hidden="true"><defs>${defs}
+    <linearGradient id="wgold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#ffc832"/><stop offset="1" stop-color="#b57400"/></linearGradient>
+    <radialGradient id="badgegl" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient>
+    </defs>${s}${div}<circle r="96" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="6"/></svg>`;
 }
+// lighten (t>0) or darken (t<0) a hex colour
+function shade(hex,t){const n=parseInt(hex.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(t<0?v*(1+t):v+(255-v)*t));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
 
 function rimSVG(){
   let bulbs='';
@@ -921,7 +956,7 @@ function rimSVG(){
 }
 
 function wheelBox(rot){
-  return `<div class="wheelbox" id="wbox"><div id="wheel" style="transform:rotate(${rot}deg)">${wheelSVG()}</div>${rimSVG()}</div>`;
+  return `<div class="wheelbox" id="wbox"><div id="wheel" style="transform:rotate(${rot}deg)">${wheelSVG(rot)}</div>${rimSVG()}</div>`;
 }
 
 function backdrop(){
@@ -1036,7 +1071,9 @@ function spin(){
   if(box)box.classList.add('go');
   if(w){w.classList.add('spinning');w.style.transform=`rotate(${target}deg)`}
   setTimeout(()=>box&&box.classList.remove('go'),reduced?0:3300);
-  setTimeout(()=>{spinning=false;S.rot=((target%360)+360)%360;land(seg)},reduced?250:4100);
+  // as the wheel settles, labels turn the right way up so the result can be read
+  setTimeout(()=>orientLabels(target),reduced?0:3500);
+  setTimeout(()=>{spinning=false;S.rot=((target%360)+360)%360;land(seg)},reduced?450:4500);
 }
 
 function land(seg){
@@ -1168,8 +1205,11 @@ function useLife(k){
 }
 function crowdVotes(st){
   const live=[0,1,2,3].filter(i=>!(st.gone&&st.gone.includes(i)));
-  const base=st.mode==='music'?.5:{e:.62,m:.48,h:.36}[st.lv];
-  const w=live.map(i=>i===st.ans?base*live.length/2+Math.random()*.35:Math.random()*.6+.1);
+  // the crowd backs the right answer only some of the time: often on Easy, about half the time on Hard
+  const right=st.mode==='music'?.6:{e:.8,m:.62,h:.45}[st.lv];
+  const wrong=live.filter(i=>i!==st.ans);
+  const fav=Math.random()<right||!wrong.length?st.ans:wrong[Math.floor(Math.random()*wrong.length)];
+  const w=live.map(i=>i===fav?.8+Math.random()*.4:i===st.ans?.45+Math.random()*.3:.12+Math.random()*.4);
   const tot=w.reduce((a,b)=>a+b,0),pc=live.map((_,j)=>Math.round(w[j]/tot*100));
   pc[pc.length-1]+=100-pc.reduce((a,b)=>a+b,0);
   return [0,1,2,3].map(i=>{const j=live.indexOf(i);return j<0?null:pc[j]});
@@ -1334,12 +1374,12 @@ function setupHTML(){
       <div class="players">${rows}</div>
       ${st.names.length<6?'<button type="button" class="ghost" data-act="add">+ Add player</button>':''}
       <div><div class="lbl">Game length</div><div class="seg">${rb}</div></div>
-      <div><div class="lbl">Answer clock</div><div class="seg">
+      <div class="duo"><div><div class="lbl">Answer clock</div><div class="seg">
         <button type="button" data-act="timer" data-v="1" aria-pressed="${st.timer}">30 seconds</button>
         <button type="button" data-act="timer" data-v="0" aria-pressed="${!st.timer}">Relaxed</button></div></div>
       <div><div class="lbl">Music round</div><div class="seg">
         <button type="button" data-act="music" data-v="1" aria-pressed="${st.music!==false}">Every third round</button>
-        <button type="button" data-act="music" data-v="0" aria-pressed="${st.music===false}">Off</button></div></div>
+        <button type="button" data-act="music" data-v="0" aria-pressed="${st.music===false}">Off</button></div></div></div>
       <div><div class="lbl">Background music</div><div class="seg">
         <button type="button" data-act="own" data-v="0" aria-pressed="${!own.on}">Game tunes</button>
         <button type="button" data-act="own" data-v="1" aria-pressed="${own.on}">My Spotify playlist</button></div>
@@ -1347,9 +1387,9 @@ function setupHTML(){
           <button type="button" class="ghost" data-act="ownDJ">Use Spotify DJ</button>
           <a class="ghost spot" id="ownOpen" target="_blank" rel="noopener" href="${spotifyLink(own.url)||'#'}" aria-disabled="${!spotifyLink(own.url)}">Open in Spotify</a></div>
           <p class="mut" id="ownMsg">${ownHint()}</p></div>`:''}</div>
-      <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span></div>
       <button class="big" type="submit">Start game</button>
-      <button type="button" class="ghost lglink" data-act="log">Playtest log${LOG.length?` · ${LOG.length} game${LOG.length>1?'s':''}`:''}</button>
+      <div class="stest"><button type="button" class="ghost" data-act="stest">Test sound</button><span id="stestMsg" class="mut">Hear a chime to check your volume.</span>
+        <button type="button" class="ghost lglink" data-act="log">Playtest log${LOG.length?` · ${LOG.length} game${LOG.length>1?'s':''}`:''}</button></div>
     </form>
   </div>`;
 }
@@ -1370,7 +1410,8 @@ function boardSVG(id){
     const [x1,y1]=BP(97,a),[x2,y2]=BP(20,a);
     g+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${SEAT[i]}" stroke-opacity="${on?.4:.22}" stroke-width="19" stroke-linecap="round"/>`;
     const [sx,sy]=BP(laneR(0),a);
-    g+=`<circle cx="${sx.toFixed(2)}" cy="${sy.toFixed(2)}" r="7.5" fill="#1b1238" stroke="${SEAT[i]}" stroke-width="1.6" stroke-dasharray="2.5 2"/>`;
+    // the start spot shows only while the piece is still on it
+    if(!prog)g+=`<circle cx="${sx.toFixed(2)}" cy="${sy.toFixed(2)}" r="7.5" fill="#1b1238" stroke="${SEAT[i]}" stroke-width="1.6" stroke-dasharray="2.5 2"/>`;
     for(let j=1;j<=6;j++){
       const [x,y]=BP(laneR(j),a),f=j<=prog;
       g+=`<polygon points="${hexAt(7.6,x,y)}" fill="${f?held[j-1]||SEAT[i]:'#1b1238'}" stroke="${f?'#140d2c':SEAT[i]}" stroke-opacity="${f?1:.55}" stroke-width="${f?1.4:1.1}"/>`;
@@ -1385,8 +1426,8 @@ function boardSVG(id){
   });
   S.players.forEach((p,i)=>{
     const a=L[i]*60,on=i===S.cur&&S.phase==='play';let [x,y]=L[i]%3?BP(97,a):BP(110,a);if(L[i]%3)y+=y<0?-17:17;
-    const nm=p.name.length>9?p.name.slice(0,8)+'…':p.name,t=`${nm} ${count(p)}/6`,w=Math.max(36,t.length*5.6+12);x=Math.max(-120+w/2,Math.min(120-w/2,x));
-    g+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><rect x="${(-w/2).toFixed(1)}" y="-8.5" width="${w.toFixed(1)}" height="17" rx="8.5" fill="${SEAT[i]}" stroke="${on?'#fff':'#140d2c'}" stroke-width="${on?2:1.5}"/><text y=".8" fill="#140d2c" font-family="Inter,sans-serif" font-weight="800" font-size="9.5" text-anchor="middle" dominant-baseline="middle">${esc(nm)} <tspan font-weight="900">${count(p)}/6</tspan></text></g>`;
+    const nm=p.name.length>9?p.name.slice(0,8)+'…':p.name,t=`${nm} ${count(p)}/6`,w=Math.max(42,t.length*6.6+14);x=Math.max(-120+w/2,Math.min(120-w/2,x));
+    g+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><rect x="${(-w/2).toFixed(1)}" y="-10" width="${w.toFixed(1)}" height="20" rx="10" fill="${SEAT[i]}" stroke="${on?'#fff':'#140d2c'}" stroke-width="${on?2:1.5}"/><text y=".9" fill="#140d2c" font-family="Inter,sans-serif" font-weight="800" font-size="11.2" text-anchor="middle" dominant-baseline="middle">${esc(nm)} <tspan font-weight="900">${count(p)}/6</tspan></text></g>`;
   });
   return `<svg class="bsvg" viewBox="-121 -121 242 242" role="img" aria-label="Game board: ${S.players.map(p=>`${esc(p.name)} ${count(p)} of 6`).join(', ')}"><defs><linearGradient id="bgold${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".45" stop-color="#ffc832"/><stop offset="1" stop-color="#b57400"/></linearGradient>
     <radialGradient id="bfloor${id}"><stop offset="0" stop-color="#2a1d5a"/><stop offset="1" stop-color="#140d2c"/></radialGradient></defs>
@@ -1416,7 +1457,7 @@ function boardHTML(){
 
 function catButtons(act){
   const p=cur();
-  return `<div class="cats">${CATS.map((c,i)=>`<button type="button" class="cat" style="--cc:${c.c}" data-act="${act}" data-i="${i}">${ico(c.id)}${c.name}<small>${act==='final'?'Final':p.chips[i]?'Held':'Needed'}</small></button>`).join('')}</div>`;
+  return `<div class="cats">${CATS.map((c,i)=>`<button type="button" class="cat" style="--cc:${c.c}" data-act="${act}" data-i="${i}">${ico(c.id,'cb')}${c.name}<small>${act==='final'?'Final':p.chips[i]?'Held':'Needed'}</small></button>`).join('')}</div>`;
 }
 
 function turnHead(text,tag){
@@ -1443,7 +1484,7 @@ function stageHTML(){
     const rows=[
       ['#ffd23f','wild','<b>Goal:</b> answer correctly in a category to earn its spoke. Fill all six, then answer a final question to win. <b>House rule:</b> the first answer you say out loud is final.'],
       [CATS[3].c,'arts',`<b>Choose your risk:</b> Easy (100) ends your turn, Medium (150) earns a bonus spin, Hard (250) lets you pick your next category. Max ${MAXQ} questions a turn; on the last one, Medium earns a free lifeline and Hard a head start next turn.`],
-      ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300), Swap question (250) or +15 seconds (150). One lifeline per round.'],
+      ['#ffd23f','wild','<b>Lifelines:</b> spend points mid-question on 50:50 (400), Ask the crowd (300, and the crowd can be wrong), Swap question (250) or +15 seconds (150). One lifeline per round.'],
       ['#ffffff','wild','<b>Wild:</b> pick any category. <b>Steal:</b> answer right to take a rival’s spoke, once per round.'],
       [CATS[5].c,'sport','<b>The final:</b> fill your sixth spoke and go straight to a final question; rivals pick the category. Miss it and you retry next turn.'],
       ...(S.music?[['#ffd23f','screen','<b>Music round:</b> every third round, name a tune and answer a music question, 200 points each.']]:[]),
@@ -1554,14 +1595,18 @@ function fit(){
   el.style.zoom='';
   const cs=getComputedStyle($('#app'));
   const avail=innerHeight-$('.bar').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;
-  let z=1;
-  for(let i=0;i<4;i++){
-    const h=el.getBoundingClientRect().height;
-    if(h<=avail+1||z<=.5)break;
-    z=Math.max(.5,z*avail/h*.995);el.style.zoom=z.toFixed(3);
+  const h0=el.offsetHeight;
+  if(h0>avail+1){
+    let z=Math.max(.45,avail/h0*.99);el.style.zoom=z.toFixed(3);
+    // check against the page itself: if anything still spills over, shrink a little more
+    const de=document.documentElement;
+    for(let i=0;i<8&&z>.45&&de.scrollHeight>innerHeight+1;i++){z=Math.max(.45,z-.025);el.style.zoom=z.toFixed(3)}
   }
+  scrollTo(0,0);
 }
-let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,80)});
+let fitT;const refit=()=>{clearTimeout(fitT);fitT=setTimeout(fit,80)};addEventListener('resize',refit);addEventListener('orientationchange',refit);
+// the on-screen keyboard can leave the page scrolled; put it back once typing ends
+document.addEventListener('focusout',e=>{if(e.target.matches?.('input'))setTimeout(()=>{if(!document.activeElement?.matches?.('input'))fit()},250)});
 document.fonts?.ready?.then(()=>fit());
 
 function save(){try{localStorage.setItem('sixspokes',JSON.stringify(S))}catch(e){}}
