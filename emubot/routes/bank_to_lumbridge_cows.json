@@ -1,0 +1,17 @@
+{
+  "name": "Lumbridge bank -> Lumbridge cows",
+  "_comment": "PLACEHOLDER coordinates: record your own (see the other route file).",
+  "steps": [
+    {"type": "minimap", "x": 1170, "y": 110, "note": "bank booths -> staircase"},
+    {"type": "long_press_template", "name": "castle_stairs", "region": "game_view"},
+    {"type": "tap_template", "name": "menu_climb_down"},
+    {"type": "wait", "seconds": 2},
+    {"type": "long_press_template", "name": "castle_stairs", "region": "game_view"},
+    {"type": "tap_template", "name": "menu_climb_down", "note": "ground floor"},
+    {"type": "wait", "seconds": 2},
+    {"type": "minimap", "x": 1150, "y": 100, "note": "courtyard -> castle gate"},
+    {"type": "minimap", "x": 1170, "y": 95, "note": "-> over the bridge"},
+    {"type": "minimap", "x": 1165, "y": 70, "note": "-> field gate"},
+    {"type": "minimap", "x": 1190, "y": 60, "note": "-> middle of the cow field"}
+  ]
+}

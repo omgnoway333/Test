@@ -1,0 +1,58 @@
+{
+  "_comment": "Coordinates are for a 1280x720 landscape emulator. They are starting guesses: check each one against `python -m emubot capture` and adjust. Rects are [x, y, width, height]. Colours: hsv ranges are [[H,S,V low],[H,S,V high]] with OpenCV's H 0-179; bgr values are [blue, green, red].",
+
+  "screen": { "width": 1280, "height": 720 },
+
+  "regions": {
+    "game_view": [60, 40, 900, 640],
+    "player": [610, 330, 60, 70],
+    "player_area": [520, 240, 240, 230],
+    "minimap": [1090, 10, 180, 180],
+    "inventory": [1000, 330, 240, 340],
+    "hp_orb": [1050, 60, 30, 30]
+  },
+
+  "inventory": {
+    "grid": [1012, 344, 216, 316],
+    "cols": 4,
+    "rows": 7,
+    "empty_bgr": [43, 53, 62],
+    "empty_tol": 18,
+    "filled_min_fraction": 0.12
+  },
+
+  "cow": {
+    "hsv": [
+      [[0, 0, 200], [179, 40, 255]],
+      [[5, 80, 40], [20, 200, 140]]
+    ],
+    "min_area": 250,
+    "max_area": 20000
+  },
+
+  "hp_bar": {
+    "green_hsv": [[[50, 200, 150], [70, 255, 255]]],
+    "red_hsv": [[[0, 200, 150], [5, 255, 255]], [[175, 200, 150], [179, 255, 255]]],
+    "min_area": 12
+  },
+
+  "hp_orb": {
+    "fill_hsv": [[[0, 120, 100], [8, 255, 255]], [[170, 120, 100], [179, 255, 255]]]
+  },
+
+  "templates": {
+    "threshold": 0.85,
+    "cowhide_ground": "cowhide_ground",
+    "cowhide_inv": "cowhide_inv",
+    "bank_open": "bank_open",
+    "deposit_inventory": "deposit_inventory",
+    "bank_close": "bank_close"
+  },
+
+  "timing": {
+    "poll": 0.4,
+    "tap_settle": 0.6,
+    "still_diff": 2.0,
+    "still_frames": 3
+  }
+}

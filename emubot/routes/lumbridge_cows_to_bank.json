@@ -1,0 +1,19 @@
+{
+  "name": "Lumbridge cows -> Lumbridge bank",
+  "_comment": "PLACEHOLDER coordinates: record your own. Stand at each point, take `python -m emubot capture`, and note where on the minimap you tap next. Camera must face north. The bank is on the top floor of Lumbridge Castle, so the route climbs the castle staircase twice.",
+  "steps": [
+    {"type": "minimap", "x": 1125, "y": 120, "note": "cow field -> field gate (west side)"},
+    {"type": "minimap", "x": 1110, "y": 110, "note": "gate -> east end of the river bridge"},
+    {"type": "minimap", "x": 1105, "y": 105, "note": "over the bridge -> castle courtyard"},
+    {"type": "minimap", "x": 1135, "y": 100, "note": "courtyard -> beside the staircase"},
+    {"type": "long_press_template", "name": "castle_stairs", "region": "game_view", "note": "open menu on the stairs"},
+    {"type": "tap_template", "name": "menu_climb_up", "note": "1st floor"},
+    {"type": "wait", "seconds": 2},
+    {"type": "long_press_template", "name": "castle_stairs", "region": "game_view"},
+    {"type": "tap_template", "name": "menu_climb_up", "note": "top floor"},
+    {"type": "wait", "seconds": 2},
+    {"type": "minimap", "x": 1150, "y": 80, "note": "walk to the bank booths"},
+    {"type": "tap_template", "name": "bank_booth", "region": "game_view"},
+    {"type": "wait_template", "name": "bank_open", "timeout": 10}
+  ]
+}
