@@ -289,6 +289,8 @@ input[type=text]:focus{border-color:var(--acc)}
 body{display:flex;flex-direction:column}
 #app{flex:1 0 auto;display:flex;flex-direction:column;padding:10px 0 calc(var(--floor) + 4px)}
 :root{--floor:clamp(44px,8vh,86px)}
+/* iPad and iPhone enlarge text they think is too small, which undoes the fit-to-screen scaling: keep sizes as set */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* a bigger board so everyone's spokes are easy to count */
 @media(min-width:861px){.play{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,460px);max-width:1360px}.pl{grid-template-columns:54px minmax(0,1fr) auto}.pl .tok{width:54px;height:54px}.board.many .pl{grid-template-columns:40px minmax(0,1fr)}}
 html,body{overscroll-behavior:none}
