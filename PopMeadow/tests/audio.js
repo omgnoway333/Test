@@ -1,0 +1,15 @@
+const U=require('./util');
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1280,height:800}});const e=[];p.on('pageerror',x=>e.push(x.message));
+await p.goto(U.test);await p.waitForTimeout(1500);
+let t0=Date.now();await p.click('#ovb button');console.log('first tap ms',Date.now()-t0);await p.click('#ovb button:nth-child(2)');
+await p.waitForTimeout(800);
+const ms=()=>p.evaluate(()=>{const M=__T.MUS;return [M.cur,M.el&&!M.el.paused,M.el&&M.el.duration&&+M.el.duration.toFixed(1),Object.keys(M.raw).join(',')]});
+console.log('garage',await ms());await p.waitForTimeout(3500);console.log('prerendered',await ms());
+await p.click('#go');await p.waitForTimeout(800);console.log('race',await ms());
+await p.evaluate(()=>{__T.G.seen.zep=1;__T.spawnB('zep',50)});await p.waitForTimeout(800);console.log('boss',await ms());
+await p.click('#tb-menu');await p.click('#mus');await p.waitForTimeout(600);console.log('quiet',await ms(),await p.evaluate(()=>document.getElementById('mus').textContent));
+await p.click('#mus');await p.waitForTimeout(300);console.log('off',await ms(),await p.evaluate(()=>document.getElementById('mus').textContent));
+await p.click('#mus');await p.waitForTimeout(600);console.log('loud',await ms(),await p.evaluate(()=>document.getElementById('mus').textContent));
+console.log('sfx els src ok',await p.evaluate(()=>Object.values(__T.SND).every(s=>s.els.every(a=>a.src===s.url))));
+console.log(e);await b.close()})();
