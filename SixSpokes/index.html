@@ -307,6 +307,7 @@ html,body{overscroll-behavior:none}
 #bg .feet i{width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,210,63,.6),0 0 18px 6px rgba(255,210,63,.25)}
 @keyframes fglow{from{opacity:.6}to{opacity:1}}#bg .feet i.bulb{animation:fglow 1.6s ease-in-out infinite alternate}#bg .feet i.b2{animation-delay:.8s}
 #app>*{width:100%;margin-block:auto}
+#app{overflow-x:clip}
 .play{align-items:center}
 #bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
 .bar{background:linear-gradient(180deg,rgba(24,14,52,.94),rgba(18,11,40,.82));border-bottom:0;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -1592,17 +1593,24 @@ function render(){
   bgmSync();
 }
 
+// Shrink the current screen to fit between the header and the stage floor. It uses transform: scale,
+// which every browser treats alike (iPad Safari handled CSS zoom differently and the page overflowed).
 function fit(){
-  const el=$('#app').firstElementChild;if(!el)return;
-  el.style.zoom='';
-  const cs=getComputedStyle($('#app'));
+  const app=$('#app'),el=app.firstElementChild;if(!el)return;
+  const st=el.style;st.zoom='';st.transform='';st.transformOrigin='';st.width='';st.marginTop='';st.marginBottom='';st.marginLeft='';st.marginRight='';
+  const cs=getComputedStyle(app);
   const avail=innerHeight-$('.bar').offsetHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom)-2;
-  const h0=el.offsetHeight;
-  if(h0>avail+1){
-    let z=Math.max(.45,avail/h0*.99);el.style.zoom=z.toFixed(3);
-    // check against the page itself: if anything still spills over, shrink a little more
-    const de=document.documentElement;
-    for(let i=0;i<8&&z>.45&&de.scrollHeight>innerHeight+1;i++){z=Math.max(.45,z-.025);el.style.zoom=z.toFixed(3)}
+  let h=el.offsetHeight;
+  if(h>avail+1){
+    const W=app.clientWidth;let z=Math.max(.45,avail/h*.99);
+    // lay the screen out wider, so that once scaled down it still spans the width
+    for(let i=0;i<4;i++){st.width=(W/z)+'px';h=el.offsetHeight;const z2=Math.max(.45,avail/h*.99);if(z2>=z-.004)break;z=z2}
+    st.width=(W/z)+'px';h=el.offsetHeight;if(h*z>avail)z=Math.max(.45,avail/h*.99);
+    st.transformOrigin='0 0';st.transform=`scale(${z.toFixed(4)})`;
+    // the unscaled box still takes up room: hand back the difference so nothing spills below
+    const top=Math.max(0,(avail-h*z)/2);
+    st.marginTop=top+'px';st.marginBottom=(top-h*(1-z))+'px';
+    st.marginLeft=Math.max(0,(W-el.offsetWidth*z)/2)+'px';st.marginRight='0';
   }
   scrollTo(0,0);
 }
