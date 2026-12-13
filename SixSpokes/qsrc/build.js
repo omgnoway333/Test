@@ -35,13 +35,30 @@ for (const f of fs.readdirSync(dir).filter(f => /^[a-z]+-[emh]\d*\.txt$/.test(f)
     packs[c][lv].push(p);
   });
 }
+// the Christmas pack (xmas.txt: category | level | question | right | wrong | wrong | wrong), used only when switched on
+const xmas = {};
+for (const c of CATS) xmas[c] = { e: [], m: [], h: [] };
+let xn = 0;
+fs.readFileSync(path.join(dir, 'xmas.txt'), 'utf8').split('\n').forEach((line, n) => {
+  line = line.trim(); if (!line || line.startsWith('#')) return;
+  const at = `xmas.txt:${n + 1}`, p = line.split('|').map(s => s.trim());
+  if (p.length !== 7 || p.some(x => !x)) return problems.push(`${at}: needs 7 parts`);
+  const [c, lv, ...q] = p;
+  if (!xmas[c] || !xmas[c][lv]) return problems.push(`${at}: bad category or level`);
+  if (new Set(q.slice(1).map(x => x.toLowerCase())).size !== 4) return problems.push(`${at}: repeated option`);
+  const k = norm(q[0]);
+  if (have.has(k)) return problems.push(`${at}: already in game: ${q[0]}`);
+  if (seen.has(k)) return problems.push(`${at}: duplicate of ${seen.get(k)}`);
+  seen.set(k, at); xmas[c][lv].push(q); xn++;
+});
+console.log('christmas', xn);
 let total = 0;
 for (const c of CATS) {
   const k = packs[c]; total += k.e.length + k.m.length + k.h.length;
   console.log(c.padEnd(8), 'e', k.e.length, 'm', k.m.length, 'h', k.h.length);
 }
 if (!process.argv.includes('--check')) {
-  const js = 'window.QX=' + JSON.stringify(packs).replace(/<\//g, '<\\/') + ';';
+  const js = 'window.QX=' + JSON.stringify(packs).replace(/<\//g, '<\\/') + ';window.QXMAS=' + JSON.stringify(xmas).replace(/<\//g, '<\\/') + ';';
   fs.writeFileSync(page, full.slice(0, a) + START + js + END + full.slice(b + END.length));
   console.log('wrote packs into index.html');
 }

@@ -1,0 +1,107 @@
+# Christmas pack: category | level | question | right | wrong | wrong | wrong
+places|e|In which country did the tradition of the decorated Christmas tree begin?|Germany|Norway|England|Canada
+places|e|Which city gives London a giant Christmas tree for Trafalgar Square every year?|Oslo|Stockholm|Copenhagen|Helsinki
+places|e|In which country is Christmas in summer, often with a barbecue on the beach?|Australia|Canada|Norway|Russia
+places|e|"Joyeux Noël" means Merry Christmas in which language?|French|Italian|Spanish|Portuguese
+places|e|"Feliz Navidad" means Merry Christmas in which language?|Spanish|Italian|French|German
+places|e|Panettone, the tall Christmas cake, comes from which country?|Italy|Spain|Germany|Austria
+places|e|Stollen, a fruit loaf dusted with icing sugar, comes from which country?|Germany|Italy|Sweden|France
+places|e|The bûche de Noël, a chocolate log cake, is a Christmas tradition from which country?|France|Spain|Belgium|Portugal
+places|m|Which Finnish region is promoted as the home of Santa Claus?|Lapland|Karelia|Uusimaa|Åland
+places|m|Santa Claus Village near Rovaniemi sits on which line?|The Arctic Circle|The Equator|The Tropic of Cancer|The Prime Meridian
+places|m|Which New York landmark has a famous giant Christmas tree above its ice rink?|Rockefeller Center|Empire State Building|Chrysler Building|Flatiron Building
+places|m|In which country do children get presents from La Befana, a kindly witch, on 6 January?|Italy|Spain|Greece|Portugal
+places|m|In which country is a KFC Christmas dinner a popular tradition?|Japan|South Korea|China|Thailand
+places|m|Which German city's Christkindlesmarkt is one of the most famous Christmas markets in the world?|Nuremberg|Hamburg|Bremen|Hanover
+places|m|By tradition, Sinterklaas arrives in the Netherlands by boat from which country?|Spain|Portugal|Turkey|Italy
+places|m|Which Mexican Christmas tradition re-enacts Mary and Joseph's search for somewhere to stay?|Las Posadas|Día de los Muertos|La Tomatina|Semana Santa
+places|m|Turrón, a nougat eaten at Christmas, comes from which country?|Spain|Greece|Hungary|Poland
+places|m|Strasbourg calls itself the "Capital of Christmas". Which country is it in?|France|Germany|Switzerland|Belgium
+places|h|The Gävle Goat, a giant straw Christmas goat, stands in which country?|Sweden|Norway|Denmark|Finland
+places|h|In Iceland, how many Yule Lads visit children in the days before Christmas?|13|12|7|24
+places|h|Kiritimati, also called Christmas Island, belongs to which Pacific nation?|Kiribati|Fiji|Tonga|Samoa
+places|h|The Australian territory of Christmas Island lies in which ocean?|Indian Ocean|Pacific Ocean|Atlantic Ocean|Southern Ocean
+places|h|In Catalonia, which log is "fed" before Christmas and then beaten until it gives out sweets?|Caga Tió|Olentzero|Krampus|Père Fouettard
+places|h|Bethlehem, birthplace of Jesus in the Nativity story, is in which present-day territory?|The West Bank|Egypt|Jordan|Lebanon
+screen|e|In "Home Alone", what is the name of the boy left behind?|Kevin|Kenny|Kyle|Keith
+screen|e|Which green character "stole Christmas" in the Dr. Seuss story?|The Grinch|Shrek|Kermit|The Hulk
+screen|e|Which actor plays Buddy in the film "Elf"?|Will Ferrell|Jim Carrey|Adam Sandler|Ben Stiller
+screen|e|Which duo had a hit with "Last Christmas"?|Wham!|Hall & Oates|Pet Shop Boys|Tears for Fears
+screen|e|In the song, which reindeer had a very shiny nose?|Rudolph|Dasher|Comet|Blitzen
+screen|e|In "Elf", which city does Buddy travel to in search of his father?|New York|Chicago|Boston|Los Angeles
+screen|m|Which band sang "I Wish It Could Be Christmas Everyday"?|Wizzard|Slade|Mud|ELO
+screen|m|"Fairytale of New York" is sung by The Pogues and which singer?|Kirsty MacColl|Sinéad O'Connor|Dolores O'Riordan|Siobhan Fahey
+screen|m|In "Love Actually", what job does Hugh Grant's character have?|Prime Minister|Writer|Rock star|Shop assistant
+screen|m|In which film does Bruce Willis fight robbers at Nakatomi Plaza on Christmas Eve?|Die Hard|Lethal Weapon|Speed|Under Siege
+screen|m|Who wrote and sang "Wonderful Christmastime"?|Paul McCartney|John Lennon|Elton John|Rod Stewart
+screen|m|In "The Muppet Christmas Carol", which Muppet plays Bob Cratchit?|Kermit|Fozzie|Gonzo|Rizzo
+screen|m|Who plays Ebenezer Scrooge in "The Muppet Christmas Carol"?|Michael Caine|Patrick Stewart|Bill Murray|Jim Carrey
+screen|m|"Mistletoe and Wine" was a Christmas number one in 1988 for which singer?|Cliff Richard|Shakin' Stevens|Elton John|George Michael
+screen|m|What is the name of the hero of "It's a Wonderful Life"?|George Bailey|Clarence Odbody|Henry Potter|Ebenezer Scrooge
+screen|h|In the first "Home Alone" film, what do the burglars call themselves?|The Wet Bandits|The Sticky Bandits|The Night Raiders|The Wild Bunch
+screen|h|Who sang "Walking in the Air" in the original 1982 film "The Snowman"?|Peter Auty|Aled Jones|Charlotte Church|Alfie Boe
+screen|h|Which Shakin' Stevens song was the 1985 Christmas number one?|Merry Christmas Everyone|Last Christmas|Step into Christmas|Stop the Cavalry
+screen|h|Who had the first UK Christmas number one, in 1952?|Al Martino|Bing Crosby|Frankie Laine|Vera Lynn
+past|e|During which war did the famous 1914 Christmas truce take place?|First World War|Second World War|Boer War|Crimean War
+past|e|Which saint, a bishop in the 4th century, inspired the legend of Santa Claus?|St Nicholas|St Christopher|St Stephen|St Patrick
+past|e|On which date is Boxing Day?|26 December|24 December|27 December|1 January
+past|e|Which German-born prince helped make the Christmas tree popular in Victorian Britain?|Prince Albert|Prince George|Prince Leopold|Prince Edward
+past|e|In the 1914 Christmas truce, soldiers reportedly played which game in no man's land?|Football|Cricket|Rugby|Tennis
+past|e|Christmas pudding is traditionally set alight with which drink?|Brandy|Whisky|Vodka|Gin
+past|m|In which year was Charles Dickens's "A Christmas Carol" first published?|1843|1812|1870|1901
+past|m|Which king gave the first royal Christmas broadcast on the radio, in 1932?|George V|Edward VIII|George VI|Edward VII
+past|m|In which year was the monarch's Christmas message first shown on television?|1957|1952|1947|1969
+past|m|St Nicholas was bishop of Myra, a town in which present-day country?|Turkey|Greece|Italy|Cyprus
+past|m|Under whose rule were Christmas celebrations banned in England in the 1640s and 1650s?|Oliver Cromwell and the Puritans|Henry VIII|Elizabeth I|James I
+past|m|Which Apollo crew read from the Book of Genesis while orbiting the Moon on Christmas Eve 1968?|Apollo 8|Apollo 11|Apollo 13|Apollo 1
+past|m|Before turkey took over, which bird was the favourite Christmas roast in Victorian England?|Goose|Duck|Swan|Pheasant
+past|h|Who sent the first commercial Christmas cards, in 1843?|Henry Cole|Tom Smith|Prince Albert|Charles Dickens
+past|h|Christmas crackers were invented in the 1840s by which London sweet maker?|Tom Smith|Henry Cole|John Horsley|William Fortnum
+past|h|The carol "Silent Night" was first performed in 1818 in which country?|Austria|Germany|Switzerland|Poland
+past|h|Which artist's 1930s Coca-Cola adverts shaped the modern image of a jolly, red-suited Santa?|Haddon Sundblom|Norman Rockwell|Andy Warhol|Edward Hopper
+past|h|In which century did the first Christmas cards appear in Britain?|19th century|17th century|18th century|20th century
+arts|e|In "A Christmas Carol", what is Scrooge's first name?|Ebenezer|Jacob|Robert|Frederick
+arts|e|What does Scrooge famously grumble about Christmas?|Bah! Humbug!|Fiddlesticks!|Poppycock!|Balderdash!
+arts|e|In C.S. Lewis's story, which land is "always winter and never Christmas"?|Narnia|Middle-earth|Neverland|Wonderland
+arts|e|Who wrote "How the Grinch Stole Christmas!"?|Dr. Seuss|Roald Dahl|Maurice Sendak|Shel Silverstein
+arts|e|Which plant do people traditionally kiss under at Christmas?|Mistletoe|Holly|Ivy|Laurel
+arts|e|In pantomime, the Dame is traditionally played by whom?|A man|A child|The director|A woman
+arts|m|In "A Christmas Carol", who was Scrooge's dead business partner?|Jacob Marley|Bob Cratchit|Mr Fezziwig|Fred
+arts|m|After Marley's ghost, how many spirits visit Scrooge?|Three|Two|Four|Five
+arts|m|In "The Twelve Days of Christmas", how many lords are a-leaping?|Ten|Nine|Eleven|Twelve
+arts|m|In "The Twelve Days of Christmas", what are there eight of?|Maids a-milking|Ladies dancing|Swans a-swimming|Pipers piping
+arts|m|In the carol, which king "looked out on the Feast of Stephen"?|Good King Wenceslas|King Arthur|Good King Harold|King Alfred
+arts|m|Which pantomime features Widow Twankey?|Aladdin|Cinderella|Dick Whittington|Jack and the Beanstalk
+arts|m|In which pantomime does the character Buttons appear?|Cinderella|Aladdin|Snow White|Peter Pan
+arts|m|Which of these was not one of Santa's original eight reindeer?|Rudolph|Dasher|Prancer|Vixen
+arts|m|Raymond Briggs wrote "The Snowman" and which grumpy festive picture book?|Father Christmas|The Grinch|The Polar Express|The Jolly Postman
+arts|h|The word "Noël" comes from a Latin word meaning what?|Birth|Snow|Light|Gift
+arts|h|Who wrote the Christmas short story "The Gift of the Magi"?|O. Henry|Mark Twain|Edgar Allan Poe|Henry James
+arts|h|Which 1823 poem begins "'Twas the night before Christmas"?|A Visit from St. Nicholas|The Night Before|Christmas Eve|The Sleigh Ride
+arts|h|"Yule" comes from a midwinter festival of which people?|Germanic peoples|Romans|Ancient Greeks|Ancient Egyptians
+science|e|What colour are the berries of European mistletoe?|White|Red|Black|Orange
+science|e|What are reindeer called in North America?|Caribou|Moose|Elk|Wapiti
+science|e|How many points does a typical snowflake have?|Six|Four|Five|Eight
+science|e|Around which date is the shortest day of the year in the UK?|21 December|25 December|1 December|31 December
+science|e|Brussels sprouts are the same species of plant as which vegetable?|Cabbage|Lettuce|Spinach|Onion
+science|m|Which is the only kind of deer where the females regularly grow antlers?|Reindeer|Red deer|Fallow deer|Roe deer
+science|m|The red "petals" of a poinsettia are actually what?|Leaves|Flowers|Seeds|Roots
+science|m|Poinsettias are native to which country?|Mexico|Brazil|Spain|India
+science|m|Which military organisation "tracks Santa" every Christmas Eve?|NORAD|NASA|NATO|FEMA
+science|m|Which Christmas tree is best known for holding on to its needles?|Nordmann fir|Norway spruce|Larch|Silver birch
+science|m|Tinsel was first made from strands of which metal?|Silver|Gold|Copper|Tin
+science|m|The very close meeting of Jupiter and Saturn on 21 December 2020 was nicknamed what?|The Christmas Star|The Winter Moon|The Snow Comet|The Yule Light
+science|h|One theory says the Star of Bethlehem was a close meeting of which two planets?|Jupiter and Saturn|Mars and Venus|Mercury and Mars|Venus and Saturn
+science|h|In early January, the Earth is at what point in its orbit?|Closest to the Sun|Furthest from the Sun|Halfway point|Crossing the equator
+science|h|What chemical gives a Christmas cracker its snap?|Silver fulminate|Gunpowder|Magnesium|Sodium
+science|h|In the oil industry, what is a "Christmas tree"?|A set of valves on top of a well|A drilling rig|A type of pipeline|A storage tank
+science|h|Electric Christmas tree lights were first shown in 1882 by a partner of which inventor?|Thomas Edison|Nikola Tesla|Alexander Graham Bell|Joseph Swan
+sport|e|Which sport traditionally has a full day of matches in England on Boxing Day?|Football|Cricket|Tennis|Golf
+sport|e|In which Australian city is the Boxing Day cricket Test played?|Melbourne|Sydney|Perth|Brisbane
+sport|m|Which famous horse race is run at Kempton Park on Boxing Day?|King George VI Chase|Grand National|Cheltenham Gold Cup|The Derby
+sport|m|On which day does the Sydney to Hobart yacht race start?|26 December|25 December|31 December|1 January
+sport|m|In charades, what does tugging your ear mean?|Sounds like|Short word|Film|Whole thing
+sport|m|In charades, how do you usually show that the answer is a film?|Wind an old film camera|Open a book|Draw a square|Hold up a microphone
+sport|m|How many weapons are there in the classic UK edition of Cluedo?|Six|Five|Seven|Eight
+sport|h|Which US sports league is famous for big-name games on Christmas Day?|NBA|MLB|NHL|MLS
+sport|h|Which long-running chess tournament is traditionally held over Christmas and New Year on the English south coast?|Hastings|Brighton|Eastbourne|Bournemouth
