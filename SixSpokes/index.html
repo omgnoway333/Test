@@ -285,7 +285,11 @@ input[type=text]:focus{border-color:var(--acc)}
 /* ===== stage look: textures, gloss and game-show lights ===== */
 body{display:flex;flex-direction:column}
 #app{flex:1 0 auto;display:flex;flex-direction:column;padding:10px 0 calc(var(--floor) + 4px)}
-:root{--floor:clamp(54px,9vh,86px)}
+:root{--floor:clamp(44px,8vh,86px)}
+/* wide screens: two columns of players at setup, and a two-column scoreboard for 4 to 6 players, so nothing needs scrolling */
+@media(min-width:861px){.setup{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.players{grid-template-columns:repeat(2,minmax(0,1fr))}
+.board.many{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.board.many>:not(.pl){grid-column:1/-1}
+.board.many .pl{grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board.many .pl .tok{width:34px;height:34px}.board.many .pl>div>small{display:none}.board.many .pl .pts{grid-column:2;text-align:left;font-size:15px}.board.many .pl .pts small{display:inline;margin-left:3px}}
 #bg svg.floor{inset:auto 0 0 0;height:var(--floor)}
 #bg .feet{position:absolute;left:7%;right:7%;bottom:calc(var(--floor) - 30px);height:22px;display:flex;justify-content:space-between;align-items:center}
 #bg .feet i{width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,210,63,.6),0 0 18px 6px rgba(255,210,63,.25)}
@@ -1522,7 +1526,7 @@ function overHTML(){
 function render(){
   const a=$('#app');
   if(S.phase==='setup')a.innerHTML=S.viewLog?logHTML():setupHTML();
-  else if(S.phase==='play')a.innerHTML=`<div class="play"><section class="stage">${stageHTML()}</section><aside class="board">${boardHTML()}</aside></div>`;
+  else if(S.phase==='play')a.innerHTML=`<div class="play"><section class="stage">${stageHTML()}</section><aside class="board${S.players.length>3?' many':''}">${boardHTML()}</aside></div>`;
   else a.innerHTML=overHTML();
   if(S.phase==='play'&&bOpen)a.insertAdjacentHTML('beforeend',boardModal());else bOpen=false;
   animatePieces();
@@ -1553,8 +1557,8 @@ function fit(){
   let z=1;
   for(let i=0;i<4;i++){
     const h=el.getBoundingClientRect().height;
-    if(h<=avail+1||z<=.6)break;
-    z=Math.max(.6,z*avail/h*.995);el.style.zoom=z.toFixed(3);
+    if(h<=avail+1||z<=.5)break;
+    z=Math.max(.5,z*avail/h*.995);el.style.zoom=z.toFixed(3);
   }
 }
 let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,80)});
