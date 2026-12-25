@@ -280,8 +280,8 @@ input[type=text]:focus{border-color:var(--acc)}
 #confetti span{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 
-@media(max-width:860px){.setup{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.board{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.board h3{grid-column:1/-1}.pl{grid-template-columns:42px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.pl .tok{width:42px;height:42px}.pts{font-size:15px}}
-@media(max-width:860px){.gboard{display:none}.bbtn{display:flex}.board{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:2px}.board h3{display:none}.board .pl{flex:1 0 132px;grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board .pl .tok{width:34px;height:34px}.board .pl small{display:none}.board .pl .pts{grid-column:2;text-align:left;font-size:14px}.board .pl .pts small{display:inline;margin-left:3px}}
+@media(max-width:860px),(orientation:landscape) and (max-height:500px){.setup{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr)}.board{order:-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.board h3{grid-column:1/-1}.pl{grid-template-columns:42px minmax(0,1fr) auto;padding:8px 10px;gap:8px}.pl .tok{width:42px;height:42px}.pts{font-size:15px}}
+@media(max-width:860px),(orientation:landscape) and (max-height:500px){.gboard{display:none}.bbtn{display:flex}.board{display:flex;flex-direction:row;gap:8px;overflow-x:auto;padding-bottom:2px}.board h3{display:none}.board .pl{flex:1 0 132px;grid-template-columns:34px minmax(0,1fr);padding:6px 10px;gap:8px;border-radius:14px}.board .pl .tok{width:34px;height:34px}.board .pl small{display:none}.board .pl .pts{grid-column:2;text-align:left;font-size:14px}.board .pl .pts small{display:inline;margin-left:3px}}
 @media(max-width:860px){.hero{grid-template-columns:clamp(110px,22vw,170px) minmax(0,1fr);align-items:center;gap:14px 20px}.hero .hwrap{width:100%;min-width:0;grid-row:span 2}.hero h1{font-size:clamp(24px,4.5vw,36px)}}
 @media(max-width:560px){.lifes{grid-template-columns:repeat(2,minmax(0,1fr))}.hero p{font-size:14px}.prow{grid-template-columns:34px minmax(0,1fr) 44px}.seat{width:32px;height:32px}.turn h2{font-size:24px}.wheelbox{width:min(86vw,calc(100vh - 300px))}.diffs{gap:8px}.diff{min-height:128px;padding:16px 6px 12px}.diff b{font-size:16px}.lt,.rdots{display:none}.pl{grid-template-columns:42px minmax(0,1fr)}.pl .pts{grid-column:2;text-align:left}.pts small{display:inline;margin-left:4px}.rank .pl{grid-template-columns:26px 42px minmax(0,1fr)}.rank .pl .pts{grid-column:3}.opts{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}.qhead .qtag{margin-left:0}.qhead{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#confetti{display:none}}
@@ -307,7 +307,7 @@ body{display:flex;flex-direction:column}
 /* iPad and iPhone enlarge text they think is too small, which undoes the fit-to-screen scaling: keep sizes as set */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* a bigger board so everyone's spokes are easy to count */
-@media(min-width:861px){.play{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,460px);max-width:1360px}.pl{grid-template-columns:54px minmax(0,1fr) auto}.pl .tok{width:54px;height:54px}.board.many .pl{grid-template-columns:40px minmax(0,1fr)}}
+@media(min-width:861px) and (min-height:501px),(min-width:861px) and (orientation:portrait){.play{grid-template-columns:minmax(0,1fr) clamp(360px,36vw,460px);max-width:1360px}.pl{grid-template-columns:54px minmax(0,1fr) auto}.pl .tok{width:54px;height:54px}.board.many .pl{grid-template-columns:40px minmax(0,1fr)}}
 html,body{overscroll-behavior:none}
 .duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
 .stest .lglink{margin-left:auto}
@@ -380,6 +380,11 @@ html,body{overscroll-behavior:none}
   .qcard{max-width:1120px}
   .howto{max-width:1320px;grid-template-columns:repeat(3,minmax(0,1fr))}
   .opt{min-height:46px;padding:6px 12px}
+  .stage:has(>#wbox){display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;column-gap:clamp(20px,5vw,56px);row-gap:10px;width:auto;max-width:900px;margin:0 auto;justify-self:center;text-align:left}
+  .stage:has(>#wbox)>*{grid-column:2}
+  .stage:has(>#wbox)>#wbox{grid-column:1;grid-row:1/span 4;width:calc(100vh - 134px);min-width:170px;max-width:440px}
+  .stage:has(>#wbox) .turn{justify-content:flex-start}.stage:has(>#wbox) #spinBtn{justify-self:start;min-width:220px}
+  .stage:has(>#wbox) .hint{display:none}
   .setup.opts{max-width:1240px}.optsbox{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.optsbox>:last-child{grid-column:1/-1}
 }
 </style>
