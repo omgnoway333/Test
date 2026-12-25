@@ -322,7 +322,7 @@ html,body{overscroll-behavior:none}
 #bg .feet i{width:7px;height:7px;border-radius:50%;background:#fff3c4;box-shadow:0 0 6px 2px rgba(255,210,63,.6),0 0 18px 6px rgba(255,210,63,.25)}
 @keyframes fglow{from{opacity:.6}to{opacity:1}}#bg .feet i.bulb{animation:fglow 1.6s ease-in-out infinite alternate}#bg .feet i.b2{animation-delay:.8s}
 #app>*{width:100%;margin-block:auto}
-#app{overflow-x:clip}
+#app{overflow:clip}
 .play{align-items:center}
 #bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.09;mix-blend-mode:overlay}
 .bar{background:linear-gradient(180deg,rgba(24,14,52,.94),rgba(18,11,40,.82));border-bottom:0;z-index:2;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -366,6 +366,17 @@ html,body{overscroll-behavior:none}
 /* the valance keeps one height whatever the screen shape, so it never reaches the title */
 #bg svg.valance{inset:0 0 auto 0;height:106px}
 @media(min-width:861px){.hero{justify-items:center;text-align:center}.hero p{margin-inline:auto}}
+/* spokes still needed, on the spin screen */
+.needs{width:100%;max-width:620px}.needs p{margin:0 0 6px;font-size:15px;color:#d9d0f5}.needs p b{color:var(--acc)}
+.needs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.needs li{display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 4px;border-radius:12px;font-weight:800;font-size:14px;line-height:1.1;border:2px solid var(--cc);position:relative}
+.needs li svg{width:18px;height:18px;flex:none}
+.needs .need{background:var(--cc);color:#140d2c}
+.needs .got{background:rgba(18,11,40,.6);border-color:rgba(255,255,255,.14);color:#a99fce}
+.needs .tick{fill:none;stroke:#3ddc84;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:560px){.needs ul{gap:4px}.needs li{flex-direction:column;gap:2px;padding:4px 1px;font-size:13px}.needs p{margin-bottom:4px}}
+@media(hover:none){.stage:has(>#wbox) .hint{display:none}}
 /* phones held sideways: the screen is short, so the frame and the stage shrink and the title wheel steps aside */
 @media(orientation:landscape) and (max-height:500px){
   :root{--floor:20px}
@@ -382,9 +393,10 @@ html,body{overscroll-behavior:none}
   .opt{min-height:46px;padding:6px 12px}
   .stage:has(>#wbox){display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;align-items:center;column-gap:clamp(20px,5vw,56px);row-gap:10px;width:auto;max-width:900px;margin:0 auto;justify-self:center;text-align:left}
   .stage:has(>#wbox)>*{grid-column:2}
-  .stage:has(>#wbox)>#wbox{grid-column:1;grid-row:1/span 4;width:calc(100vh - 134px);min-width:170px;max-width:440px}
+  .stage:has(>#wbox)>#wbox{grid-column:1;grid-row:1/span 5;width:calc(100vh - 134px);min-width:170px;max-width:440px}
   .stage:has(>#wbox) .turn{justify-content:flex-start}.stage:has(>#wbox) #spinBtn{justify-self:start;min-width:220px}
-  .stage:has(>#wbox) .hint{display:none}
+  .needs ul{grid-template-columns:repeat(3,minmax(0,1fr))}.needs{width:340px}.needs p{font-size:14px;margin-bottom:4px}.needs li{flex-direction:row;padding:3px 4px}
+  .stage:has(>#wbox){row-gap:7px!important}.stage:has(>#wbox) #spinBtn{min-height:48px;padding-block:8px}
   .setup.opts{max-width:1240px}.optsbox{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.optsbox>:last-child{grid-column:1/-1}
 }
 </style>
@@ -1534,6 +1546,12 @@ function catButtons(act){
   return `<div class="cats">${CATS.map((c,i)=>`<button type="button" class="cat" style="--cc:${c.c}" data-act="${act}" data-i="${i}">${ico(c.id,'cb')}${c.name}<small>${act==='final'?'Final':p.chips[i]?'Held':'Needed'}</small></button>`).join('')}</div>`;
 }
 
+// which spokes this player still needs, shown while they spin
+function needsRow(p){
+  const left=CATS.filter((c,i)=>!p.chips[i]).length;
+  return `<div class="needs"><p>${left===6?'All 6 spokes still needed':`<b>${left} still needed</b> · ${6-left} won`}</p><ul>${CATS.map((c,i)=>`<li class="${p.chips[i]?'got':'need'}" style="--cc:${c.c}">${p.chips[i]?'<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l5 5 9-11"/></svg>':ico(c.id)}<span>${c.short}</span><i class="vh">${p.chips[i]?'won':'needed'}</i></li>`).join('')}</ul></div>`;
+}
+
 function turnHead(text,tag){
   return `<div class="turn"><h2>${text}</h2>${tag?`<span class="tag">${tag}</span>`:''}</div>`;
 }
@@ -1541,7 +1559,8 @@ function turnHead(text,tag){
 function stageHTML(){
   const st=S.stage,p=cur(),nm=esc(p.name);
   if(st.t==='spin')return `${turnHead(`${nm}'s turn`,st.again?'Steal used':S.turnQ?'Bonus spin':'')}
-    <p class="sub">${st.again?'You’ve already stolen this round, so spin again.':S.turnQ?`Right answer! Question ${S.turnQ+1} of up to ${MAXQ} this turn.`:'Spin to choose a category.'}</p>
+    ${st.again||S.turnQ?`<p class="sub">${st.again?'You’ve already stolen this round, so spin again.':`Right answer! Question ${S.turnQ+1} of up to ${MAXQ} this turn.`}</p>`:''}
+    ${needsRow(p)}
     ${wheelBox(S.rot)}
     <button class="big" type="button" id="spinBtn" data-act="spin">Spin</button>
     <p class="hint"><kbd>Space</kbd> to spin · <kbd>1</kbd>–<kbd>4</kbd> to answer</p>`;
