@@ -1562,10 +1562,17 @@ function fitness() {
 }
 const parseClock = v => { const m = String(v || '').trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/); return m ? +m[1] * 60 + (+m[2] || 0) : 0; };
 
+/* Heart-rate guides for the faster sessions, from a forecast max of 190 and hard laps of 167 to 171. Easy runs keep the 150 rule. */
+const HR_TIPS = {steady2: 'Heart rate: 160 to 167 bpm on the steady parts. Above 167? Ease off by 0.3 km/h.',
+  rep5k: 'Heart rate: up to about 175 bpm by the end of each rep.',
+  sharp: 'Ignore heart rate on these reps. They’re too short for it to catch up.',
+  strides: 'Ignore heart rate on the strides. They’re too short for it to catch up. Keep the easy part under 150 bpm.',
+  test: 'Heart rate: under about 172 bpm for the first 3 km, then no limit. Note the highest reading. If it’s above your max in Plan settings, update it there.'};
+const hrTip = s => HR_TIPS[s.test ? 'test' : /strides/i.test(s.name) ? 'strides' : (s.z || [])[0]];
 const GUIDE = [['Easy', '7:00–7:30', '8.0–8.6 km/h', 'Most runs. You can talk in full sentences, heart rate under about 150.'],
   ['Walk breaks', '1 min', '5.5–6.0 km/h', 'Weeks 1 and 2. Brisk walk, then straight back into the run.'],
-  ['Steady', '5:55–6:05', '9.9–10.1 km/h', 'Weeks 8 and 11. Comfortably hard, a few words at a time.'],
-  ['5k pace', '5:35–5:45', '10.4–10.7 km/h', 'Week 9 reps. Hard, but even from first rep to last.'],
+  ['Steady', '5:55–6:05', '9.9–10.1 km/h', 'Weeks 8 and 11. Comfortably hard, a few words at a time. 160 to 167 bpm.'],
+  ['5k pace', '5:35–5:45', '10.4–10.7 km/h', 'Week 9 reps. Hard, but even from first rep to last. Up to about 175 bpm.'],
   ['Sharpener', '5:20–5:30', '10.9–11.3 km/h', 'Week 12 reps. Quick but short, so you finish fresh.'],
   ['Strides', '4:00–4:27', '13.5–15.0 km/h', '20 sec once the belt is up to speed, fast but relaxed, never a sprint. Start at 13.5 to 14 and build towards 15 by week 12. Then 1 min walking at 5.5 km/h.']];
 const guideHtml = () => `<h2>Pace guide</h2><div class="tcard pg">${GUIDE.map(g => `<div class="pgr"><b>${g[0]}</b><span class="pgp">${g[1]}<small>${g[2]}</small></span><p>${g[3]}</p></div>`).join('')}
@@ -1609,6 +1616,7 @@ function renderTrain() {
       : `<span class="tag">${esc(s.tag || (s.type === 'quality' ? 'Quality' : 'Easy'))}</span><button type="button" class="btn sm" data-log="${s.id}">Log run</button>`;
     const tips = ['Treadmill at 1% incline · outside door open · water within reach'];
     if (s.type === 'easy') tips.push('Over 150 bpm? Slow to 8 km/h. Still over after 2 minutes? Walk for 1 minute, then carry on.');
+    if (hrTip(s)) tips.push(hrTip(s));
     if (s.name === 'Long run') tips.push('Afterwards: your diary target goes up for this run. Eat the extra within an hour, such as a shake plus a bagel or 2 slices of toast (about 300 kcal).');
     return `<article class="sess ${r ? 'done' : s.type}"><div class="rh"><b>${esc(s.name)}</b><span>${s.mins} min</span></div><p>${esc(s.desc)}</p>${paceBox(s)}<ul class="stip">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <details class="warm"><summary>${esc(WARM[s.type].label)}</summary>${stepList(WARM[s.type].steps)}</details><div class="sf">${foot}</div></article>`;
