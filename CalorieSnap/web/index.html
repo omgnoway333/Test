@@ -371,6 +371,7 @@ const exNet = key => runNet(key) + (typeof wkNet === 'function' ? wkNet(key) : 0
 const allowance = key => Math.round(goal - runAvg() + exNet(key));
 
 function render() {
+  setW10();
   const key = dkey(day), list = days[key] || [], t = totals(list);
   const isToday = key === dkey(new Date());
   $('#dayName').textContent = isToday ? 'Today' : day.toLocaleDateString(undefined, {weekday:'short', day:'numeric', month:'short'});
@@ -1027,7 +1028,7 @@ Convert miles to km and h:mm:ss to minutes (decimals allowed). Use 0 for anythin
 $('#shots').addEventListener('change', async e => {
   const files = [...(e.target.files || [])].slice(0, 20);
   if (!files.length) return;
-  imp = {items: files.map(f => ({name: f.name, state: 'wait'})), kg: profile?.kg || '', busy: true};
+  imp = {items: files.map(f => ({name: f.name, state: 'wait'})), kg: curKg() || profile?.kg || '', busy: true};
   drawImp(); $('#im').showModal();
   const sample = window.claude?.use ? await claude.use('sample').catch(() => null) : null;
   for (let i = 0; i < files.length && imp; i++) {
@@ -1427,13 +1428,13 @@ var PLAN = [
     {id:"w7s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 13.5 to 14 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w7s3", name:"Long run", mins:50, type:"easy", desc:"50 min easy, about 7 km. Start slower than you think and keep heart rate under about 150."}]},
   {w:8, title:"Longer steady blocks", sessions:[
-    {id:"w8s1", name:"Easy run", mins:35, type:"easy", desc:"35 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
-    {id:"w8s2", name:"Steady reps", mins:45, type:"quality", z:["steady2"], desc:"10 min easy, 3 × 8 min steady at 5:55 to 6:05/km with 2 min jog between, 7 min easy."},
+    {id:"w8s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
+    {id:"w8s2", name:"Steady reps", mins:38, type:"quality", z:["steady2"], desc:"10 min easy, 3 × 6 min steady at 5:55 to 6:05/km with 2 min jog between, 6 min easy."},
     {id:"w8s3", name:"Long run", mins:55, type:"easy", desc:"55 min easy. Take water if the room is warm."}]},
   {w:9, title:"Find 5k pace", sessions:[
-    {id:"w9s1", name:"Easy + strides", mins:40, type:"quality", desc:"33 min easy, then 6 treadmill strides: 20 sec at 14 to 14.5 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
+    {id:"w9s1", name:"Easy + strides", mins:35, type:"quality", desc:"27 min easy, then 6 treadmill strides: 20 sec at 14 to 14.5 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w9s2", name:"5k-pace reps", mins:45, type:"quality", z:["rep5k"], desc:"10 min easy, 6 × 3 min at 5:35 to 5:45/km with 2 min jog between, 7 min easy. This is the pace you'll race at."},
-    {id:"w9s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy, your longest run so far. Slow down rather than stop if heart rate climbs past 155."}]},
+    {id:"w9s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy, your longest run so far. Time on your feet matters here, not pace."}]},
   {w:10, title:"Lighter week", sessions:[
     {id:"w10s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. A lighter week so your legs absorb the last three."},
     {id:"w10s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 14 to 14.5 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
@@ -1441,11 +1442,11 @@ var PLAN = [
   {w:11, title:"Longest week", sessions:[
     {id:"w11s1", name:"Easy run", mins:40, type:"easy", desc:"40 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
     {id:"w11s2", name:"Steady 20", mins:40, type:"quality", z:["steady2"], desc:"10 min easy, 20 min continuous at 5:55 to 6:05/km, 10 min easy."},
-    {id:"w11s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy. If you feel good, let the last 10 min drift a little quicker, staying under about 160 bpm."}]},
+    {id:"w11s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy. Keep it under 150 bpm to the end, even if the last 10 min are slower."}]},
   {w:12, title:"5k time trial", sessions:[
-    {id:"w12s1", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 8 treadmill strides: 20 sec at 14.5 to 15 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
+    {id:"w12s1", name:"Easy + strides", mins:35, type:"quality", desc:"24 min easy, then 8 treadmill strides: 20 sec at 14.5 to 15 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w12s2", name:"Sharpener", mins:35, type:"quality", z:["sharp"], desc:"10 min easy, 5 × 2 min at 5:20 to 5:30/km with 2 min jog between, 7 min easy. At least 2 days before the time trial."},
-    {id:"w12s3", name:"5k time trial", mins:35, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Hold target pace for the first 3 km and no faster: week 6 came apart after 3 km at 10.7 km/h. Push the last 2 km only if you have it. Same setup as week 6: treadmill at 1% incline. Target: your week 6 time minus 60 to 90 sec, about 28:20 to 28:50."}]}
+    {id:"w12s3", name:"5k time trial", mins:40, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Hold target pace for the first 3 km and no faster: week 6 came apart after 3 km at 10.7 km/h. Push the last 2 km only if you have it. Same setup as week 6: treadmill at 1% incline. Target: your week 6 time minus 60 to 90 sec, or just under your week 10 time if you ran the 5k test."}]}
 ];
 var WARM = {
   easy: { label:"Warm-up · 5 min", steps:[
@@ -1498,16 +1499,24 @@ function sessZones(s){
   (s.z || []).forEach(function(k){ z.push(k); });
   var out = z.map(function(k){ var t = zoneText(ZONES[k]); return [ZONES[k].name, t.p, t.k]; });
   if (s.id==='w6s3') { var f = fitness(); var p = f ? Math.round(f.t5k/5) : 340; out.push(['5k effort', fmtP(p-5)+'–'+fmtP(p+5)+'/km', kph(p+5)+'–'+kph(p-5)]); }
-  if (s.test) { var t = finalTarget(); out.push(['5k target '+fmtTime(t.lo)+'–'+fmtTime(t.hi), fmtP(Math.round(t.lo/5))+'–'+fmtP(Math.round(t.hi/5))+'/km', kph(Math.round(t.hi/5))+'–'+kph(Math.round(t.lo/5))]); }
+  if (s.test) { var t = finalTarget(s); out.push(['5k target '+fmtTime(t.lo)+'–'+fmtTime(t.hi), fmtP(Math.round(t.lo/5))+'–'+fmtP(Math.round(t.hi/5))+'/km', kph(Math.round(t.hi/5))+'–'+kph(Math.round(t.lo/5))]); }
   return out;
 }
-/* Week 12 target: the week 6 check-in minus 60 to 90 sec; before that, the fitness estimate minus the same; failing both, 28:19 to 28:49. */
-function finalTarget(){
-  var r = runFor('w6s3'), base = r && num(r.km) >= 4.9 && num(r.km) <= 5.2 && secsOf(r) ? Math.round(secsOf(r) * 5 / num(r.km)) : 0;
-  if (!base) { var f = fitness(); base = f ? f.t5k : 0; }
+/* The newest 5k test logged in this plan (weeks 6, 10 if swapped in, and 12), as seconds for exactly 5 km. */
+const isTest = r => (r.sessionId === 'w6s3' || sessionById(r.sessionId)?.test) && num(r.km) >= 4.9 && num(r.km) <= 5.2 && secsOf(r) > 0;
+const testSecs = r => Math.round(secsOf(r) * 5 / num(r.km));
+/* 5k target: the week 6 check-in minus 60 to 90 sec, or a week 10 test minus 0 to 30; before either, the fitness estimate; failing all, 28:19 to 28:49. */
+function finalTarget(s){
+  var ts = planRuns().filter(isTest), w10 = s.id === 'w12s3' && ts.find(function(r){ return r.sessionId === 'w10s3'; }), w6 = ts.find(function(r){ return r.sessionId === 'w6s3'; });
+  if (w10) return {lo: testSecs(w10) - 30, hi: testSecs(w10)};
+  var f = !w6 && fitness(), base = w6 ? testSecs(w6) : f ? f.t5k : 0;
   return base ? {lo: base - 90, hi: base - 60} : {lo: 1699, hi: 1729};
 }
 function paceBox(s){ return '<div class="pz">'+sessZones(s).map(function(r){ return '<div class="pzr"><span class="pzl">'+esc(r[0])+'</span><span class="pzp num">'+esc(r[1])+'</span><span class="pzk num">'+esc(r[2])+' km/h</span></div>'; }).join('')+'</div>'; }
+/* The baby is due around week 14, so week 10's long run can be swapped for a 5k test in case week 12 never happens. */
+const W10 = PLAN[9].sessions[2], W10_LONG = {...W10, test: false};
+const W10_TEST = {name: '5k test', mins: 40, type: 'quality', test: true, desc: '10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Hold target pace for the first 3 km and no faster. Same setup as week 6: treadmill at 1% incline. Leave at least 2 days after your strides session.'};
+const setW10 = () => Object.assign(W10, W10_LONG, training.w10test ? W10_TEST : {});
 const ALL = []; PLAN.forEach(w => w.sessions.forEach(s => { s.week = w.w; ALL.push(s); }));
 const sessionById = id => ALL.find(s => s.id === id) || null;
 const todayISO = () => dkey(new Date());
@@ -1542,12 +1551,14 @@ function runVdot(r, hrmax) {
   if (f < 0.45 || f > 1) return null;
   return vo2At(num(r.km) * 1000 / (secs / 60)) / f;
 }
+/* Heart rate alone read well fast of the real thing, so once a 5k test is logged its time sets the scale and later runs move it up or down from there. */
 function fitness() {
-  const mh = maxHrInfo(); if (!mh) return null;
-  const vals = planRuns().map(r => runVdot(r, mh.v)).filter(Boolean).slice(0, 3);
-  if (!vals.length) return null;
-  const vd = vals.reduce((a, b) => a + b, 0) / vals.length;
-  return {vdot: vd, t5k: raceTime(vd, 5000), n: vals.length, mh};
+  const mh = maxHrInfo(), pr = planRuns(), at = pr.findIndex(isTest), test = pr[at];
+  const mean = l => { const v = mh ? l.map(r => runVdot(r, mh.v)).filter(Boolean).slice(0, 3) : []; return {n: v.length, v: v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0}; };
+  const now = mean(pr), then = test ? mean(pr.slice(at)) : null, race = test ? vdotRace(5000, testSecs(test)) : 0;
+  if (!now.n && !test) return null;
+  const vd = test ? race * (now.n && then.n ? now.v / then.v : 1) : now.v;
+  return {vdot: vd, t5k: at === 0 ? testSecs(test) : raceTime(vd, 5000), n: now.n, mh, test, since: at};
 }
 const parseClock = v => { const m = String(v || '').trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/); return m ? +m[1] * 60 + (+m[2] || 0) : 0; };
 
@@ -1574,6 +1585,7 @@ function renderTrain() {
       <button class="btn" type="button" data-t="start">Start the plan</button></div>${guideHtml()}`;
     return;
   }
+  setW10();
   const cw = currentWeek(), started = daysBetween(tStart(), todayISO()) >= 0, finished = daysBetween(tStart(), todayISO()) >= PLAN.length * 7;
   if (!viewWeek) viewWeek = cw;
   const pr = planRuns(), done = ALL.filter(s => runFor(s.id)).length;
@@ -1584,10 +1596,10 @@ function renderTrain() {
   else if (pr.length >= 2 && pr[0].feel === 'hard' && pr[1].feel === 'hard') banner = `<div class="tban" role="status"><b>Two hard runs in a row.</b> Slow your easy runs to 7:00/km or slower. Easy should feel easy.</div>`;
   const f = fitness(), mh = maxHrInfo();
   const fit = f ? (() => { const pct = Math.max(0, Math.min(100, f.vdot / baseVdot() * 100));
-      return `<div class="tcard"><div class="rh"><span class="ey">Estimated fitness</span><small class="note" style="margin:0">${f.n > 1 ? `Last ${f.n} runs` : 'From 1 run'}</small></div>
-      <div class="fn"><div><b>${f.vdot.toFixed(1)}</b><small>VO2max estimate</small></div><div><b>${fmtTime(f.t5k)}</b><small>Predicted 5k</small></div><div><b>${Math.round(pct)}%</b><small>of pre-break level</small></div></div>
+      return `<div class="tcard"><div class="rh"><span class="ey">Estimated fitness</span><small class="note" style="margin:0">${f.test ? f.since ? 'Your 5k test and runs since' : 'From your 5k test' : f.n > 1 ? `Last ${f.n} runs` : 'From 1 run'}</small></div>
+      <div class="fn"><div><b>${f.vdot.toFixed(1)}</b><small>VO2max estimate</small></div><div><b>${fmtTime(f.t5k)}</b><small>${f.test && !f.since ? 'Actual 5k' : 'Predicted 5k'}</small></div><div><b>${Math.round(pct)}%</b><small>of pre-break level</small></div></div>
       <div class="tbar good" role="progressbar" aria-label="Fitness compared with before your break" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct.toFixed(1)}%"></span></div>
-      <p class="note" style="margin:0">Before your break: about ${baseVdot().toFixed(1)} (${fmtTime(base5k())} 5k). Using ${esc(String(f.mh.v))} bpm as ${esc(f.mh.src)}. A rough guide, not a lab test.</p></div>`; })()
+      <p class="note" style="margin:0">Before your break: about ${baseVdot().toFixed(1)} (${fmtTime(base5k())} 5k). ${f.test ? `Set by your ${esc(fmtTime(testSecs(f.test)))} on ${esc(fmtDate(f.test.date))}${f.mh ? ', then adjusted by pace and heart rate on later runs' : ''}.` : `Using ${esc(String(f.mh.v))} bpm as ${esc(f.mh.src)}.`} A rough guide, not a lab test.</p></div>`; })()
     : `<div class="tcard"><span class="ey">Estimated fitness</span><p class="note" style="margin:0">Log a run of 10 min or more with average heart rate to see this.</p></div>`;
   const wk = PLAN[viewWeek - 1];
   const sessions = wk.sessions.map(s => {
@@ -1596,7 +1608,7 @@ function renderTrain() {
       ? `<button type="button" class="dchip" data-edit="${esc(r.id)}" data-k="${esc(r.date)}">Done ${esc(fmtDate(r.date))} · ${esc(km1(r.km))} km${r.mins ? ` @ ${esc(paceOf(r))}/km` : ''}${r.hr ? ` · ${esc(r.hr)} bpm` : ''}</button>`
       : `<span class="tag">${esc(s.tag || (s.type === 'quality' ? 'Quality' : 'Easy'))}</span><button type="button" class="btn sm" data-log="${s.id}">Log run</button>`;
     const tips = ['Treadmill at 1% incline · outside door open · water within reach'];
-    if (s.type === 'easy') tips.push('Over 150 bpm? Slow to 8 km/h until it drops, then carry on.');
+    if (s.type === 'easy') tips.push('Over 150 bpm? Slow to 8 km/h. Still over after 2 minutes? Walk for 1 minute, then carry on.');
     if (s.name === 'Long run') tips.push('Afterwards: your diary target goes up for this run. Eat the extra within an hour, such as a shake plus a bagel or 2 slices of toast (about 300 kcal).');
     return `<article class="sess ${r ? 'done' : s.type}"><div class="rh"><b>${esc(s.name)}</b><span>${s.mins} min</span></div><p>${esc(s.desc)}</p>${paceBox(s)}<ul class="stip">${tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <details class="warm"><summary>${esc(WARM[s.type].label)}</summary>${stepList(WARM[s.type].steps)}</details><div class="sf">${foot}</div></article>`;
@@ -1616,6 +1628,7 @@ function renderTrain() {
     <h2>The plan <span>${esc(wk.title)}</span></h2>
     <div class="wks" role="group" aria-label="Choose week">${PLAN.map(w => { const n = w.sessions.filter(s => runFor(s.id)).length;
       return `<button type="button" class="wkc${w.w === cw && started ? ' now' : ''}${n === 3 ? ' full' : ''}" data-w="${w.w}" aria-pressed="${w.w === viewWeek}"><b>Wk ${w.w}</b><small>${n === 3 ? 'Done' : n + '/3'}</small></button>`; }).join('')}</div>
+    ${(viewWeek === 9 || viewWeek === 10) && !runFor('w10s3') ? `<div class="tcard"><b>${training.w10test ? 'Week 10 has a 5k test' : 'Could the baby come early?'}</b><p class="note" style="margin:0">${training.w10test ? 'It replaces the 45 min long run. Week 12 stays in the plan if you get that far.' : 'Decide by the end of week 9. Swapping the week 10 long run for a 5k test gets you a result even if you never reach week 12.'}</p><button type="button" class="btn ghost" data-t="w10">${training.w10test ? 'Go back to the long run' : 'Swap in a 5k test'}</button></div>` : ''}
     <div class="sessl">${sessions}</div>
     <button type="button" class="btn ghost" data-log="">Log an off-plan run</button>
     ${guideHtml()}
@@ -1644,6 +1657,7 @@ $('#tStr').addEventListener('click', () => setView('str'));
 $('#vTrain').addEventListener('click', e => {
   const t = e.target.closest('[data-w],[data-log],[data-edit],[data-t]'); if (!t) return;
   if (t.dataset.w) { viewWeek = +t.dataset.w; renderTrain(); return; }
+  if (t.dataset.t === 'w10') { training = {...training, w10test: !training.w10test}; renderTrain(); store?.saveTraining(); return; }
   if (t.dataset.t === 'start') { const v = $('#tsDate').value; if (v) { training = {...training, startDate: v}; viewWeek = null; renderTrain(); store?.saveTraining(); } return; }
   if ('log' in t.dataset) { openRun(null, {key: todayISO(), sessionId: t.dataset.log}); return; }
   if (t.dataset.edit) { const r = (runs[t.dataset.k] || []).find(x => x.id === t.dataset.edit); if (r) openRun(r, {key: t.dataset.k}); }

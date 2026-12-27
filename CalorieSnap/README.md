@@ -35,9 +35,9 @@ estimates run through Claude on your claude.ai account, so no API key is
 needed. Your diary is saved privately to your account, or to the device when
 you're signed out.
 
-The web version also has a **Training** tab with the six-week Back to Running
+The web version also has a **Training** tab with the 12-week Back to Running
 plan, which used to be a separate page. It shows sessions with pace targets,
-warm-ups, an estimated fitness level from heart rate, and one run log shared with
+warm-ups, an estimated fitness level from 5k tests and heart rate, and one run log shared with
 the food diary, so each run raises that day's calorie target. Runs and plan
 settings are saved privately to your account with the diary.
 
