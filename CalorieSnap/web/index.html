@@ -1423,7 +1423,7 @@ var PLAN = [
     {id:"w6s2", name:"Tempo reps", mins:40, type:"quality", desc:"10 min easy, 4 × 5 min at 5:15 to 5:20/km with 2 min jog between, 4 min easy."},
     {id:"w6s3", name:"5k check-in", mins:35, type:"quality", desc:"10 min easy warm-up, then 5k hard but controlled. Run it on the treadmill at 1% incline, the same way as week 12. Compare with your old 25:00."}]},
   {w:7, title:"Bank the base", sessions:[
-    {id:"w7s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. Keep heart rate under about 150, even if that means 7:00/km or slower."},
+    {id:"w7s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
     {id:"w7s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 13.5 to 14 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w7s3", name:"Long run", mins:50, type:"easy", desc:"50 min easy, about 7 km. Start slower than you think and keep heart rate under about 150."}]},
   {w:8, title:"Longer steady blocks", sessions:[
@@ -1482,7 +1482,7 @@ var ZONES = {
   strides:{name:'Strides', lo:240, hi:267},
   rep5k:{name:'5k-pace reps', lo:335, hi:345},
   sharp:{name:'Sharpener reps', lo:320, hi:330},
-  // Weeks 8 to 12, reset from the 29:49 check-in in week 6. Easy pace is what has kept heart rate near 150.
+  // Weeks 8 to 12, reset from the 29:49 check-in in week 6. Easy pace (from week 7) is what has kept heart rate near 150.
   easy2:{name:'Easy running', lo:420, hi:450},
   steady2:{name:'Steady reps', lo:355, hi:365}
 };
@@ -1490,7 +1490,7 @@ function fmtP(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function kph(secPerKm){ return (3600/secPerKm).toFixed(1); }
 function zoneText(z){ if (z.kph) return {p:'Brisk walk', k:z.kph[0].toFixed(1)+'–'+z.kph[1].toFixed(1)}; return {p:fmtP(z.lo)+'–'+fmtP(z.hi)+'/km', k:kph(z.hi)+'–'+kph(z.lo)}; }
 function sessZones(s){
-  var z = [s.week >= 8 ? 'easy2' : 'easy'];
+  var z = [s.week >= 7 ? 'easy2' : 'easy'];
   if (s.tag==='Run/walk') z.push('walk');
   if (/strides/i.test(s.name)) z.push('strides');
   if (s.id==='w5s2') z.push('steady');
