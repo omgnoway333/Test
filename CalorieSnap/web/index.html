@@ -1427,25 +1427,25 @@ var PLAN = [
     {id:"w7s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 13.5 to 14 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w7s3", name:"Long run", mins:50, type:"easy", desc:"50 min easy, about 7 km. Start slower than you think and keep heart rate under about 150."}]},
   {w:8, title:"Longer steady blocks", sessions:[
-    {id:"w8s1", name:"Easy run", mins:35, type:"easy", desc:"35 min easy. Keep heart rate under about 150, even if that means 7:00/km or slower."},
-    {id:"w8s2", name:"Steady reps", mins:45, type:"quality", z:["steady"], desc:"10 min easy, 3 × 8 min steady at 5:25 to 5:35/km with 2 min jog between, 7 min easy."},
+    {id:"w8s1", name:"Easy run", mins:35, type:"easy", desc:"35 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
+    {id:"w8s2", name:"Steady reps", mins:45, type:"quality", z:["steady2"], desc:"10 min easy, 3 × 8 min steady at 5:55 to 6:05/km with 2 min jog between, 7 min easy."},
     {id:"w8s3", name:"Long run", mins:55, type:"easy", desc:"55 min easy. Take water if the room is warm."}]},
   {w:9, title:"Find 5k pace", sessions:[
     {id:"w9s1", name:"Easy + strides", mins:40, type:"quality", desc:"33 min easy, then 6 treadmill strides: 20 sec at 14 to 14.5 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
-    {id:"w9s2", name:"5k-pace reps", mins:45, type:"quality", z:["rep5k"], desc:"10 min easy, 6 × 3 min at 4:55 to 5:05/km with 2 min jog between, 7 min easy. This is the pace you'll race at."},
+    {id:"w9s2", name:"5k-pace reps", mins:45, type:"quality", z:["rep5k"], desc:"10 min easy, 6 × 3 min at 5:35 to 5:45/km with 2 min jog between, 7 min easy. This is the pace you'll race at."},
     {id:"w9s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy, your longest run so far. Slow down rather than stop if heart rate climbs past 155."}]},
   {w:10, title:"Lighter week", sessions:[
     {id:"w10s1", name:"Easy run", mins:30, type:"easy", desc:"30 min easy. A lighter week so your legs absorb the last three."},
     {id:"w10s2", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 6 treadmill strides: 20 sec at 14 to 14.5 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
     {id:"w10s3", name:"Long run", mins:45, type:"easy", desc:"45 min easy. Should feel noticeably easier than last week."}]},
   {w:11, title:"Longest week", sessions:[
-    {id:"w11s1", name:"Easy run", mins:40, type:"easy", desc:"40 min easy. Keep heart rate under about 150, even if that means 7:00/km or slower."},
-    {id:"w11s2", name:"Steady 20", mins:40, type:"quality", z:["steady"], desc:"10 min easy, 20 min continuous at 5:25 to 5:35/km, 10 min easy."},
+    {id:"w11s1", name:"Easy run", mins:40, type:"easy", desc:"40 min easy. Keep heart rate under about 150, even if that means 7:30/km or slower."},
+    {id:"w11s2", name:"Steady 20", mins:40, type:"quality", z:["steady2"], desc:"10 min easy, 20 min continuous at 5:55 to 6:05/km, 10 min easy."},
     {id:"w11s3", name:"Long run", mins:60, type:"easy", desc:"60 min easy. If you feel good, let the last 10 min drift a little quicker, staying under about 160 bpm."}]},
   {w:12, title:"5k time trial", sessions:[
     {id:"w12s1", name:"Easy + strides", mins:30, type:"quality", desc:"24 min easy, then 8 treadmill strides: 20 sec at 14.5 to 15 km/h once up to speed, then 1 min walking at 5.5 km/h (90 sec if you need it). Fast but relaxed, never a sprint."},
-    {id:"w12s2", name:"Sharpener", mins:35, type:"quality", z:["sharp"], desc:"10 min easy, 5 × 2 min at 4:50 to 4:55/km with 2 min jog between, 7 min easy. At least 2 days before the time trial."},
-    {id:"w12s3", name:"5k time trial", mins:35, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Run the first km at target pace, settle, then push the last 2 km. Same setup as week 6: treadmill at 1% incline. Target: your week 6 time minus 60 to 90 sec, or about 24:00 to 24:45."}]}
+    {id:"w12s2", name:"Sharpener", mins:35, type:"quality", z:["sharp"], desc:"10 min easy, 5 × 2 min at 5:20 to 5:30/km with 2 min jog between, 7 min easy. At least 2 days before the time trial."},
+    {id:"w12s3", name:"5k time trial", mins:35, type:"quality", test:true, desc:"10 min easy warm-up with 3 strides, then 5k as fast as you can hold evenly. Hold target pace for the first 3 km and no faster: week 6 came apart after 3 km at 10.7 km/h. Push the last 2 km only if you have it. Same setup as week 6: treadmill at 1% incline. Target: your week 6 time minus 60 to 90 sec, about 28:20 to 28:50."}]}
 ];
 var WARM = {
   easy: { label:"Warm-up · 5 min", steps:[
@@ -1480,14 +1480,17 @@ var ZONES = {
   steady:{name:'Steady reps', lo:325, hi:335},
   tempo:{name:'Tempo reps', lo:315, hi:320},
   strides:{name:'Strides', lo:240, hi:267},
-  rep5k:{name:'5k-pace reps', lo:295, hi:305},
-  sharp:{name:'Sharpener reps', lo:290, hi:295}
+  rep5k:{name:'5k-pace reps', lo:335, hi:345},
+  sharp:{name:'Sharpener reps', lo:320, hi:330},
+  // Weeks 8 to 12, reset from the 29:49 check-in in week 6. Easy pace is what has kept heart rate near 150.
+  easy2:{name:'Easy running', lo:420, hi:450},
+  steady2:{name:'Steady reps', lo:355, hi:365}
 };
 function fmtP(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
 function kph(secPerKm){ return (3600/secPerKm).toFixed(1); }
 function zoneText(z){ if (z.kph) return {p:'Brisk walk', k:z.kph[0].toFixed(1)+'–'+z.kph[1].toFixed(1)}; return {p:fmtP(z.lo)+'–'+fmtP(z.hi)+'/km', k:kph(z.hi)+'–'+kph(z.lo)}; }
 function sessZones(s){
-  var z = ['easy'];
+  var z = [s.week >= 8 ? 'easy2' : 'easy'];
   if (s.tag==='Run/walk') z.push('walk');
   if (/strides/i.test(s.name)) z.push('strides');
   if (s.id==='w5s2') z.push('steady');
@@ -1498,11 +1501,11 @@ function sessZones(s){
   if (s.test) { var t = finalTarget(); out.push(['5k target '+fmtTime(t.lo)+'–'+fmtTime(t.hi), fmtP(Math.round(t.lo/5))+'–'+fmtP(Math.round(t.hi/5))+'/km', kph(Math.round(t.hi/5))+'–'+kph(Math.round(t.lo/5))]); }
   return out;
 }
-/* Week 12 target: the week 6 check-in minus 60 to 90 sec; before that, the fitness estimate minus the same; failing both, 24:00 to 24:45. */
+/* Week 12 target: the week 6 check-in minus 60 to 90 sec; before that, the fitness estimate minus the same; failing both, 28:19 to 28:49. */
 function finalTarget(){
   var r = runFor('w6s3'), base = r && num(r.km) >= 4.9 && num(r.km) <= 5.2 && secsOf(r) ? Math.round(secsOf(r) * 5 / num(r.km)) : 0;
   if (!base) { var f = fitness(); base = f ? f.t5k : 0; }
-  return base ? {lo: base - 90, hi: base - 60} : {lo: 1440, hi: 1485};
+  return base ? {lo: base - 90, hi: base - 60} : {lo: 1699, hi: 1729};
 }
 function paceBox(s){ return '<div class="pz">'+sessZones(s).map(function(r){ return '<div class="pzr"><span class="pzl">'+esc(r[0])+'</span><span class="pzp num">'+esc(r[1])+'</span><span class="pzk num">'+esc(r[2])+' km/h</span></div>'; }).join('')+'</div>'; }
 const ALL = []; PLAN.forEach(w => w.sessions.forEach(s => { s.week = w.w; ALL.push(s); }));
@@ -1548,11 +1551,11 @@ function fitness() {
 }
 const parseClock = v => { const m = String(v || '').trim().match(/^(\d{1,3})(?::(\d{1,2}))?$/); return m ? +m[1] * 60 + (+m[2] || 0) : 0; };
 
-const GUIDE = [['Easy', '6:40–7:00', '8.6–9.0 km/h', 'Most runs. You can talk in full sentences, heart rate under about 150.'],
+const GUIDE = [['Easy', '7:00–7:30', '8.0–8.6 km/h', 'Most runs. You can talk in full sentences, heart rate under about 150.'],
   ['Walk breaks', '1 min', '5.5–6.0 km/h', 'Weeks 1 and 2. Brisk walk, then straight back into the run.'],
-  ['Steady', '5:25–5:35', '10.7–11.1 km/h', 'Weeks 5, 8 and 11. Comfortably hard, a few words at a time.'],
-  ['Tempo', '5:15–5:20', '11.3–11.4 km/h', 'Week 6 reps. Just slower than old 5k pace.'],
-  ['5k pace', '4:50–5:05', '11.8–12.4 km/h', 'Weeks 9 and 12 reps. Hard, but even from first rep to last.'],
+  ['Steady', '5:55–6:05', '9.9–10.1 km/h', 'Weeks 8 and 11. Comfortably hard, a few words at a time.'],
+  ['5k pace', '5:35–5:45', '10.4–10.7 km/h', 'Week 9 reps. Hard, but even from first rep to last.'],
+  ['Sharpener', '5:20–5:30', '10.9–11.3 km/h', 'Week 12 reps. Quick but short, so you finish fresh.'],
   ['Strides', '4:00–4:27', '13.5–15.0 km/h', '20 sec once the belt is up to speed, fast but relaxed, never a sprint. Start at 13.5 to 14 and build towards 15 by week 12. Then 1 min walking at 5.5 km/h.']];
 const guideHtml = () => `<h2>Pace guide</h2><div class="tcard pg">${GUIDE.map(g => `<div class="pgr"><b>${g[0]}</b><span class="pgp">${g[1]}<small>${g[2]}</small></span><p>${g[3]}</p></div>`).join('')}
   <p class="note" style="margin:0">Fitness returns faster than tendons adapt, so hold back early even when you feel good. Set the treadmill to 1% incline for every run, so runs and both 5k tests compare like for like. Open the outside door for air and keep water within reach.</p></div>
