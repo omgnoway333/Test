@@ -56,7 +56,7 @@ h2 span{font-variant-numeric:tabular-nums}
 .wk{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.2em;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left}
 .wk .bar{height:14px;border-radius:7px;background:var(--panel);position:relative;overflow:hidden}
 .wk .bar i{position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--leaf);border-radius:7px}
-.wk .bar i.ov{background:var(--tom)}
+.wk .bar i.ov{background:var(--tom)}.wk .bar i.est{background:repeating-linear-gradient(135deg,var(--butter) 0 5px,color-mix(in srgb,var(--butter) 45%,transparent) 5px 10px)}#weekNote:empty{display:none}#asm .pf{margin-top:12px}
 .wk .bar em{position:absolute;top:0;bottom:0;left:var(--g);width:2px;background:var(--ink);opacity:.35}
 .wk .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px}
 .wk.sel{font-weight:600}
@@ -245,6 +245,7 @@ label.f textarea{resize:vertical}
   <div id="pro"></div>
   <h2>Week at this pace <span id="lossHead"></span></h2>
   <div id="loss"></div>
+  <div id="asm"></div>
   <div id="meals"></div>
   <div id="doneBox"></div>
   <h2>Exercise <span class="exb2"><button type="button" class="lk" id="aRun">+ Run</button><button type="button" class="lk" id="aOther">+ Other workout</button></span></h2>
@@ -255,6 +256,7 @@ label.f textarea{resize:vertical}
 
   <h2>Last 7 days <span id="avg"></span></h2>
   <div class="week" id="week"></div>
+  <p class="note" id="weekNote"></p>
 
   <div class="goal"><label for="goalIn">Average daily goal</label><input id="goalIn" type="number" inputmode="numeric" min="800" max="6000" step="50" value="2000"> kcal <button type="button" class="lk" id="aPlan">Work out a fat-loss goal</button></div>
   <p class="note" id="planNote"></p>
@@ -371,6 +373,16 @@ const runNet = key => 0.9 * (runs[key] || []).reduce((a, r) => a + num(r.kcal), 
 const exNet = key => runNet(key) + (typeof wkNet === 'function' ? wkNet(key) : 0);
 const allowance = key => Math.round(goal - runAvg() + exNet(key));
 
+/* A finished day with no proper meal logged (nothing, or under 500 kcal and not ticked as complete) was almost certainly
+   eaten but not logged, so it counts as 300 over that day's target. Worked out on the fly, never saved, and left out of the
+   real-burn sums, which only learn from ticked days. */
+const ASSUME_OVER = 300, MEAL_MIN = 500;
+function assumedKcal(key) {
+  const first = Object.keys(days).filter(k => (days[k] || []).length).sort()[0];
+  if (!first || key < first || key >= dkey(new Date()) || doneDays[key] || totals(days[key] || []).k >= MEAL_MIN) return 0;
+  return allowance(key) + ASSUME_OVER;
+}
+
 function render() {
   setW10();
   const key = dkey(day), list = days[key] || [], t = totals(list);
@@ -415,15 +427,19 @@ function render() {
   }).join('') : `<div class="empty">Nothing logged ${isToday ? 'yet today' : 'this day'}.<br>Snap your meal, scan a label, or describe it under Add.</div>`;
 
   const week = Array.from({length: 7}, (_, i) => addDays(midnight(new Date()), i - 6));
-  const vals = week.map(d => totals(days[dkey(d)] || []).k);
+  const guess = week.map(d => assumedKcal(dkey(d))), vals = week.map((d, i) => guess[i] || totals(days[dkey(d)] || []).k);
   const allows = week.map(d => allowance(dkey(d)));
   const scale = Math.max(...allows.map(a => a * 1.25), ...vals) || 1;
   $('#week').innerHTML = week.map((d, i) =>
-    `<button class="wk${dkey(d) === key ? ' sel' : ''}" data-day="${dkey(d)}"><span>${d.toLocaleDateString(undefined, {weekday:'short'})}</span><span class="bar"><i class="${vals[i] > allows[i] ? 'ov' : ''}" style="--w:${vals[i]/scale*100}%"></i><em style="--g:${allows[i]/scale*100}%"></em></span><span class="n">${vals[i] ? fmt(vals[i]) : '–'}</span></button>`).join('');
+    `<button class="wk${dkey(d) === key ? ' sel' : ''}" data-day="${dkey(d)}"><span>${d.toLocaleDateString(undefined, {weekday:'short'})}</span><span class="bar"><i class="${vals[i] > allows[i] ? 'ov' : ''}${guess[i] ? ' est' : ''}" style="--w:${vals[i]/scale*100}%"></i><em style="--g:${allows[i]/scale*100}%"></em></span><span class="n">${vals[i] ? (guess[i] ? '~' : '') + fmt(vals[i]) : '–'}</span></button>`).join('');
+  const ng = guess.filter(Boolean).length;
+  $('#weekNote').textContent = ng ? `~ ${ng === 1 ? '1 day' : ng + ' days'} with no meal logged, counted as 300 kcal over target. Log the food, or tick the day if that was everything, and the real figure is used.` : '';
+  const as = assumedKcal(key);
+  $('#asm').innerHTML = as ? `<div class="pf"><b>Counted as about ${fmt(as)} kcal</b><br>${list.length ? `Only ${fmt(t.k)} kcal logged` : 'No meal logged'}, so this day is assumed to be 300 over its ${fmt(allow)} target. ${list.length ? 'Add what’s missing, or tick below if that was everything.' : 'Log what you ate to replace the estimate.'}</div>` : '';
   const logged = vals.filter(v => v > 0);
   $('#avg').textContent = logged.length ? `avg ${fmt(logged.reduce((a, b) => a + b, 0) / logged.length)} kcal` : '';
   renderProtein(key, t, left, isToday); renderDone(key, list, t.k, isToday);
-  renderWeight(); renderNudge(); renderLoss(key, t.k, isToday);
+  renderWeight(); renderNudge(); renderLoss(key, as || t.k, isToday, !!as);
   renderTrain();
   renderStrength();
 }
@@ -1323,7 +1339,7 @@ function adapt() {
 /* Week at this pace: if every day for a week matched this day's intake and exercise, how much would the scale move?
    Daily burn = maintenance (learned from the weight trend once there's enough data, else the planner's formula),
    with the average exercise already in that figure swapped for this day's actual exercise. 7,700 kcal ≈ 1 kg. */
-function renderLoss(key, eaten, isToday) {
+function renderLoss(key, eaten, isToday, guessed) {
   const a = adapt(), learned = !a.need, base = learned ? a.burn : num(profile?.maint);
   if (!base) {
     $('#lossHead').textContent = '';
@@ -1336,7 +1352,7 @@ function renderLoss(key, eaten, isToday) {
   $('#lossHead').textContent = kgTxt(kg);
   $('#loss').innerHTML = `<div class="res">
     <div><span>You burn about${exNet(key) ? ` (with ${isToday ? "today's" : "this day's"} exercise)` : ''}</span><b>${fmt(burn)} kcal</b></div>
-    <div><span>Eaten${isToday ? ' so far' : ''}</span><b>${fmt(eaten)} kcal</b></div>
+    <div><span>Eaten${isToday ? ' so far' : guessed ? ' (assumed)' : ''}</span><b>${fmt(eaten)} kcal</b></div>
     <div><span>${def >= 0 ? 'Deficit' : 'Surplus'}</span><b>${fmt(Math.abs(def))} kcal</b></div>
     <div class="tg"><span>${def >= 0 ? 'Loss' : 'Gain'} over 7 days at this pace</span><b>${kgTxt(kg)}</b></div>
     <small class="note" style="margin:0">${eaten ? '' : 'Nothing logged yet, so this is the most it could be. '}Each extra 100 kcal eaten takes about 0.09 kg off the week. Eating exactly to your target: ${kgTxt(atTarget)}. Burn is ${learned ? 'worked out from your weight trend' : 'the fat-loss planner’s estimate'}; real weight also swings with water day to day.</small></div>`;
